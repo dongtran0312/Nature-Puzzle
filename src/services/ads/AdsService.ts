@@ -18,6 +18,8 @@ export interface AdsService {
   isBannerEnabled(): boolean;
   /** View banner của SDK (null khi không có quảng cáo). */
   readonly BannerView: ComponentType | null;
+  /** Báo khi trạng thái quảng cáo đổi (vd. SDK vừa khởi tạo xong) để UI vẽ lại banner. */
+  subscribe(listener: () => void): () => void;
 
   isInterstitialReady(): boolean;
   /** Hiện interstitial nếu đã tải xong; không thì bỏ qua ngay. Chính sách tần suất nằm ở game logic. */
