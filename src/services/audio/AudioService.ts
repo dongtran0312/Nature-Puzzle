@@ -32,3 +32,13 @@ export interface AudioService {
   onAppBackground(): void;
   onAppForeground(): void;
 }
+
+/** Áp dụng cài đặt âm thanh đã lưu lên một AudioService. */
+export function applyAudioSettings(
+  audio: AudioService,
+  s: { musicVolume: number; sfxVolume: number; haptics: boolean },
+): void {
+  audio.setMusicVolume(s.musicVolume);
+  audio.setSfxVolume(s.sfxVolume);
+  audio.setHapticsEnabled(s.haptics);
+}
