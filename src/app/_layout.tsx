@@ -47,6 +47,7 @@ export default function RootLayout() {
     }, 800);
     const sub = AppState.addEventListener('change', (st) => {
       if (st === 'active') requestCloudSync('foreground');
+      else if (st === 'background') requestCloudSync('background');
     });
     return () => {
       clearTimeout(t);

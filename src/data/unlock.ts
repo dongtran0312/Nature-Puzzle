@@ -54,3 +54,6 @@ export function unlocksNewTheme(
 ): boolean {
   return level.indexInTheme === levelsPerTheme && level.id < totalLevels;
 }
+
+/** Thử thách hàng ngày mở sau khi thắng màn 5 (SPEC §5). */
+export const DAILY_UNLOCK_LEVEL = 5;

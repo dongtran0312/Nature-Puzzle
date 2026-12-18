@@ -11,13 +11,11 @@ import { colors, spacing, typography } from '@/core/theme';
 import { useAppStore } from '@/data/appStore';
 import { LEVELS } from '@/data/levelRepository';
 import { displayedStreak, msUntilNextUtcDay, utcDateString } from '@/data/progressLogic';
-import { isCompleted, nextLevelToPlay } from '@/data/unlock';
+import { DAILY_UNLOCK_LEVEL, isCompleted, nextLevelToPlay } from '@/data/unlock';
 import { formatClock } from '@/game/timer';
 import { getServices } from '@/services';
 import { LEADERBOARD_IDS } from '@/services/games/gamesIds';
 
-/** Thử thách hàng ngày mở sau khi thắng màn 5 (SPEC §5). */
-export const DAILY_UNLOCK_LEVEL = 5;
 const ALL_IDS = LEVELS.map((l) => l.id);
 
 /** Đếm ngược tới 00:00 UTC; trả về [hôm nay UTC, ms còn lại]. */
