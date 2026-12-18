@@ -1,0 +1,34 @@
+# Build APK để chơi thử mà không cần tài khoản Expo (ký bằng debug keystore — KHÔNG dùng để phát hành).
+# Cách chính thức vẫn là: npx eas-cli@latest build -p android --profile preview
+name: Preview APK (no EAS)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npx expo prebuild -p android --no-install --clean
+        env:
+          EXPO_PUBLIC_FLAVOR: dev
+      - name: Gradle assembleRelease
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+        env:
+          EXPO_PUBLIC_FLAVOR: dev
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nature-puzzle-preview-apk
+          path: android/app/build/outputs/apk/release/*.apk
