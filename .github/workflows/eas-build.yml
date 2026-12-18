@@ -1,4 +1,4 @@
-# Build Android trên EAS (máy chủ Expo).
+# Build Android trên EAS (máy chủ Expo). Chạy tay (tab Actions → Run workflow) để tiết kiệm lượt build miễn phí.
 # Chỉ cần secret EXPO_TOKEN (expo.dev → Access tokens). Lần chạy đầu tiên workflow tự tra
 # Project ID của @EXPO_OWNER/EXPO_SLUG, ghi vào app.config.ts và commit lại vào repo.
 name: EAS Build (Android)
@@ -11,8 +11,6 @@ on:
         type: choice
         options: [preview, development, production]
         default: preview
-  push:
-    branches: [main]
 
 permissions:
   contents: write
