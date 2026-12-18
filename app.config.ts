@@ -7,6 +7,9 @@ const ANDROID_PACKAGE = 'com.example.naturepuzzle';
 // Phải viết cứng trong repo: máy build của EAS đọc lại file này và không có biến môi trường của GitHub.
 const EAS_PROJECT_ID = 'b7dba23c-4353-4191-82ba-5884c343d941';
 
+// https://developers.google.com/admob/android/test-ads — app ID mẫu dùng cho ID quảng cáo test.
+const ADMOB_SAMPLE_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
+
 const flavor = process.env.EXPO_PUBLIC_FLAVOR === 'prod' ? 'prod' : 'dev';
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
@@ -52,7 +55,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         },
       },
     ],
-    // Giai đoạn 6: config plugin của react-native-google-mobile-ads và modules/play-games.
+    [
+      'react-native-google-mobile-ads',
+      {
+        // App ID mẫu công khai của Google khi chưa có ID thật (không phải bí mật, chỉ dùng thử).
+        androidAppId: process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_ID || ADMOB_SAMPLE_APP_ID,
+        delayAppMeasurementInit: true,
+      },
+    ],
+    // Play Games Services v2: APP_ID lấy ở Play Console (docs/play_games_setup.md). Trống → bỏ qua.
+    ['./modules/play-games/app.plugin.js', { appId: process.env.EXPO_PUBLIC_PGS_APP_ID ?? '' }],
   ],
   experiments: {
     typedRoutes: true,

@@ -36,11 +36,47 @@ function createAudio(): AudioService {
   }
 }
 
+function createGames(): GamesService {
+  // Chỉ bật khi đã cấu hình APP_ID (config plugin ghi vào manifest) và bản build có module native.
+  if (!process.env.EXPO_PUBLIC_PGS_APP_ID) return new NoopGamesService();
+  try {
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    const { PlayGamesModule } =
+      require('../../modules/play-games') as typeof import('../../modules/play-games');
+    const { PlayGamesService } =
+      require('./games/PlayGamesService') as typeof import('./games/PlayGamesService');
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    return PlayGamesModule ? new PlayGamesService(PlayGamesModule) : new NoopGamesService();
+  } catch {
+    return new NoopGamesService();
+  }
+}
+
+function createAds(): AdsService {
+  try {
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    const { AdMobAdsService, resolveAdUnitIds } =
+      require('./ads/AdMobAdsService') as typeof import('./ads/AdMobAdsService');
+    const { IS_DEV_FLAVOR } = require('@/core/env') as typeof import('@/core/env');
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    return new AdMobAdsService(
+      resolveAdUnitIds(IS_DEV_FLAVOR, {
+        banner: process.env.EXPO_PUBLIC_ADMOB_BANNER_ID,
+        interstitial: process.env.EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID,
+        rewarded: process.env.EXPO_PUBLIC_ADMOB_REWARDED_ID,
+      }),
+    );
+  } catch (e) {
+    console.warn('[ads] fallback Noop', e);
+    return new NoopAdsService();
+  }
+}
+
 function createDefaultServices(): Services {
   const isTest = process.env.NODE_ENV === 'test';
   return {
-    ads: new NoopAdsService(),
-    games: new NoopGamesService(),
+    ads: isTest ? new NoopAdsService() : createAds(),
+    games: isTest ? new NoopGamesService() : createGames(),
     billing: new StubBillingService(),
     audio: isTest ? new NoopAudioService() : createAudio(),
     store: createJsonStore(new ExpoFileOps()),

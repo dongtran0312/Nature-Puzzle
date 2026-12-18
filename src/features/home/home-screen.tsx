@@ -15,6 +15,7 @@ import { DAILY_UNLOCK_LEVEL, isCompleted, nextLevelToPlay } from '@/data/unlock'
 import { formatClock } from '@/game/timer';
 import { getServices } from '@/services';
 import { LEADERBOARD_IDS } from '@/services/games/gamesIds';
+import { syncNow } from '@/services/sync/cloudSync';
 
 const ALL_IDS = LEVELS.map((l) => l.id);
 
@@ -42,6 +43,29 @@ export function HomeScreen() {
   const savedRun = useAppStore((s) => s.savedRun);
   const [today, msLeft] = useUtcCountdown();
   const { games } = getServices();
+  const [signedIn, setSignedIn] = useState(false);
+
+  // Kiểm tra lại trạng thái đăng nhập mỗi lần quay về màn chính (đăng nhập tự động chạy ở _layout).
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      if (games.available) {
+        games
+          .isAuthenticated()
+          .then((v) => alive && setSignedIn(v))
+          .catch(() => undefined);
+      }
+      return () => {
+        alive = false;
+      };
+    }, [games]),
+  );
+
+  const signIn = async () => {
+    const ok = await games.signIn().catch(() => false);
+    setSignedIn(ok);
+    if (ok) void syncNow();
+  };
 
   // SPEC §6: Back ở màn hình chính → hỏi có thoát app không.
   useFocusEffect(
@@ -75,7 +99,6 @@ export function HomeScreen() {
 
   const withGames = async (fn: () => Promise<void>) => {
     try {
-      if (!(await games.isAuthenticated()) && !(await games.signIn())) return;
       await fn();
     } catch (e) {
       console.warn('[games]', e);
@@ -117,7 +140,10 @@ export function HomeScreen() {
             disabled={!dailyUnlocked}
             onPress={() => router.push('/daily')}
           />
-          {games.available ? (
+          {games.available && !signedIn ? (
+            <MenuButton label={t('home.signInGames')} onPress={() => void signIn()} />
+          ) : null}
+          {games.available && signedIn ? (
             <View style={styles.row}>
               <View style={styles.rowItem}>
                 <MenuButton
