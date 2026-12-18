@@ -1,0 +1,7 @@
+node_modules
+android
+ios
+.expo
+dist
+docs/SPEC.md
+package-lock.json
