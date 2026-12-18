@@ -36,8 +36,15 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-example
+
 
 # generated native folders
 /ios
 /android
+
+# signing / secrets — không bao giờ commit
+*.jks
+*.keystore
+google-services.json
+credentials.json
+.env
