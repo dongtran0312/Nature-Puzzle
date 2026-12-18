@@ -70,6 +70,11 @@ export type PuzzleConfig = {
   image: number | string;
   /** Thưởng +30s bằng quảng cáo (không áp dụng cho daily). */
   allowTimeBonus: boolean;
+  /** Chỉ có ở daily. */
+  daily?: { date: string; offline: boolean; submitScore: boolean };
+  /** Chỉ có ở màn thường. */
+  level?: { id: number; themeId: ThemeId; themeOrder: number; indexInTheme: number };
+  musicTrack: ThemeId | 'menu';
 };
 
 export type LevelProgress = {

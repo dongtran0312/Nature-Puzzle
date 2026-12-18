@@ -62,5 +62,12 @@ export function levelToPuzzle(level: LevelConfig, lang: Language): PuzzleConfig 
     accentColor: theme.accentColor,
     image: levelImage(level),
     allowTimeBonus: true,
+    level: {
+      id: level.id,
+      themeId: level.themeId,
+      themeOrder: theme.order,
+      indexInTheme: level.indexInTheme,
+    },
+    musicTrack: level.themeId,
   };
 }

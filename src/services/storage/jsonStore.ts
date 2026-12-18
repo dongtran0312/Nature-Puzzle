@@ -11,6 +11,10 @@ export type Validator<T> = (value: unknown) => value is T;
 export interface JsonStore {
   read<T>(name: string, validate?: Validator<T>): Promise<T | null>;
   write(name: string, value: unknown): Promise<void>;
+  /** File chính có tồn tại (kể cả khi hỏng)? */
+  exists(name: string): boolean;
+  /** Giữ lại bản không đọc được dưới tên khác trước khi ghi bản mới — không bao giờ xoá trắng. */
+  preserve(name: string, suffix: string): Promise<void>;
 }
 
 export function createJsonStore(ops: FileOps): JsonStore {
@@ -41,6 +45,14 @@ export function createJsonStore(ops: FileOps): JsonStore {
         }
       }
       return backup;
+    },
+
+    exists(name: string): boolean {
+      return ops.exists(name);
+    },
+
+    async preserve(name: string, suffix: string): Promise<void> {
+      if (ops.exists(name)) await ops.copy(name, `${name}.${suffix}`);
     },
 
     write(name: string, value: unknown): Promise<void> {
