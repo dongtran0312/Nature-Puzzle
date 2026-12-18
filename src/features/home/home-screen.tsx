@@ -130,10 +130,15 @@ export function HomeScreen() {
           <MenuButton
             variant="primary"
             label={t('home.continue')}
+            testID="home-continue"
             hint={continueHint}
             onPress={onContinue}
           />
-          <MenuButton label={t('home.themes')} onPress={() => router.push('/themes')} />
+          <MenuButton
+            label={t('home.themes')}
+            testID="home-themes"
+            onPress={() => router.push('/themes')}
+          />
           <MenuButton
             label={t('home.daily')}
             hint={dailyHint}

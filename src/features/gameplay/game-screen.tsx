@@ -288,11 +288,20 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
           {nextTheme ? (
             <MenuButton label={t('win.toThemes')} variant="primary" onPress={goNewTheme} />
           ) : level && nextLevel ? (
-            <MenuButton label={t('win.next')} variant="primary" onPress={goNext} />
+            <MenuButton
+              label={t('win.next')}
+              variant="primary"
+              onPress={goNext}
+              testID="win-next"
+            />
           ) : null}
           {config.level ? <MenuButton label={t('win.replay')} onPress={s.restart} /> : null}
           <MenuButton label={t('win.viewImage')} onPress={() => setViewing(true)} />
-          <MenuButton label={config.level ? t('play.toLevels') : t('win.home')} onPress={toList} />
+          <MenuButton
+            label={config.level ? t('play.toLevels') : t('win.home')}
+            onPress={toList}
+            testID="win-exit"
+          />
         </Dialog>
       ) : null}
 

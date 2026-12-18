@@ -1,0 +1,51 @@
+# E2E (SPEC §12): màn 1 → "Tự giải" → màn hình thắng → màn 2 đã mở.
+# Cần APK flavor dev (nút Tự giải chỉ có ở bản dev). Chạy: maestro test .maestro/
+appId: com.example.naturepuzzle
+name: Tự giải màn 1 rồi mở màn 2
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: home-continue
+    timeout: 20000
+- tapOn:
+    id: home-continue
+- extendedWaitUntil:
+    visible:
+      id: btn-autosolve
+    timeout: 20000
+# Đợi cắt mảnh xong (nút tạm dừng bật lên khi đang chơi)
+- extendedWaitUntil:
+    visible:
+      id: btn-pause
+      enabled: true
+    timeout: 20000
+- tapOn:
+    id: btn-autosolve
+- extendedWaitUntil:
+    visible:
+      id: dlg-win
+    timeout: 30000
+- assertVisible: '9/9'
+- tapOn:
+    id: win-exit
+# Vào từ "Chơi tiếp" nên thoát về màn chính → mở danh sách màn của chủ đề 1.
+- extendedWaitUntil:
+    visible:
+      id: home-themes
+    timeout: 10000
+- tapOn:
+    id: home-themes
+- tapOn:
+    id: theme-forest
+- extendedWaitUntil:
+    visible:
+      id: level-2
+    timeout: 10000
+- assertVisible:
+    id: level-2
+    enabled: true
+- assertVisible:
+    id: level-3
+    enabled: false

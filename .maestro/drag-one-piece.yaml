@@ -1,0 +1,30 @@
+# E2E (SPEC §12): kéo thả thật ít nhất 1 mảnh từ khay lên bảng.
+appId: com.example.naturepuzzle
+name: Kéo một mảnh từ khay lên bảng
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: home-continue
+    timeout: 20000
+- tapOn:
+    id: home-continue
+- extendedWaitUntil:
+    visible:
+      id: btn-pause
+      enabled: true
+    timeout: 20000
+- assertVisible: '0/9'
+# Khay chiếm ~22% dưới cùng; mảnh đầu nằm ở góc trái khay.
+- swipe:
+    start: 15%, 88%
+    end: 50%, 40%
+    duration: 1200
+# Mảnh được nhặt/thả không làm app treo: màn chơi vẫn còn, đồng hồ vẫn chạy.
+- assertVisible:
+    id: game-screen
+- assertVisible:
+    id: btn-pause
+    enabled: true
+- takeScreenshot: drag-one-piece

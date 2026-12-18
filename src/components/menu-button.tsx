@@ -10,9 +10,17 @@ type Props = {
   /** Dòng phụ nhỏ dưới nhãn, vd. "Sắp có". */
   hint?: string;
   variant?: 'primary' | 'secondary';
+  testID?: string;
 };
 
-export function MenuButton({ label, onPress, disabled, hint, variant = 'secondary' }: Props) {
+export function MenuButton({
+  label,
+  onPress,
+  disabled,
+  hint,
+  variant = 'secondary',
+  testID,
+}: Props) {
   const primary = variant === 'primary';
   return (
     <Pressable
@@ -20,6 +28,7 @@ export function MenuButton({ label, onPress, disabled, hint, variant = 'secondar
       accessibilityLabel={hint ? `${label}, ${hint}` : label}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
+      testID={testID}
       onPress={() => {
         getServices().audio.playSfx('button');
         onPress?.();
