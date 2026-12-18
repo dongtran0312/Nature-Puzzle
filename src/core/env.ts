@@ -13,3 +13,6 @@ export const DEBUG_UNLOCK_ALL =
   IS_DEV_FLAVOR && process.env.EXPO_PUBLIC_DEBUG_UNLOCK_ALL === 'true';
 
 export const DAILY_BASE_URL = process.env.EXPO_PUBLIC_DAILY_BASE_URL ?? '';
+
+/** Trang chính sách bảo mật (bắt buộc với Play Store khi có quảng cáo). */
+export const PRIVACY_POLICY_URL = process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ?? '';

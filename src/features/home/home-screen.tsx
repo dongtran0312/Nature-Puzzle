@@ -1,22 +1,54 @@
-import { useFocusEffect } from 'expo-router';
-import { useCallback } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AdBanner } from '@/components/ad-banner';
 import { MenuButton } from '@/components/menu-button';
-import { FLAVOR, IS_DEV_FLAVOR } from '@/core/env';
+import { DEBUG_UNLOCK_ALL, FLAVOR, IS_DEV_FLAVOR } from '@/core/env';
 import { colors, spacing, typography } from '@/core/theme';
+import { useAppStore } from '@/data/appStore';
+import { LEVELS } from '@/data/levelRepository';
+import { displayedStreak, msUntilNextUtcDay, utcDateString } from '@/data/progressLogic';
+import { isCompleted, nextLevelToPlay } from '@/data/unlock';
+import { formatClock } from '@/game/timer';
+import { getServices } from '@/services';
+import { LEADERBOARD_IDS } from '@/services/games/gamesIds';
 
-/**
- * Màn hình chính (SPEC §6). Giai đoạn 1: khung trống, các nút chưa có chức năng.
- */
+/** Thử thách hàng ngày mở sau khi thắng màn 5 (SPEC §5). */
+export const DAILY_UNLOCK_LEVEL = 5;
+const ALL_IDS = LEVELS.map((l) => l.id);
+
+/** Đếm ngược tới 00:00 UTC; trả về [hôm nay UTC, ms còn lại]. */
+function useUtcCountdown(): [string, number] {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return [utcDateString(now), msUntilNextUtcDay(now)];
+}
+
+function formatCountdown(ms: number): string {
+  const h = Math.floor(ms / 3_600_000);
+  const rest = formatClock(ms - h * 3_600_000).padStart(5, '0');
+  return `${h}:${rest}`;
+}
+
+/** Màn hình chính (SPEC §6). */
 export function HomeScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
+  const progress = useAppStore((s) => s.progress);
+  const savedRun = useAppStore((s) => s.savedRun);
+  const [today, msLeft] = useUtcCountdown();
+  const { games } = getServices();
 
   // SPEC §6: Back ở màn hình chính → hỏi có thoát app không.
   useFocusEffect(
     useCallback(() => {
+      getServices().audio.playMusic('menu');
       const sub = BackHandler.addEventListener('hardwareBackPress', () => {
         Alert.alert(t('home.exitTitle'), t('home.exitMessage'), [
           { text: t('home.exitCancel'), style: 'cancel' },
@@ -32,7 +64,36 @@ export function HomeScreen() {
     }, [t]),
   );
 
-  const soon = t('home.comingSoon');
+  const nextId = nextLevelToPlay(ALL_IDS, progress.levels);
+  const dailyUnlocked = DEBUG_UNLOCK_ALL || isCompleted(progress.levels, DAILY_UNLOCK_LEVEL);
+  const dailyDoneToday = !!progress.daily[today]?.completed;
+  const streak = displayedStreak(progress.dailyStreak, today);
+
+  const onContinue = () => {
+    if (savedRun?.kind === 'level') router.push(`/play/${savedRun.key}`);
+    else if (savedRun?.kind === 'daily' && savedRun.key === today) router.push('/daily');
+    else router.push(`/play/${nextId}`);
+  };
+
+  const withGames = async (fn: () => Promise<void>) => {
+    try {
+      if (!(await games.isAuthenticated()) && !(await games.signIn())) return;
+      await fn();
+    } catch (e) {
+      console.warn('[games]', e);
+    }
+  };
+
+  const continueHint = savedRun ? t('home.continueRun') : t('home.levelLabel', { id: nextId });
+  const dailyHint = !dailyUnlocked
+    ? t('home.dailyLocked')
+    : [
+        dailyDoneToday ? t('home.dailyDone') : null,
+        t('home.dailyNext', { time: formatCountdown(msLeft) }),
+        streak > 0 ? t('home.streak', { count: streak }) : null,
+      ]
+        .filter(Boolean)
+        .join(' · ');
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
@@ -45,24 +106,44 @@ export function HomeScreen() {
         </View>
 
         <View style={styles.menu}>
-          <MenuButton variant="primary" label={t('home.continue')} hint={soon} disabled />
-          <MenuButton label={t('home.themes')} hint={soon} disabled />
-          <MenuButton label={t('home.daily')} hint={soon} disabled />
-          <View style={styles.row}>
-            <View style={styles.rowItem}>
-              <MenuButton label={t('home.leaderboards')} hint={soon} disabled />
+          <MenuButton
+            variant="primary"
+            label={t('home.continue')}
+            hint={continueHint}
+            onPress={onContinue}
+          />
+          <MenuButton label={t('home.themes')} onPress={() => router.push('/themes')} />
+          <MenuButton
+            label={t('home.daily')}
+            hint={dailyHint}
+            disabled={!dailyUnlocked}
+            onPress={() => router.push('/daily')}
+          />
+          {games.available ? (
+            <View style={styles.row}>
+              <View style={styles.rowItem}>
+                <MenuButton
+                  label={t('home.leaderboards')}
+                  onPress={() => void withGames(() => games.showLeaderboard(LEADERBOARD_IDS.daily))}
+                  disabled={!LEADERBOARD_IDS.daily}
+                />
+              </View>
+              <View style={styles.rowItem}>
+                <MenuButton
+                  label={t('home.achievements')}
+                  onPress={() => void withGames(() => games.showAchievements())}
+                />
+              </View>
             </View>
-            <View style={styles.rowItem}>
-              <MenuButton label={t('home.achievements')} hint={soon} disabled />
-            </View>
-          </View>
-          <MenuButton label={t('home.settings')} hint={soon} disabled />
+          ) : null}
+          <MenuButton label={t('home.settings')} onPress={() => router.push('/settings')} />
         </View>
 
         {IS_DEV_FLAVOR ? (
           <Text style={styles.flavor}>{t('debug.flavor', { flavor: FLAVOR })}</Text>
         ) : null}
       </ScrollView>
+      <AdBanner />
     </SafeAreaView>
   );
 }

@@ -2,6 +2,7 @@ import type { AdsService } from './AdsService';
 
 /** Không có quảng cáo: dùng cho test và khi AdMob lỗi/tắt. */
 export class NoopAdsService implements AdsService {
+  readonly BannerView = null;
   async initialize(): Promise<void> {}
   isPrivacyOptionsRequired(): boolean {
     return false;

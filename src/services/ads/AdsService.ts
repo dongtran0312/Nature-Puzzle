@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react';
+
 /**
  * Quảng cáo (SPEC §9.3). Bản thật AdMobAdsService làm ở giai đoạn 6.
  * Quy tắc: không bao giờ bắt người chơi chờ quảng cáo; lỗi → coi như không có quảng cáo.
@@ -14,6 +16,8 @@ export interface AdsService {
 
   /** Banner chỉ được hiện ở home / danh sách chủ đề / danh sách màn. */
   isBannerEnabled(): boolean;
+  /** View banner của SDK (null khi không có quảng cáo). */
+  readonly BannerView: ComponentType | null;
 
   isInterstitialReady(): boolean;
   /** Hiện interstitial nếu đã tải xong; không thì bỏ qua ngay. Chính sách tần suất nằm ở game logic. */

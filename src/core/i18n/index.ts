@@ -35,6 +35,11 @@ export function initI18n(userChoice?: Language | null) {
   return i18next;
 }
 
+/** Ngôn ngữ suy ra từ thiết bị (lựa chọn "Theo máy"). */
+export function deviceLanguage(): Language {
+  return resolveLanguage(deviceLanguageCodes(), null);
+}
+
 export function changeLanguage(lang: Language) {
   return i18next.changeLanguage(lang);
 }
