@@ -29,7 +29,9 @@ export function ThemesScreen() {
   useEffect(() => {
     // Mở khoá chủ đề mới: nhạc chủ đề mới vang lên (SPEC §4.1), còn lại nhạc menu.
     const theme = justUnlocked ? THEMES.find((th) => th.id === justUnlocked) : undefined;
-    getServices().audio.playMusic(theme ? theme.id : 'menu');
+    const audio = getServices().audio;
+    audio.playMusic(theme ? theme.id : 'menu');
+    if (theme) audio.playSfx('unlock');
     if (!justUnlocked) return;
     const id = setTimeout(() => useAppStore.getState().setJustUnlockedTheme(null), 2500);
     return () => clearTimeout(id);

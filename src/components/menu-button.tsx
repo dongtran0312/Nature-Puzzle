@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { getServices } from '@/services';
 import { colors, MIN_TOUCH, radius, spacing, typography } from '@/core/theme';
 
 type Props = {
@@ -19,7 +20,10 @@ export function MenuButton({ label, onPress, disabled, hint, variant = 'secondar
       accessibilityLabel={hint ? `${label}, ${hint}` : label}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
-      onPress={onPress}
+      onPress={() => {
+        getServices().audio.playSfx('button');
+        onPress?.();
+      }}
       style={({ pressed }) => [
         styles.base,
         primary ? styles.primary : styles.secondary,

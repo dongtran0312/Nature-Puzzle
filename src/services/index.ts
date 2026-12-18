@@ -21,12 +21,28 @@ export interface Services {
   store: JsonStore;
 }
 
+function createAudio(): AudioService {
+  try {
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    // require lười: test và môi trường không có native module vẫn chạy với bản Noop.
+    const { ExpoAudioService } =
+      require('./audio/ExpoAudioService') as typeof import('./audio/ExpoAudioService');
+    const { MUSIC, SFX } = require('./audio/audioAssets') as typeof import('./audio/audioAssets');
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    return new ExpoAudioService({ music: MUSIC, sfx: SFX });
+  } catch (e) {
+    console.warn('[audio] fallback Noop', e);
+    return new NoopAudioService();
+  }
+}
+
 function createDefaultServices(): Services {
+  const isTest = process.env.NODE_ENV === 'test';
   return {
     ads: new NoopAdsService(),
     games: new NoopGamesService(),
     billing: new StubBillingService(),
-    audio: new NoopAudioService(),
+    audio: isTest ? new NoopAudioService() : createAudio(),
     store: createJsonStore(new ExpoFileOps()),
   };
 }
