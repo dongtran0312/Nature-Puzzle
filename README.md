@@ -1,56 +1,52 @@
-# Welcome to your Expo app 👋
+# Nature Puzzle
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Game ghép hình jigsaw chủ đề thiên nhiên cho Android — Expo SDK 58 + TypeScript. Đặc tả đầy đủ: [`docs/SPEC.md`](docs/SPEC.md).
 
-## Get started
+> Trạng thái: **Giai đoạn 1 — Nền móng** (khung app, i18n, theme, interface dịch vụ). Chưa có màn chơi.
 
-1. Install dependencies
+## Yêu cầu
 
-   ```bash
-   npm install
-   ```
+- Node.js 22 LTS
+- Tài khoản Expo (cho EAS Build) — `npx eas-cli@latest login`
+- Điện thoại Android hoặc emulator. **Không dùng Expo Go** (app có module native) — cần development build.
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Chạy khi phát triển
 
 ```bash
-npm run reset-project
+npm ci
+cp .env.example .env.local          # chỉnh nếu cần
+
+# Lần đầu (hoặc khi thêm module native): build dev client và cài lên máy
+npx eas-cli@latest build -p android --profile development
+#   hoặc build local nếu có Android SDK:  npx expo run:android
+
+npx expo start                      # mở app dev client, quét QR / chọn server
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Kiểm tra chất lượng
 
-### Other setup steps
+```bash
+npm run check          # lint + typecheck + unit test (giống CI)
+npm run format         # prettier
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Build
 
-## Learn more
+| Mục đích   | Lệnh                                                        | Kết quả           |
+| ---------- | ----------------------------------------------------------- | ----------------- |
+| Dev client | `npx eas-cli@latest build -p android --profile development` | APK có dev menu   |
+| Chơi thử   | `npx eas-cli@latest build -p android --profile preview`     | APK cài trực tiếp |
+| Nộp Play   | `npx eas-cli@latest build -p android --profile production`  | AAB               |
 
-To learn more about developing your project with Expo, look at the following resources:
+Lần đầu chạy EAS: `npx eas-cli@latest init` để gắn `projectId` vào app config (cần đăng nhập).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Không có tài khoản Expo? Đẩy repo lên GitHub rồi chạy tay workflow **Preview APK (no EAS)** trong tab Actions — APK ký bằng debug keystore, chỉ để chơi thử.
 
-## Join the community
+## Biến môi trường
 
-Join our community of developers creating universal apps.
+Xem `.env.example`. Chỉ biến có tiền tố `EXPO_PUBLIC_` vào bundle. Bản dev luôn dùng ID quảng cáo test.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Trước khi phát hành
+
+- Đổi package tạm `com.example.naturepuzzle` trong `app.config.ts` (không đổi được sau khi lên Play).
+- Xem `docs/DECISIONS.md` cho các điểm cần xác minh (targetSdk, ngôn ngữ mặc định…).

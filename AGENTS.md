@@ -1,41 +1,30 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# Nature Puzzle — hướng dẫn cho agent
 
-## Expo has changed — do not trust your training data
+**Nguồn sự thật duy nhất: [`docs/SPEC.md`](docs/SPEC.md).** Đọc hết trước khi viết code. Điểm nào SPEC chưa ghi thì hỏi chủ dự án, không tự quyết. Quyết định kỹ thuật nhỏ ghi vào [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
+- Làm tuần tự 7 giai đoạn ở SPEC §13. Hết mỗi giai đoạn: dừng, báo cáo, gửi APK `preview`.
+- Không thêm tính năng ngoài phạm vi (sao, gợi ý, mua hàng thật). Không thêm thư viện ngoài SPEC §7.1 khi chưa hỏi.
+- Commit nhỏ, mỗi commit một việc. Không commit keystore, ID quảng cáo thật, file bí mật.
 
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+## Expo — đừng tin trí nhớ
 
-## Commands
+Project dùng **Expo SDK 58**. Đọc tài liệu đúng phiên bản: `https://docs.expo.dev/versions/v58.0.0/...` (không dùng trang `latest`). Khi không có mạng tới docs, đọc type trong `node_modules/<pkg>/build/*.d.ts`.
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+## Lệnh
 
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+npx expo install <package>   # LUÔN dùng thay cho npm add (thêm EXPO_OFFLINE=1 nếu api.expo.dev bị chặn)
+npm run check                # lint + typecheck + jest — phải qua trước khi báo xong
+npm run format               # prettier
+npx expo start               # dev server (cần dev build, KHÔNG dùng Expo Go)
+npx eas-cli@latest build -p android --profile preview   # APK chơi thử
 ```
 
-Run lint and typecheck before declaring any task done.
+## Quy tắc code
 
-## Navigation & Routing
-
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
-
-## Building with EAS
-
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
-
-## Rules
-
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+- `src/app/` chỉ chứa route. UI màn hình ở `src/features/`, logic game thuần TS ở `src/game/`, dịch vụ ngoài ở `src/services/` (luôn qua interface + bản Noop).
+- Logic thuần (sinh mảnh, mở khóa, tính giờ, gộp save) không import React Native, có unit test cạnh file (`foo.test.ts`).
+- Dữ liệu cần tái lập dùng `mulberry32` (`src/core/seededRandom.ts`), không dùng `Math.random()`.
+- Vị trí mảnh khi kéo nằm trong shared value của Reanimated, không phải React state.
+- Không có chuỗi hiển thị viết cứng: thêm khóa vào cả `vi.json` và `en.json`.
+- Thư mục `android/`, `ios/` được sinh tự động (CNG) — không sửa tay, cấu hình qua `app.config.ts` và config plugin.
