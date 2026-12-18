@@ -1,0 +1,27 @@
+{
+  "app": {
+    "name": "Nature Puzzle",
+    "tagline": "Ghép hình thiên nhiên"
+  },
+  "home": {
+    "continue": "Chơi tiếp",
+    "themes": "Chọn chủ đề",
+    "daily": "Thử thách hôm nay",
+    "leaderboards": "Bảng xếp hạng",
+    "achievements": "Thành tích",
+    "settings": "Cài đặt",
+    "comingSoon": "Sắp có",
+    "exitTitle": "Thoát game?",
+    "exitMessage": "Bạn có muốn thoát Nature Puzzle không?",
+    "exitConfirm": "Thoát",
+    "exitCancel": "Ở lại"
+  },
+  "common": {
+    "back": "Quay lại",
+    "ok": "OK",
+    "cancel": "Hủy"
+  },
+  "debug": {
+    "flavor": "Bản {{flavor}}"
+  }
+}

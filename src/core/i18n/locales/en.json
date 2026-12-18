@@ -1,0 +1,27 @@
+{
+  "app": {
+    "name": "Nature Puzzle",
+    "tagline": "Nature jigsaw puzzles"
+  },
+  "home": {
+    "continue": "Continue",
+    "themes": "Choose a theme",
+    "daily": "Today's challenge",
+    "leaderboards": "Leaderboards",
+    "achievements": "Achievements",
+    "settings": "Settings",
+    "comingSoon": "Coming soon",
+    "exitTitle": "Quit the game?",
+    "exitMessage": "Do you want to quit Nature Puzzle?",
+    "exitConfirm": "Quit",
+    "exitCancel": "Stay"
+  },
+  "common": {
+    "back": "Back",
+    "ok": "OK",
+    "cancel": "Cancel"
+  },
+  "debug": {
+    "flavor": "{{flavor}} build"
+  }
+}
