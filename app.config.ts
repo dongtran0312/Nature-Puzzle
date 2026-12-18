@@ -5,7 +5,7 @@ const ANDROID_PACKAGE = 'com.example.naturepuzzle';
 
 // ID project EAS (không phải bí mật) — điền vào đây sau khi tạo project trên expo.dev.
 // Phải viết cứng trong repo: máy build của EAS đọc lại file này và không có biến môi trường của GitHub.
-const EAS_PROJECT_ID = '';
+const EAS_PROJECT_ID = 'b7dba23c-4353-4191-82ba-5884c343d941';
 
 const flavor = process.env.EXPO_PUBLIC_FLAVOR === 'prod' ? 'prod' : 'dev';
 
