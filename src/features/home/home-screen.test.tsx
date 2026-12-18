@@ -55,7 +55,7 @@ describe('HomeScreen', () => {
 
   it('Chơi tiếp mở màn 1 khi chưa chơi gì', async () => {
     await renderHome();
-    fireEvent.press(screen.getByLabelText('Chơi tiếp, Màn 1'));
+    await fireEvent.press(screen.getByLabelText('Chơi tiếp, Màn 1'));
     expect(mockPush).toHaveBeenCalledWith('/play/1');
   });
 
@@ -72,7 +72,7 @@ describe('HomeScreen', () => {
     }
     useAppStore.setState({ progress: p });
     await renderHome();
-    fireEvent.press(screen.getByText('Thử thách hôm nay'));
+    await fireEvent.press(screen.getByText('Thử thách hôm nay'));
     expect(mockPush).toHaveBeenCalledWith('/daily');
   });
 
@@ -92,7 +92,7 @@ describe('HomeScreen', () => {
       },
     });
     await renderHome();
-    fireEvent.press(screen.getByText('Chơi tiếp'));
+    await fireEvent.press(screen.getByText('Chơi tiếp'));
     expect(mockPush).toHaveBeenCalledWith('/play/3');
   });
 });

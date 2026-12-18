@@ -37,7 +37,7 @@ describe('ThemesScreen', () => {
     expect(first.props.accessibilityState.disabled).toBe(false);
     expect(second.props.accessibilityState.disabled).toBe(true);
     expect(screen.getAllByText(/Hoàn thành .+ để mở/).length).toBeGreaterThan(0);
-    fireEvent.press(first);
+    await fireEvent.press(first);
     expect(mockPush).toHaveBeenCalledWith('/themes/forest');
   });
 
