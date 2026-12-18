@@ -90,8 +90,7 @@ export function WinEffect({ kind, progress, S, tick }: Props) {
 
   const picture = useDerivedValue(() => {
     const t = progress.value;
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    tick.value;
+    void tick.value; // đăng ký phụ thuộc: vẽ lại khi tick đổi
     const s = S.value;
     return createPicture((canvas) => {
       if (!s || t <= 0 || t >= 1) return;

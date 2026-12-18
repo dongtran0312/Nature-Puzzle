@@ -21,6 +21,8 @@ export type PuzzleController = {
   preview: SharedValue<number>;
   /** 0..1 — vầng sáng khi thắng. */
   glow: SharedValue<number>;
+  /** 0..1 — tiến trình hiệu ứng hạt khi thắng (1,5 giây). */
+  celebrate: SharedValue<number>;
   /** Thay toàn bộ trạng thái (bắt đầu / chơi lại / khôi phục). */
   install: (state: PuzzleState) => void;
   setLayout: (width: number, height: number, trayHeight: number) => void;
@@ -39,6 +41,7 @@ export function usePuzzleController(): PuzzleController {
       tick: makeMutable(0),
       preview: makeMutable(0),
       glow: makeMutable(0),
+      celebrate: makeMutable(0),
     }),
     [],
   );
@@ -51,8 +54,8 @@ export function usePuzzleController(): PuzzleController {
       runOnUI((st: PuzzleState, width: number, height: number, trayH: number) => {
         'worklet';
         if (width > 0) applyLayout(st, width, height, trayH);
-        S.value = st;
-        tick.value = tick.value + 1;
+        S.set(st);
+        tick.set(tick.value + 1);
       })(state, w, h, th);
     },
     [S, tick],
@@ -66,7 +69,7 @@ export function usePuzzleController(): PuzzleController {
         const s = S.value;
         if (!s) return;
         applyLayout(s, width, height, trayH);
-        tick.value = tick.value + 1;
+        tick.set(tick.value + 1);
       })(width, height, trayHeight);
     },
     [S, tick],
@@ -80,7 +83,7 @@ export function usePuzzleController(): PuzzleController {
         if (!s) return;
         s.paused = p;
         if (p) cancelDrag(s);
-        tick.value = tick.value + 1;
+        tick.set(tick.value + 1);
       })(paused);
     },
     [S, tick],
@@ -93,7 +96,7 @@ export function usePuzzleController(): PuzzleController {
         const s = S.value;
         if (!s) return;
         setEdgeOnly(s, e);
-        tick.value = tick.value + 1;
+        tick.set(tick.value + 1);
       })(edgeOnly);
     },
     [S, tick],
@@ -108,7 +111,7 @@ export function usePuzzleController(): PuzzleController {
         for (let j = 0; j < s.trayOrder.length; j++) {
           const id = s.trayOrder[j];
           if (s.state[id] !== 2 && forceLock(s, id)) {
-            tick.value = tick.value + 1;
+            tick.set(tick.value + 1);
             scheduleOnRN(onDone, id, isSolved(s));
             return;
           }

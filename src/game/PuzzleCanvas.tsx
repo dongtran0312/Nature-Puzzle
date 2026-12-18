@@ -14,7 +14,12 @@ import {
 import { useMemo } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import { useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
+import {
+  useDerivedValue,
+  useFrameCallback,
+  useSharedValue,
+  type SharedValue,
+} from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { WinEffect as WinEffectKind } from '@/data/models';
@@ -41,6 +46,7 @@ import {
   trayCenterY,
   zoomAround,
   type PuzzleState,
+  ZOOM_MIN_PIECES,
 } from './puzzleState';
 import type { PieceAtlas } from './renderPieces';
 import type { PuzzleController } from './usePuzzleController';
@@ -55,8 +61,6 @@ type Props = {
   ghostOpacity: number;
   accentColor: string;
   winEffect: WinEffectKind;
-  /** 0..1 tiến trình hiệu ứng thắng (1,5 giây). */
-  celebrate: PuzzleController['glow'];
   trayHeight: number;
   trayColor: string;
   onPick: (id: number) => void;
@@ -100,14 +104,13 @@ export function PuzzleCanvas({
   ghostOpacity,
   accentColor,
   winEffect,
-  celebrate,
   trayHeight,
   trayColor,
   onPick,
   onDrop,
   onRotate,
 }: Props) {
-  const { S, tick, preview, glow } = controller;
+  const { S, tick, preview, glow, celebrate } = controller;
   const n = shape.pieces.length;
   const sw = atlas.spriteW;
   const sh = atlas.spriteH;
@@ -131,7 +134,7 @@ export function PuzzleCanvas({
     'worklet';
     const s = S.value;
     if (!s) return;
-    if (step(s, info.timeSincePreviousFrame ?? 16)) tick.value = tick.value + 1;
+    if (step(s, info.timeSincePreviousFrame ?? 16)) tick.set(tick.value + 1);
   });
 
   // ---- Transform của 4 lớp mảnh (mỗi lớp một <Atlas>, mảnh không thuộc lớp thì ẩn) ----
@@ -175,8 +178,7 @@ export function PuzzleCanvas({
   });
 
   const boardTransform = useDerivedValue(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    tick.value;
+    void tick.value; // đăng ký phụ thuộc: vẽ lại khi tick đổi
     const s = S.value;
     if (!s) return [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }];
     return [
@@ -186,28 +188,24 @@ export function PuzzleCanvas({
     ];
   });
   const hairline = useDerivedValue(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    tick.value;
+    void tick.value; // đăng ký phụ thuộc: vẽ lại khi tick đổi
     const s = S.value;
     return s ? 1.2 / (s.s0 * s.zoom) : 1;
   });
   const boardFrame = useDerivedValue(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    tick.value;
+    void tick.value; // đăng ký phụ thuộc: vẽ lại khi tick đổi
     const s = S.value;
     return s
       ? Skia.RRectXY(Skia.XYWHRect(s.boardX - 4, s.boardY - 4, s.viewW + 8, s.viewH + 8), 10, 10)
       : Skia.RRectXY(Skia.XYWHRect(0, 0, 0, 0), 0, 0);
   });
   const boardClip = useDerivedValue(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    tick.value;
+    void tick.value; // đăng ký phụ thuộc: vẽ lại khi tick đổi
     const s = S.value;
     return s ? Skia.XYWHRect(0, 0, s.trayW, s.trayY) : Skia.XYWHRect(0, 0, 0, 0);
   });
   const trayRect = useDerivedValue(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    tick.value;
+    void tick.value; // đăng ký phụ thuộc: vẽ lại khi tick đổi
     const s = S.value;
     return s ? Skia.XYWHRect(s.trayX, s.trayY, s.trayW, s.trayH) : Skia.XYWHRect(0, 0, 0, 0);
   });
@@ -216,113 +214,21 @@ export function PuzzleCanvas({
   // ---- Cử chỉ ----
   const g = useSharedValue({ mode: MODE_NONE, cand: -1, t0: 0, scroll0: 0, z0: 1 });
 
-  const pan = Gesture.Pan()
-    .maxPointers(1)
-    .minDistance(4)
-    .onBegin((e) => {
-      const s = S.value;
-      const st = g.value;
-      st.mode = MODE_NONE;
-      st.cand = -1;
-      if (!s || s.paused) return;
-      st.cand = hitTest(s, e.x, e.y);
-      st.t0 = Date.now();
-      st.scroll0 = s.scroll;
-      s.scrollVel = 0;
-    })
-    .onStart((e) => {
-      const s = S.value;
-      const st = g.value;
-      if (!s || s.paused) return;
-      const startY = e.y - e.translationY;
-      const inTray = isInTray(s, startY);
-      const horizontal = Math.abs(e.translationX) > Math.abs(e.translationY);
-      if (st.cand >= 0 && !(inTray && horizontal && Date.now() - st.t0 < HOLD_MS)) {
-        st.mode = MODE_DRAG;
-        beginDrag(s, st.cand, e.x, e.y);
-        tick.value = tick.value + 1;
-        scheduleOnRN(onPick, st.cand);
-      } else if (inTray) {
-        st.mode = MODE_SCROLL;
-      }
-    })
-    .onUpdate((e) => {
-      const s = S.value;
-      const st = g.value;
-      if (!s) return;
-      if (st.mode === MODE_DRAG) {
-        moveDrag(s, e.x, e.y);
-        if (isInTray(s, e.y)) {
-          if (e.x < s.trayX + 40) scrollTray(s, -EDGE_SCROLL);
-          else if (e.x > s.trayX + s.trayW - 40) scrollTray(s, EDGE_SCROLL);
-        }
-        tick.value = tick.value + 1;
-      } else if (st.mode === MODE_SCROLL) {
-        scrollTray(s, st.scroll0 - e.translationX - s.scroll);
-        tick.value = tick.value + 1;
-      }
-    })
-    .onEnd((e) => {
-      const s = S.value;
-      const st = g.value;
-      if (!s) return;
-      if (st.mode === MODE_DRAG) {
-        const id = s.drag;
-        const result = endDrag(s);
-        tick.value = tick.value + 1;
-        if (result !== DROP_NONE)
-          scheduleOnRN(onDrop, { result, id, locked: s.locked, total: s.n });
-      } else if (st.mode === MODE_SCROLL) {
-        s.scrollVel = -e.velocityX;
-      }
-      st.mode = MODE_NONE;
-    })
-    .onFinalize(() => {
-      const s = S.value;
-      if (s && s.drag >= 0) {
-        cancelDrag(s);
-        tick.value = tick.value + 1;
-      }
-      g.value.mode = MODE_NONE;
-    });
-
-  const tap = Gesture.Tap()
-    .maxDuration(260)
-    .onEnd((e, success) => {
-      const s = S.value;
-      if (!success || !s || s.paused) return;
-      const id = hitTest(s, e.x, e.y);
-      if (id >= 0 && s.state[id] !== STATE_DRAG && rotatePiece(s, id)) {
-        tick.value = tick.value + 1;
-        scheduleOnRN(onRotate, id);
-      }
-    });
-
-  const pinch = Gesture.Pinch()
-    .onStart(() => {
-      const s = S.value;
-      if (s) g.value.z0 = s.zoom;
-    })
-    .onUpdate((e) => {
-      const s = S.value;
-      if (!s || s.paused) return;
-      zoomAround(s, g.value.z0 * e.scale, e.focalX, e.focalY);
-      tick.value = tick.value + 1;
-    });
-
-  const pan2 = Gesture.Pan()
-    .minPointers(2)
-    .onChange((e) => {
-      const s = S.value;
-      if (!s || s.paused) return;
-      panBoard(s, e.changeX, e.changeY);
-      tick.value = tick.value + 1;
-    });
-
-  const gesture =
-    shape.pieces.length >= 48
-      ? Gesture.Race(Gesture.Simultaneous(pinch, pan2), Gesture.Exclusive(pan, tap))
-      : Gesture.Exclusive(pan, tap);
+  // Trạng thái cử chỉ (UI thread). Dựng gesture ngoài component: callback chạy trên UI thread,
+  // không phải lúc render, nên tách ra để React Compiler không phân tích nhầm.
+  const gesture = useMemo(
+    () =>
+      buildGesture({
+        S,
+        tick,
+        g,
+        withZoom: n >= ZOOM_MIN_PIECES,
+        onPick,
+        onDrop,
+        onRotate,
+      }),
+    [S, tick, g, n, onPick, onDrop, onRotate],
+  );
 
   const onLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
@@ -385,6 +291,125 @@ export function PuzzleCanvas({
       </View>
     </GestureDetector>
   );
+}
+
+type GestureDeps = {
+  S: PuzzleController['S'];
+  tick: PuzzleController['tick'];
+  g: SharedValue<{ mode: number; cand: number; t0: number; scroll0: number; z0: number }>;
+  withZoom: boolean;
+  onPick: (id: number) => void;
+  onDrop: (e: DropEvent) => void;
+  onRotate: (id: number) => void;
+};
+
+function buildGesture({ S, tick, g, withZoom, onPick, onDrop, onRotate }: GestureDeps) {
+  const pan = Gesture.Pan()
+    .maxPointers(1)
+    .minDistance(4)
+    .onBegin((e) => {
+      const s = S.value;
+      const st = g.value;
+      st.mode = MODE_NONE;
+      st.cand = -1;
+      if (!s || s.paused) return;
+      st.cand = hitTest(s, e.x, e.y);
+      st.t0 = Date.now();
+      st.scroll0 = s.scroll;
+      s.scrollVel = 0;
+    })
+    .onStart((e) => {
+      const s = S.value;
+      const st = g.value;
+      if (!s || s.paused) return;
+      const startY = e.y - e.translationY;
+      const inTray = isInTray(s, startY);
+      const horizontal = Math.abs(e.translationX) > Math.abs(e.translationY);
+      if (st.cand >= 0 && !(inTray && horizontal && Date.now() - st.t0 < HOLD_MS)) {
+        st.mode = MODE_DRAG;
+        beginDrag(s, st.cand, e.x, e.y);
+        tick.set(tick.value + 1);
+        scheduleOnRN(onPick, st.cand);
+      } else if (inTray) {
+        st.mode = MODE_SCROLL;
+      }
+    })
+    .onUpdate((e) => {
+      const s = S.value;
+      const st = g.value;
+      if (!s) return;
+      if (st.mode === MODE_DRAG) {
+        moveDrag(s, e.x, e.y);
+        if (isInTray(s, e.y)) {
+          if (e.x < s.trayX + 40) scrollTray(s, -EDGE_SCROLL);
+          else if (e.x > s.trayX + s.trayW - 40) scrollTray(s, EDGE_SCROLL);
+        }
+        tick.set(tick.value + 1);
+      } else if (st.mode === MODE_SCROLL) {
+        scrollTray(s, st.scroll0 - e.translationX - s.scroll);
+        tick.set(tick.value + 1);
+      }
+    })
+    .onEnd((e) => {
+      const s = S.value;
+      const st = g.value;
+      if (!s) return;
+      if (st.mode === MODE_DRAG) {
+        const id = s.drag;
+        const result = endDrag(s);
+        tick.set(tick.value + 1);
+        if (result !== DROP_NONE)
+          scheduleOnRN(onDrop, { result, id, locked: s.locked, total: s.n });
+      } else if (st.mode === MODE_SCROLL) {
+        s.scrollVel = -e.velocityX;
+      }
+      st.mode = MODE_NONE;
+    })
+    .onFinalize(() => {
+      const s = S.value;
+      if (s && s.drag >= 0) {
+        cancelDrag(s);
+        tick.set(tick.value + 1);
+      }
+      g.value.mode = MODE_NONE;
+    });
+
+  const tap = Gesture.Tap()
+    .maxDuration(260)
+    .onEnd((e, success) => {
+      const s = S.value;
+      if (!success || !s || s.paused) return;
+      const id = hitTest(s, e.x, e.y);
+      if (id >= 0 && s.state[id] !== STATE_DRAG && rotatePiece(s, id)) {
+        tick.set(tick.value + 1);
+        scheduleOnRN(onRotate, id);
+      }
+    });
+
+  const pinch = Gesture.Pinch()
+    .onStart(() => {
+      const s = S.value;
+      if (s) g.value.z0 = s.zoom;
+    })
+    .onUpdate((e) => {
+      const s = S.value;
+      if (!s || s.paused) return;
+      zoomAround(s, g.value.z0 * e.scale, e.focalX, e.focalY);
+      tick.set(tick.value + 1);
+    });
+
+  const pan2 = Gesture.Pan()
+    .minPointers(2)
+    .onChange((e) => {
+      const s = S.value;
+      if (!s || s.paused) return;
+      panBoard(s, e.changeX, e.changeY);
+      tick.set(tick.value + 1);
+    });
+
+  return withZoom
+    ? Gesture.Race(Gesture.Simultaneous(pinch, pan2), Gesture.Exclusive(pan, tap))
+    : Gesture.Exclusive(pan, tap);
 }
 
 const styles = StyleSheet.create({
