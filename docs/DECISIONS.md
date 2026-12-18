@@ -59,3 +59,52 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Project trên expo.dev thuộc team `dongtran031293s-team` → `owner` trong `app.config.ts`.
 - Workflow `eas-build.yml` chỉ cần secret `EXPO_TOKEN`. Lần đầu nó gọi GraphQL `app.byFullName("@dongtran031293s-team/nature-puzzle")` để lấy Project ID, ghi vào `app.config.ts` và commit lại (`[skip ci]`). ID phải nằm trong repo vì máy build EAS đọc lại file config.
 - `eas build --non-interactive` tự sinh keystore Android trên server EAS ở lần build đầu (đã kiểm tra mã nguồn eas-cli: `CreateKeystore` → `generateRandomKeystoreAsync`).
+
+## D-011 · Vẽ mảnh bằng một atlas Skia
+
+- Mọi mảnh được vẽ sẵn (clip theo path, bóng, viền) vào **một** texture, sau đó vẽ bằng `<Atlas>` + RSXform. Có 4 lớp: nổi trên bảng, đã khoá, khay, đang kéo. Mảnh không thuộc lớp nào thì có scale 0.
+- Toàn bộ trạng thái mảnh là một object `PuzzleState` sửa tại chỗ trên UI thread (shared value). Mỗi khi `step()` báo có thay đổi thì tăng `tick`. Không có React state nào cho vị trí mảnh (SPEC §7.3).
+- Atlas cũ được `dispose()` sau 1 giây khi rời màn (SPEC §11: giải phóng texture).
+- Mảnh đã khoá được vẽ **trên** mảnh nổi. Thả một mảnh lên ô đã có mảnh khoá thì mảnh đó về khay.
+
+## D-012 · Quy tắc React Compiler với Reanimated
+
+- `experiments.reactCompiler` bật, nên lint cấm gán `sv.value = …` trong component. Đổi sang `sv.set(…)` (API của Reanimated 4).
+- Gesture (Pan/Tap/Pinch) được dựng trong hàm `buildGesture` ở **ngoài** component, bọc `useMemo`. Callback của gesture chạy trên UI thread nên tách ra để compiler không hiểu nhầm là sửa state lúc render.
+- Worklet helper phải khai báo **trước** worklet gọi nó, vì closure được bắt lúc khai báo.
+
+## D-013 · Thử thách hàng ngày
+
+- Ảnh daily lưu ở `documentDirectory/daily/` chứ không phải `Paths.cache`, vì hệ thống có thể xoá cache bất cứ lúc nào. Giữ tối đa 7 ảnh, ảnh ngày tương lai luôn được giữ.
+- Ảnh đã có trong máy và khớp SHA-256 thì vẫn được gửi điểm dù đang mất mạng, vì đúng là ảnh chung của mọi người.
+- Manifest tải về được kiểm tra từng mục: mục hỏng bị bỏ qua, không bỏ cả file. `imageUrl` bắt buộc là `https`.
+- Màu nhấn và hiệu ứng thắng của daily lấy theo chủ đề `seed % 10`. Nhạc dùng bản menu.
+
+## D-014 · Streak, thành tích, quảng cáo
+
+- Streak tính theo **ngày hoàn thành** daily. Hết giờ không được tính là đã chơi. Màn hình chính chỉ hiện streak nếu hôm nay hoặc hôm qua có hoàn thành.
+- 12 thành tích đều là loại _standard_: điều kiện cộng dồn (100/1000 mảnh, 10 màn xoay) do app tự đếm. Thành tích đạt khi offline được gửi lại ở lần đồng bộ sau.
+- Hằng số interstitial nằm ở `progressLogic.ts`: cứ 3 lần thắng hiện 1 lần, cách nhau ≥ 120 giây, chỉ hiện sau khi đã thắng màn 6, không hiện ở daily.
+- Thiếu ID AdMob thật thì bản prod cũng dùng TestIds. Thiếu App ID thì dùng app ID mẫu công khai của Google.
+
+## D-015 · Âm thanh và hình ảnh tự sinh
+
+- `tools/gen-audio.py` (numpy + ffmpeg) sinh 11 bản nhạc 32 giây và 10 hiệu ứng, giấy phép CC0. Mọi thành phần tuần hoàn theo độ dài vòng lặp nên lặp không có tiếng "tách". Tổng dung lượng khoảng 1,2 MB.
+- `tools/gen-placeholders.py` sinh ảnh màn placeholder, `tools/gen-icons.py` sinh icon và splash. Không ghi đè file thật nếu không có `--force`.
+- Thêm `metro.config.js` để Metro nhận `.ogg` làm asset. Jest ánh xạ `.ogg` sang file stub.
+
+## D-016 · Play Games
+
+- Module `modules/play-games` dùng DSL `ModuleDefinition` cổ điển (phần lớn module Expo SDK 58 vẫn dùng). `play-services-games-v2` mặc định bản `20.1.2`; đổi bằng gradle property `playGamesV2Version`. Lúc viết không truy cập được Maven của Google để xác nhận bản mới nhất.
+- Saved Games dùng `RESOLUTION_POLICY_MOST_RECENTLY_MODIFIED`, rồi JS gộp tiếp với bản trong máy bằng `mergeProgress` (giao hoán).
+- Nếu không có `EXPO_PUBLIC_PGS_APP_ID` thì config plugin bỏ qua và JS dùng `NoopGamesService`.
+- Giờ reset của bảng "theo ngày" chưa xác minh được (xem `docs/play_games_setup.md`).
+
+## D-017 · CI và EAS
+
+- `eas-build.yml` chỉ chạy tay để tiết kiệm lượt build EAS miễn phí. `preview-apk.yml` build bằng Gradle trên GitHub để kiểm tra phần native biên dịch được.
+- `npm run check` gồm cả `prettier --check`, giống CI.
+
+## D-018 · Không có slider
+
+- SPEC §7.1 không có thư viện slider, nên âm lượng dùng nút −/+ theo bước 10%. Nút vẫn hỗ trợ `accessibilityActions` increment/decrement cho TalkBack.

@@ -14,7 +14,11 @@ Firebase Hosting…). Không cần backend.
       "imageUrl": "https://cdn.example.com/daily/2027-01-01.webp",
       "sha256": "64 ký tự hex của file ảnh",
       "title": { "vi": "Hồ sương sớm", "en": "Misty lake" },
-      "cols": 6, "rows": 8, "rotation": false, "timeLimitSec": 480, "previewLimit": 2
+      "cols": 6,
+      "rows": 8,
+      "rotation": false,
+      "timeLimitSec": 480,
+      "previewLimit": 2
     }
   ]
 }
@@ -28,12 +32,12 @@ Firebase Hosting…). Không cần backend.
 
 ## Hành vi app
 
-| Tình huống | Ảnh | Nhãn | Gửi điểm BXH |
-| --- | --- | --- | --- |
-| Có mạng, ngày có trong manifest, SHA khớp | ảnh manifest | — | Có (lượt hoàn thành đầu tiên) |
-| Không mạng nhưng ảnh hôm nay đã được tải sẵn | ảnh đã cache | — | Có |
-| Có mạng, ngày **không** có trong manifest | ảnh dự phòng `seed % 14` | — | Có (mọi người cùng ảnh) |
-| Không mạng và không có cache / SHA sai / tải lỗi | ảnh dự phòng `seed % 14` | Ngoại tuyến | Không |
+| Tình huống                                       | Ảnh                      | Nhãn        | Gửi điểm BXH                  |
+| ------------------------------------------------ | ------------------------ | ----------- | ----------------------------- |
+| Có mạng, ngày có trong manifest, SHA khớp        | ảnh manifest             | —           | Có (lượt hoàn thành đầu tiên) |
+| Không mạng nhưng ảnh hôm nay đã được tải sẵn     | ảnh đã cache             | —           | Có                            |
+| Có mạng, ngày **không** có trong manifest        | ảnh dự phòng `seed % 14` | —           | Có (mọi người cùng ảnh)       |
+| Không mạng và không có cache / SHA sai / tải lỗi | ảnh dự phòng `seed % 14` | Ngoại tuyến | Không                         |
 
 - Seed = `YYYYMMDD` (số nguyên), dùng cho cả cắt mảnh lẫn thứ tự xáo.
 - App tải sẵn ảnh hôm nay và ngày mai, giữ tối đa 7 ảnh trong `documentDirectory/daily/`.
