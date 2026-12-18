@@ -61,7 +61,10 @@
     "test": "jest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run typecheck && npm test -- --ci"
+    "check": "npm run lint && npm run typecheck && npm test -- --ci",
+    "gen:levels": "node --no-warnings tools/gen-levels.ts",
+    "gen:placeholders": "python3 tools/gen-placeholders.py",
+    "check:assets": "node --no-warnings tools/check-assets.ts"
   },
   "private": true
 }

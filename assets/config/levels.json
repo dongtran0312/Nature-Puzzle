@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    {
+      "id": 1,
+      "themeId": "forest",
+      "indexInTheme": 1,
+      "image": "images/themes/forest/1.webp",
+      "title": {
+        "vi": "Lối mòn rừng phong đỏ",
+        "en": "Red maple trail"
+      },
+      "cols": 3,
+      "rows": 3,
+      "seed": 1001,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.35
+    },
+    {
+      "id": 2,
+      "themeId": "forest",
+      "indexInTheme": 2,
+      "image": "images/themes/forest/2.webp",
+      "title": {
+        "vi": "Nai dưới tán thông",
+        "en": "Deer under the pines"
+      },
+      "cols": 3,
+      "rows": 4,
+      "seed": 2002,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.35
+    },
+    {
+      "id": 3,
+      "themeId": "forest",
+      "indexInTheme": 3,
+      "image": "images/themes/forest/3.webp",
+      "title": {
+        "vi": "Nấm và rêu bên gốc cây",
+        "en": "Mushrooms and moss"
+      },
+      "cols": 4,
+      "rows": 4,
+      "seed": 3003,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.35
+    },
+    {
+      "id": 4,
+      "themeId": "forest",
+      "indexInTheme": 4,
+      "image": "images/themes/forest/4.webp",
+      "title": {
+        "vi": "Rừng tre trong sương",
+        "en": "Misty bamboo forest"
+      },
+      "cols": 4,
+      "rows": 5,
+      "seed": 4004,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.35
+    },
+    {
+      "id": 5,
+      "themeId": "forest",
+      "indexInTheme": 5,
+      "image": "images/themes/forest/5.webp",
+      "title": {
+        "vi": "Rừng nhiệt đới có vẹt",
+        "en": "Rainforest parrots"
+      },
+      "cols": 5,
+      "rows": 5,
+      "seed": 5005,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.35
+    },
+    {
+      "id": 6,
+      "themeId": "river",
+      "indexInTheme": 1,
+      "image": "images/themes/river/1.webp",
+      "title": {
+        "vi": "Con suối đá cuội",
+        "en": "Pebble stream"
+      },
+      "cols": 4,
+      "rows": 4,
+      "seed": 6006,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.25
+    },
+    {
+      "id": 7,
+      "themeId": "river",
+      "indexInTheme": 2,
+      "image": "images/themes/river/2.webp",
+      "title": {
+        "vi": "Cầu gỗ qua sông",
+        "en": "Wooden bridge"
+      },
+      "cols": 4,
+      "rows": 5,
+      "seed": 7007,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.25
+    },
+    {
+      "id": 8,
+      "themeId": "river",
+      "indexInTheme": 3,
+      "image": "images/themes/river/3.webp",
+      "title": {
+        "vi": "Sông uốn khúc nhìn từ trên",
+        "en": "Winding river from above"
+      },
+      "cols": 4,
+      "rows": 6,
+      "seed": 8008,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.25
+    },
+    {
+      "id": 9,
+      "themeId": "river",
+      "indexInTheme": 4,
+      "image": "images/themes/river/4.webp",
+      "title": {
+        "vi": "Thuyền trên sông lúc hoàng hôn",
+        "en": "Boat at sunset"
+      },
+      "cols": 5,
+      "rows": 6,
+      "seed": 9009,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.25
+    },
+    {
+      "id": 10,
+      "themeId": "river",
+      "indexInTheme": 5,
+      "image": "images/themes/river/5.webp",
+      "title": {
+        "vi": "Bến sông mùa thu",
+        "en": "Autumn riverbank"
+      },
+      "cols": 5,
+      "rows": 7,
+      "seed": 10010,
+      "rotation": false,
+      "timeLimitSec": 0,
+      "previewLimit": -1,
+      "ghostOpacity": 0.25
+    },
+    {
+      "id": 11,
+      "themeId": "mountain",
+      "indexInTheme": 1,
+      "image": "images/themes/mountain/1.webp",
+      "title": {
+        "vi": "Đồi chè bậc thang",
+        "en": "Tea hills"
+      },
+      "cols": 4,
+      "rows": 5,
+      "seed": 11011,
+      "rotation": false,
+      "timeLimitSec": 240,
+      "previewLimit": -1,
+      "ghostOpacity": 0.15
+    },
+    {
+      "id": 12,
+      "themeId": "mountain",
+      "indexInTheme": 2,
+      "image": "images/themes/mountain/2.webp",
+      "title": {
+        "vi": "Đỉnh núi tuyết và hồ",
+        "en": "Snowy peak and lake"
+      },
+      "cols": 4,
+      "rows": 6,
+      "seed": 12012,
+      "rotation": false,
+      "timeLimitSec": 290,
+      "previewLimit": -1,
+      "ghostOpacity": 0.15
+    },
+    {
+      "id": 13,
+      "themeId": "mountain",
+      "indexInTheme": 3,
+      "image": "images/themes/mountain/3.webp",
+      "title": {
+        "vi": "Ruộng bậc thang mùa lúa chín",
+        "en": "Golden rice terraces"
+      },
+      "cols": 5,
+      "rows": 6,
+      "seed": 13013,
+      "rotation": false,
+      "timeLimitSec": 360,
+      "previewLimit": -1,
+      "ghostOpacity": 0.15
+    },
+    {
+      "id": 14,
+      "themeId": "mountain",
+      "indexInTheme": 4,
+      "image": "images/themes/mountain/4.webp",
+      "title": {
+        "vi": "Đèo núi uốn lượn",
+        "en": "Winding mountain pass"
+      },
+      "cols": 5,
+      "rows": 7,
+      "seed": 14014,
+      "rotation": false,
+      "timeLimitSec": 420,
+      "previewLimit": -1,
+      "ghostOpacity": 0.15
+    },
+    {
+      "id": 15,
+      "themeId": "mountain",
+      "indexInTheme": 5,
+      "image": "images/themes/mountain/5.webp",
+      "title": {
+        "vi": "Dãy núi đá vôi lúc bình minh",
+        "en": "Limestone peaks at dawn"
+      },
+      "cols": 6,
+      "rows": 7,
+      "seed": 15015,
+      "rotation": false,
+      "timeLimitSec": 510,
+      "previewLimit": -1,
+      "ghostOpacity": 0.15
+    },
+    {
+      "id": 16,
+      "themeId": "sea",
+      "indexInTheme": 1,
+      "image": "images/themes/sea/1.webp",
+      "title": {
+        "vi": "Bình minh trên biển",
+        "en": "Sunrise over the sea"
+      },
+      "cols": 4,
+      "rows": 6,
+      "seed": 16016,
+      "rotation": false,
+      "timeLimitSec": 270,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 17,
+      "themeId": "sea",
+      "indexInTheme": 2,
+      "image": "images/themes/sea/2.webp",
+      "title": {
+        "vi": "Bãi đá và hồ nước triều",
+        "en": "Rock pools"
+      },
+      "cols": 5,
+      "rows": 6,
+      "seed": 17017,
+      "rotation": false,
+      "timeLimitSec": 330,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 18,
+      "themeId": "sea",
+      "indexInTheme": 3,
+      "image": "images/themes/sea/3.webp",
+      "title": {
+        "vi": "Rạn san hô và cá",
+        "en": "Coral reef and fish"
+      },
+      "cols": 5,
+      "rows": 7,
+      "seed": 18018,
+      "rotation": false,
+      "timeLimitSec": 390,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 19,
+      "themeId": "sea",
+      "indexInTheme": 4,
+      "image": "images/themes/sea/4.webp",
+      "title": {
+        "vi": "Làng chài với thuyền thúng",
+        "en": "Fishing village"
+      },
+      "cols": 6,
+      "rows": 7,
+      "seed": 19019,
+      "rotation": true,
+      "timeLimitSec": 560,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 20,
+      "themeId": "sea",
+      "indexInTheme": 5,
+      "image": "images/themes/sea/5.webp",
+      "title": {
+        "vi": "Vịnh đảo đá",
+        "en": "Bay of rock islands"
+      },
+      "cols": 6,
+      "rows": 8,
+      "seed": 20020,
+      "rotation": true,
+      "timeLimitSec": 640,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 21,
+      "themeId": "waterfall",
+      "indexInTheme": 1,
+      "image": "images/themes/waterfall/1.webp",
+      "title": {
+        "vi": "Thác nhỏ giữa rừng",
+        "en": "Forest cascade"
+      },
+      "cols": 5,
+      "rows": 6,
+      "seed": 21021,
+      "rotation": false,
+      "timeLimitSec": 300,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 22,
+      "themeId": "waterfall",
+      "indexInTheme": 2,
+      "image": "images/themes/waterfall/2.webp",
+      "title": {
+        "vi": "Thác nhiều tầng",
+        "en": "Tiered falls"
+      },
+      "cols": 5,
+      "rows": 7,
+      "seed": 22022,
+      "rotation": false,
+      "timeLimitSec": 350,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 23,
+      "themeId": "waterfall",
+      "indexInTheme": 3,
+      "image": "images/themes/waterfall/3.webp",
+      "title": {
+        "vi": "Thác và cầu vồng",
+        "en": "Falls and rainbow"
+      },
+      "cols": 6,
+      "rows": 7,
+      "seed": 23023,
+      "rotation": false,
+      "timeLimitSec": 420,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 24,
+      "themeId": "waterfall",
+      "indexInTheme": 4,
+      "image": "images/themes/waterfall/4.webp",
+      "title": {
+        "vi": "Thác trong hang đá",
+        "en": "Cave waterfall"
+      },
+      "cols": 6,
+      "rows": 8,
+      "seed": 24024,
+      "rotation": true,
+      "timeLimitSec": 580,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 25,
+      "themeId": "waterfall",
+      "indexInTheme": 5,
+      "image": "images/themes/waterfall/5.webp",
+      "title": {
+        "vi": "Thác lớn nhìn từ xa",
+        "en": "Great falls from afar"
+      },
+      "cols": 6,
+      "rows": 9,
+      "seed": 25025,
+      "rotation": true,
+      "timeLimitSec": 650,
+      "previewLimit": 3,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 26,
+      "themeId": "flowers",
+      "indexInTheme": 1,
+      "image": "images/themes/flowers/1.webp",
+      "title": {
+        "vi": "Đồng hoa hướng dương",
+        "en": "Sunflower field"
+      },
+      "cols": 5,
+      "rows": 7,
+      "seed": 26026,
+      "rotation": false,
+      "timeLimitSec": 320,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 27,
+      "themeId": "flowers",
+      "indexInTheme": 2,
+      "image": "images/themes/flowers/2.webp",
+      "title": {
+        "vi": "Hoa oải hương",
+        "en": "Lavender rows"
+      },
+      "cols": 6,
+      "rows": 7,
+      "seed": 27027,
+      "rotation": false,
+      "timeLimitSec": 380,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 28,
+      "themeId": "flowers",
+      "indexInTheme": 3,
+      "image": "images/themes/flowers/3.webp",
+      "title": {
+        "vi": "Vườn tulip nhiều màu",
+        "en": "Tulip garden"
+      },
+      "cols": 6,
+      "rows": 8,
+      "seed": 28028,
+      "rotation": false,
+      "timeLimitSec": 440,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 29,
+      "themeId": "flowers",
+      "indexInTheme": 4,
+      "image": "images/themes/flowers/4.webp",
+      "title": {
+        "vi": "Hoa dại và bướm",
+        "en": "Wildflowers and butterflies"
+      },
+      "cols": 6,
+      "rows": 9,
+      "seed": 29029,
+      "rotation": true,
+      "timeLimitSec": 590,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 30,
+      "themeId": "flowers",
+      "indexInTheme": 5,
+      "image": "images/themes/flowers/5.webp",
+      "title": {
+        "vi": "Đồi hoa tam giác mạch",
+        "en": "Buckwheat flower hills"
+      },
+      "cols": 7,
+      "rows": 9,
+      "seed": 30030,
+      "rotation": true,
+      "timeLimitSec": 690,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 31,
+      "themeId": "desert",
+      "indexInTheme": 1,
+      "image": "images/themes/desert/1.webp",
+      "title": {
+        "vi": "Đồi cát và đoàn lạc đà",
+        "en": "Dunes and camels"
+      },
+      "cols": 6,
+      "rows": 7,
+      "seed": 31031,
+      "rotation": true,
+      "timeLimitSec": 430,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 32,
+      "themeId": "desert",
+      "indexInTheme": 2,
+      "image": "images/themes/desert/2.webp",
+      "title": {
+        "vi": "Ốc đảo xanh",
+        "en": "Green oasis"
+      },
+      "cols": 6,
+      "rows": 8,
+      "seed": 32032,
+      "rotation": true,
+      "timeLimitSec": 490,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 33,
+      "themeId": "desert",
+      "indexInTheme": 3,
+      "image": "images/themes/desert/3.webp",
+      "title": {
+        "vi": "Xương rồng nở hoa",
+        "en": "Blooming cactus"
+      },
+      "cols": 6,
+      "rows": 9,
+      "seed": 33033,
+      "rotation": true,
+      "timeLimitSec": 560,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 34,
+      "themeId": "desert",
+      "indexInTheme": 4,
+      "image": "images/themes/desert/4.webp",
+      "title": {
+        "vi": "Vách đá đỏ",
+        "en": "Red cliffs"
+      },
+      "cols": 7,
+      "rows": 9,
+      "seed": 34034,
+      "rotation": true,
+      "timeLimitSec": 650,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 35,
+      "themeId": "desert",
+      "indexInTheme": 5,
+      "image": "images/themes/desert/5.webp",
+      "title": {
+        "vi": "Sa mạc dưới trời sao",
+        "en": "Desert under the stars"
+      },
+      "cols": 7,
+      "rows": 10,
+      "seed": 35035,
+      "rotation": true,
+      "timeLimitSec": 720,
+      "previewLimit": 2,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 36,
+      "themeId": "snow",
+      "indexInTheme": 1,
+      "image": "images/themes/snow/1.webp",
+      "title": {
+        "vi": "Rừng thông phủ tuyết",
+        "en": "Snowy pine forest"
+      },
+      "cols": 6,
+      "rows": 8,
+      "seed": 36036,
+      "rotation": true,
+      "timeLimitSec": 470,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 37,
+      "themeId": "snow",
+      "indexInTheme": 2,
+      "image": "images/themes/snow/2.webp",
+      "title": {
+        "vi": "Ngôi nhà gỗ trong tuyết",
+        "en": "Cabin in the snow"
+      },
+      "cols": 6,
+      "rows": 9,
+      "seed": 37037,
+      "rotation": true,
+      "timeLimitSec": 520,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 38,
+      "themeId": "snow",
+      "indexInTheme": 3,
+      "image": "images/themes/snow/3.webp",
+      "title": {
+        "vi": "Chim cánh cụt trên băng",
+        "en": "Penguins on the ice"
+      },
+      "cols": 7,
+      "rows": 9,
+      "seed": 38038,
+      "rotation": true,
+      "timeLimitSec": 610,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 39,
+      "themeId": "snow",
+      "indexInTheme": 4,
+      "image": "images/themes/snow/4.webp",
+      "title": {
+        "vi": "Hang băng xanh",
+        "en": "Blue ice cave"
+      },
+      "cols": 7,
+      "rows": 10,
+      "seed": 39039,
+      "rotation": true,
+      "timeLimitSec": 680,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 40,
+      "themeId": "snow",
+      "indexInTheme": 5,
+      "image": "images/themes/snow/5.webp",
+      "title": {
+        "vi": "Làng núi mùa đông",
+        "en": "Winter mountain village"
+      },
+      "cols": 8,
+      "rows": 10,
+      "seed": 40040,
+      "rotation": true,
+      "timeLimitSec": 770,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 41,
+      "themeId": "cave",
+      "indexInTheme": 1,
+      "image": "images/themes/cave/1.webp",
+      "title": {
+        "vi": "Nhũ đá và hồ ngầm",
+        "en": "Stalactites and hidden lake"
+      },
+      "cols": 6,
+      "rows": 9,
+      "seed": 41041,
+      "rotation": true,
+      "timeLimitSec": 490,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 42,
+      "themeId": "cave",
+      "indexInTheme": 2,
+      "image": "images/themes/cave/2.webp",
+      "title": {
+        "vi": "Cửa hang có tia nắng",
+        "en": "Sunbeams at the cave mouth"
+      },
+      "cols": 7,
+      "rows": 9,
+      "seed": 42042,
+      "rotation": true,
+      "timeLimitSec": 570,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 43,
+      "themeId": "cave",
+      "indexInTheme": 3,
+      "image": "images/themes/cave/3.webp",
+      "title": {
+        "vi": "Hang có rừng bên trong",
+        "en": "Jungle inside a cave"
+      },
+      "cols": 7,
+      "rows": 10,
+      "seed": 43043,
+      "rotation": true,
+      "timeLimitSec": 630,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 44,
+      "themeId": "cave",
+      "indexInTheme": 4,
+      "image": "images/themes/cave/4.webp",
+      "title": {
+        "vi": "Hang phát sáng (đom đóm)",
+        "en": "Glowing cave"
+      },
+      "cols": 8,
+      "rows": 10,
+      "seed": 44044,
+      "rotation": true,
+      "timeLimitSec": 720,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 45,
+      "themeId": "cave",
+      "indexInTheme": 5,
+      "image": "images/themes/cave/5.webp",
+      "title": {
+        "vi": "Thạch nhũ nhiều màu",
+        "en": "Colorful formations"
+      },
+      "cols": 8,
+      "rows": 11,
+      "seed": 45045,
+      "rotation": true,
+      "timeLimitSec": 800,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 46,
+      "themeId": "aurora",
+      "indexInTheme": 1,
+      "image": "images/themes/aurora/1.webp",
+      "title": {
+        "vi": "Cực quang trên hồ đóng băng",
+        "en": "Aurora over a frozen lake"
+      },
+      "cols": 7,
+      "rows": 9,
+      "seed": 46046,
+      "rotation": true,
+      "timeLimitSec": 530,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 47,
+      "themeId": "aurora",
+      "indexInTheme": 2,
+      "image": "images/themes/aurora/2.webp",
+      "title": {
+        "vi": "Dải Ngân Hà trên núi",
+        "en": "Milky Way over the mountains"
+      },
+      "cols": 7,
+      "rows": 10,
+      "seed": 47047,
+      "rotation": true,
+      "timeLimitSec": 590,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 48,
+      "themeId": "aurora",
+      "indexInTheme": 3,
+      "image": "images/themes/aurora/3.webp",
+      "title": {
+        "vi": "Trăng tròn trên biển",
+        "en": "Full moon over the sea"
+      },
+      "cols": 8,
+      "rows": 10,
+      "seed": 48048,
+      "rotation": true,
+      "timeLimitSec": 680,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 49,
+      "themeId": "aurora",
+      "indexInTheme": 4,
+      "image": "images/themes/aurora/4.webp",
+      "title": {
+        "vi": "Đèn lồng và đom đóm bên hồ",
+        "en": "Lanterns and fireflies"
+      },
+      "cols": 8,
+      "rows": 11,
+      "seed": 49049,
+      "rotation": true,
+      "timeLimitSec": 740,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    },
+    {
+      "id": 50,
+      "themeId": "aurora",
+      "indexInTheme": 5,
+      "image": "images/themes/aurora/5.webp",
+      "title": {
+        "vi": "Cực quang và lều trại",
+        "en": "Aurora camp"
+      },
+      "cols": 8,
+      "rows": 12,
+      "seed": 50050,
+      "rotation": true,
+      "timeLimitSec": 810,
+      "previewLimit": 1,
+      "ghostOpacity": 0
+    }
+  ]
+}

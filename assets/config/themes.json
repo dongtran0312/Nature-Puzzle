@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "forest",
+      "order": 1,
+      "name": {
+        "vi": "Rừng xanh",
+        "en": "Forest"
+      },
+      "cover": "images/ui/cover_forest.webp",
+      "music": "audio/music/forest.ogg",
+      "winEffect": "leaves",
+      "accentColor": "#2E7D32",
+      "source": "bundled"
+    },
+    {
+      "id": "river",
+      "order": 2,
+      "name": {
+        "vi": "Sông suối",
+        "en": "Rivers & streams"
+      },
+      "cover": "images/ui/cover_river.webp",
+      "music": "audio/music/river.ogg",
+      "winEffect": "water",
+      "accentColor": "#0277BD",
+      "source": "bundled"
+    },
+    {
+      "id": "mountain",
+      "order": 3,
+      "name": {
+        "vi": "Núi non",
+        "en": "Mountains"
+      },
+      "cover": "images/ui/cover_mountain.webp",
+      "music": "audio/music/mountain.ogg",
+      "winEffect": "mist",
+      "accentColor": "#5D4037",
+      "source": "bundled"
+    },
+    {
+      "id": "sea",
+      "order": 4,
+      "name": {
+        "vi": "Biển & bờ cát",
+        "en": "Sea & shore"
+      },
+      "cover": "images/ui/cover_sea.webp",
+      "music": "audio/music/sea.ogg",
+      "winEffect": "bubbles",
+      "accentColor": "#00838F",
+      "source": "bundled"
+    },
+    {
+      "id": "waterfall",
+      "order": 5,
+      "name": {
+        "vi": "Thác nước",
+        "en": "Waterfalls"
+      },
+      "cover": "images/ui/cover_waterfall.webp",
+      "music": "audio/music/waterfall.ogg",
+      "winEffect": "water",
+      "accentColor": "#00695C",
+      "source": "bundled"
+    },
+    {
+      "id": "flowers",
+      "order": 6,
+      "name": {
+        "vi": "Đồng hoa",
+        "en": "Flower fields"
+      },
+      "cover": "images/ui/cover_flowers.webp",
+      "music": "audio/music/flowers.ogg",
+      "winEffect": "petals",
+      "accentColor": "#AD1457",
+      "source": "bundled"
+    },
+    {
+      "id": "desert",
+      "order": 7,
+      "name": {
+        "vi": "Hoang mạc",
+        "en": "Desert"
+      },
+      "cover": "images/ui/cover_desert.webp",
+      "music": "audio/music/desert.ogg",
+      "winEffect": "sand",
+      "accentColor": "#E65100",
+      "source": "bundled"
+    },
+    {
+      "id": "snow",
+      "order": 8,
+      "name": {
+        "vi": "Băng tuyết",
+        "en": "Snow & ice"
+      },
+      "cover": "images/ui/cover_snow.webp",
+      "music": "audio/music/snow.ogg",
+      "winEffect": "snow",
+      "accentColor": "#1565C0",
+      "source": "bundled"
+    },
+    {
+      "id": "cave",
+      "order": 9,
+      "name": {
+        "vi": "Hang động",
+        "en": "Caves"
+      },
+      "cover": "images/ui/cover_cave.webp",
+      "music": "audio/music/cave.ogg",
+      "winEffect": "fireflies",
+      "accentColor": "#4527A0",
+      "source": "bundled"
+    },
+    {
+      "id": "aurora",
+      "order": 10,
+      "name": {
+        "vi": "Cực quang & trời đêm",
+        "en": "Aurora & night sky"
+      },
+      "cover": "images/ui/cover_aurora.webp",
+      "music": "audio/music/aurora.ogg",
+      "winEffect": "stars",
+      "accentColor": "#283593",
+      "source": "bundled"
+    }
+  ]
+}
