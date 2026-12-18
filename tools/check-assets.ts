@@ -11,9 +11,11 @@ const assets = join(root, 'assets');
 const errors: string[] = [];
 
 function webpSize(buf: Buffer): { w: number; h: number } | null {
-  if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
+  if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP')
+    return null;
   const chunk = buf.toString('ascii', 12, 16);
-  if (chunk === 'VP8 ') return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+  if (chunk === 'VP8 ')
+    return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
   if (chunk === 'VP8L') {
     const b = buf.readUInt32LE(21);
     return { w: (b & 0x3fff) + 1, h: ((b >> 14) & 0x3fff) + 1 };
@@ -29,7 +31,8 @@ function checkImage(rel: string, w: number, h: number, maxKb: number) {
   const size = webpSize(buf);
   if (!size) return errors.push(`không phải WebP: ${rel}`);
   if (size.w !== w || size.h !== h) errors.push(`${rel}: ${size.w}×${size.h}, cần ${w}×${h}`);
-  if (buf.length > maxKb * 1024) errors.push(`${rel}: ${(buf.length / 1024).toFixed(0)} KB > ${maxKb} KB`);
+  if (buf.length > maxKb * 1024)
+    errors.push(`${rel}: ${(buf.length / 1024).toFixed(0)} KB > ${maxKb} KB`);
 }
 
 function checkFile(rel: string, maxKb: number) {
@@ -37,10 +40,13 @@ function checkFile(rel: string, maxKb: number) {
   if (!existsSync(file)) return errors.push(`thiếu file: ${rel}`);
   const kb = statSync(file).size / 1024;
   if (kb > maxKb) errors.push(`${rel}: ${kb.toFixed(0)} KB > ${maxKb} KB`);
-  if (rel.endsWith('.ogg') && readFileSync(file).toString('ascii', 0, 4) !== 'OggS') errors.push(`không phải OGG: ${rel}`);
+  if (rel.endsWith('.ogg') && readFileSync(file).toString('ascii', 0, 4) !== 'OggS')
+    errors.push(`không phải OGG: ${rel}`);
 }
 
-const levels = JSON.parse(readFileSync(join(assets, 'config/levels.json'), 'utf8')).levels as { image: string }[];
+const levels = JSON.parse(readFileSync(join(assets, 'config/levels.json'), 'utf8')).levels as {
+  image: string;
+}[];
 const themes = JSON.parse(readFileSync(join(assets, 'config/themes.json'), 'utf8')).themes as {
   cover: string;
   music: string;
@@ -53,7 +59,18 @@ for (const t of themes) {
   checkFile(t.music, 1536);
 }
 checkFile('audio/music/menu.ogg', 1536);
-for (const s of ['pickup', 'snap', 'drop', 'rotate', 'preview', 'tick', 'win', 'lose', 'unlock', 'button']) {
+for (const s of [
+  'pickup',
+  'snap',
+  'drop',
+  'rotate',
+  'preview',
+  'tick',
+  'win',
+  'lose',
+  'unlock',
+  'button',
+]) {
   checkFile(`audio/sfx/${s}.ogg`, 300);
 }
 
