@@ -64,7 +64,8 @@
     "check": "npm run lint && npm run typecheck && npm test -- --ci",
     "gen:levels": "node --no-warnings tools/gen-levels.ts",
     "gen:placeholders": "python3 tools/gen-placeholders.py",
-    "check:assets": "node --no-warnings tools/check-assets.ts"
+    "check:assets": "node --no-warnings tools/check-assets.ts",
+    "gen:audio": "python3 tools/gen-audio.py"
   },
   "private": true
 }
