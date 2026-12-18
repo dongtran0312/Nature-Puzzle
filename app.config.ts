@@ -13,6 +13,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: flavor === 'prod' ? 'Nature Puzzle' : 'Nature Puzzle (dev)',
   slug: 'nature-puzzle',
+  // Project nằm trong team trên expo.dev, không phải tài khoản cá nhân.
+  owner: 'dongtran031293s-team',
   version: '0.1.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
