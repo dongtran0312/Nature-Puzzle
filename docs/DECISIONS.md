@@ -53,3 +53,9 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Cách chính: `npx eas-cli@latest build -p android --profile preview` (cần tài khoản Expo).
 - Phụ: workflow GitHub Actions `preview-apk.yml` (chạy tay) build APK bằng Gradle, ký debug keystore — chỉ để chơi thử, không cần tài khoản Expo.
 - `eas.json`: `appVersionSource: remote`, production `autoIncrement` versionCode.
+
+## D-010 · EAS build qua GitHub Actions, tự tra Project ID
+
+- Project trên expo.dev thuộc team `dongtran031293s-team` → `owner` trong `app.config.ts`.
+- Workflow `eas-build.yml` chỉ cần secret `EXPO_TOKEN`. Lần đầu nó gọi GraphQL `app.byFullName("@dongtran031293s-team/nature-puzzle")` để lấy Project ID, ghi vào `app.config.ts` và commit lại (`[skip ci]`). ID phải nằm trong repo vì máy build EAS đọc lại file config.
+- `eas build --non-interactive` tự sinh keystore Android trên server EAS ở lần build đầu (đã kiểm tra mã nguồn eas-cli: `CreateKeystore` → `generateRandomKeystoreAsync`).
