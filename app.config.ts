@@ -72,6 +72,9 @@ export default ({ config }: ConfigContext): ExpoConfig =>
             targetSdkVersion: 36,
             // Chỉ ABI của điện thoại thật: build EAS 4 ABI bị hết RAM, AAB cũng nhỏ hơn. Xem D-021.
             buildArchs: ['armeabi-v7a', 'arm64-v8a'],
+            // Tắt R8: trên máy EAS miễn phí R8 làm hết RAM. Bật lại nếu dùng máy build lớn. Xem D-021.
+            enableMinifyInReleaseBuilds: false,
+            enableShrinkResourcesInReleaseBuilds: false,
             // R8 (bật mặc định ở bản release) xoá constructor của *_Impl mà Room tạo bằng reflection
             // → WorkManager (kéo vào bởi SDK quảng cáo) sập khi mở app. Xem docs/DECISIONS.md D-019.
             extraProguardRules: [
