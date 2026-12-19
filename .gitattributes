@@ -1,0 +1,2 @@
+# Luôn dùng LF (Prettier và CI chạy trên Linux), kể cả trên Windows bật core.autocrlf.
+* text=auto eol=lf
