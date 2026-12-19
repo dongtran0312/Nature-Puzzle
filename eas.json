@@ -19,6 +19,13 @@
       "autoIncrement": true,
       "android": { "buildType": "app-bundle" },
       "env": { "EXPO_PUBLIC_FLAVOR": "prod" }
+    },
+    "production-apk": {
+      "extends": "production",
+      "autoIncrement": false,
+      "environment": "production",
+      "distribution": "internal",
+      "android": { "buildType": "apk" }
     }
   },
   "submit": {
