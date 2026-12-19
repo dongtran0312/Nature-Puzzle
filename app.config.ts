@@ -13,14 +13,19 @@ const ADMOB_SAMPLE_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
 
 const flavor = process.env.EXPO_PUBLIC_FLAVOR === 'prod' ? 'prod' : 'dev';
 
-// R8 chạy trong Gradle daemon; heap mặc định 2 GB làm daemon chết trên EAS. Xem D-021.
-const GRADLE_JVMARGS = '-Xmx4096m -XX:MaxMetaspaceSize=1024m';
+// Build release trên EAS hết RAM (R8 + biên dịch C++ song song) → Gradle daemon bị tắt. Xem D-021.
+const GRADLE_PROPS: Record<string, string> = {
+  'org.gradle.jvmargs': '-Xmx3072m -XX:MaxMetaspaceSize=1024m',
+  'org.gradle.workers.max': '2',
+};
 const withGradleHeap = (c: ExpoConfig) =>
   withGradleProperties(c, (mod) => {
     mod.modResults = mod.modResults.filter(
-      (p) => !(p.type === 'property' && p.key === 'org.gradle.jvmargs'),
+      (p) => !(p.type === 'property' && p.key in GRADLE_PROPS),
     );
-    mod.modResults.push({ type: 'property', key: 'org.gradle.jvmargs', value: GRADLE_JVMARGS });
+    for (const [key, value] of Object.entries(GRADLE_PROPS)) {
+      mod.modResults.push({ type: 'property', key, value });
+    }
     return mod;
   });
 

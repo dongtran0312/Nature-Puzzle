@@ -127,4 +127,4 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Build `production` trên EAS (4 vCPU, 15,6 GB RAM) hai lần liền chết ở bước CMake (`Gradle build daemon disappeared unexpectedly`) khi biên dịch native cho cả 4 ABI.
 - `expo-build-properties` → `buildArchs: ['armeabi-v7a', 'arm64-v8a']`. Điện thoại Android thật đều là ARM; bỏ x86/x86_64 (emulator, một số Chromebook) giảm nửa thời gian biên dịch native và dung lượng AAB.
 - Workflow `emulator-smoke.yml` vẫn truyền `-PreactNativeArchitectures=x86_64` nên không bị ảnh hưởng.
-- Bỏ x86 vẫn chưa đủ: daemon tiếp tục chết ở `minifyReleaseWithR8`. R8 chạy trong Gradle daemon với heap mặc định của Expo (`-Xmx2048m`), quá sát. `app.config.ts` thêm plugin nhỏ (`withGradleProperties`) đặt `org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m`.
+- Bỏ x86 vẫn chưa đủ: daemon tiếp tục chết ở `minifyReleaseWithR8`, kể cả khi heap 4 GB, tức là cả máy hết RAM (R8 chạy cùng lúc nhiều tiến trình biên dịch C++). `app.config.ts` thêm plugin nhỏ (`withGradleProperties`): `org.gradle.workers.max=2`, `org.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=1024m`.
