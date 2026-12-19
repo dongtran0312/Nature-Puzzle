@@ -1,7 +1,7 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-// Package tạm theo SPEC §1 — PHẢI đổi trước khi phát hành (không đổi được sau khi lên Play).
-const ANDROID_PACKAGE = 'com.example.naturepuzzle';
+// Package chính thức (studio anhbanmai). KHÔNG đổi nữa: Play khoá package sau lần tải lên đầu tiên.
+const ANDROID_PACKAGE = 'com.anhbanmai.naturepuzzle';
 
 // ID project EAS (không phải bí mật) — điền vào đây sau khi tạo project trên expo.dev.
 // Phải viết cứng trong repo: máy build của EAS đọc lại file này và không có biến môi trường của GitHub.

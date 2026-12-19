@@ -114,3 +114,10 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Expo SDK 58 bật `android.enableMinifyInReleaseBuilds=true`. Bản release đầu tiên văng ngay khi mở app: `Failed to create an instance of androidx.work.impl.WorkDatabase`. Tái hiện được trên emulator bằng workflow `emulator-smoke.yml`.
 - Nguyên nhân: R8 xoá constructor không tham số của `WorkDatabase_Impl` (Room tạo lớp này bằng reflection). WorkManager do SDK quảng cáo của Google kéo vào.
 - Cách sửa: thêm `extraProguardRules` trong `expo-build-properties` để giữ `<init>()` của mọi lớp con của `RoomDatabase`.
+
+## D-020 · Package, studio và icon
+
+- Chủ dự án chốt studio `anhbanmai`, package `com.anhbanmai.naturepuzzle` (đã kiểm tra chưa có trên Play). Không đổi được sau lần tải lên Play đầu tiên.
+- Icon: mẫu "Bốn màu" (bốn mảnh ghép quanh bông hoa, nền `#7E57C2`). Không có nhân vật, để app không bị coi là nhắm tới trẻ em (SPEC §14 vẫn không đăng ký Families).
+- Icon Play 512×512 (32-bit PNG) nằm ở `assets/store/play-icon-512.png`. Không bo góc, không đổ bóng: Play tự thêm.
+- Đổi package nghĩa là app mới với Android: bản `com.example.*` cũ trên máy thử phải gỡ tay, và EAS tạo keystore mới cho package này.

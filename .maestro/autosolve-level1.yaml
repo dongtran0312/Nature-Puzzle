@@ -1,6 +1,6 @@
 # E2E (SPEC §12): màn 1 → "Tự giải" → màn hình thắng → màn 2 đã mở.
 # Cần APK flavor dev (nút Tự giải chỉ có ở bản dev). Chạy: maestro test .maestro/
-appId: com.example.naturepuzzle
+appId: com.anhbanmai.naturepuzzle
 name: Tự giải màn 1 rồi mở màn 2
 ---
 - launchApp:

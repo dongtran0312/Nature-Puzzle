@@ -67,6 +67,16 @@ Mọi ID đều lấy từ biến môi trường `EXPO_PUBLIC_*` (danh sách đ�
 | Daily      | `EXPO_PUBLIC_DAILY_BASE_URL`                                                            | [`docs/daily_manifest.md`](docs/daily_manifest.md)                           |
 | Chính sách | `EXPO_PUBLIC_PRIVACY_POLICY_URL`                                                        | Host [`docs/privacy_policy.md`](docs/privacy_policy.md) (ví dụ GitHub Pages) |
 
+Website miễn phí: một site Firebase Hosting (`<tên>.web.app`) chứa được cả chính sách bảo mật, `app-ads.txt` (ở gốc site) và manifest daily. AdMob chấp nhận địa chỉ này làm website nhà phát triển.
+
+Thiếu ID AdMob thì bản `prod` tự dùng quảng cáo test: chỉ dùng cho track thử nội bộ, không phát hành công khai.
+
+## Nộp lên Google Play
+
+1. Lần đầu: tạo app trên Play Console, rồi **tải AAB đầu tiên lên tay** (Play API không tạo được bản đầu). Icon 512 cho trang Store: `assets/store/play-icon-512.png`.
+2. Play Console → API access → tạo service account, cấp quyền Release cho app, tải khoá JSON. Đưa khoá lên EAS: `npx eas-cli@latest credentials -p android` → Google Service Account. Không commit khoá.
+3. Các lần sau: `npx eas-cli@latest submit -p android --latest` đẩy bản build mới nhất lên track `internal` ở dạng nháp (`eas.json` → `submit.production`). Vào Play Console để phát hành.
+
 ## Thay nội dung
 
 - **Ảnh màn**: `assets/images/themes/<chủ đề>/1-5.webp`. Dùng WebP dọc 3:4 (khuyến nghị 1536×2048), mỗi file dưới 600 KB. Giữ nguyên tên file.
@@ -77,7 +87,7 @@ Mọi ID đều lấy từ biến môi trường `EXPO_PUBLIC_*` (danh sách đ�
 
 ## Trước khi phát hành
 
-- [ ] Đổi package tạm `com.example.naturepuzzle` trong `app.config.ts`. Sau khi lên Play thì không đổi được nữa. Đổi luôn `appId` trong `.maestro/*.yaml`.
+- [x] Package chính thức: `com.anhbanmai.naturepuzzle` (không đổi được sau khi lên Play).
 - [ ] Thay ảnh thật. Kiểm tra 60 fps ở màn 50 trên máy thật (bản release).
 - [ ] Đặt các ID thật (bảng trên) và host chính sách bảo mật.
 - [ ] Play Console: Data safety (quảng cáo, Play Games), xếp hạng nội dung, đánh dấu "Có quảng cáo", `app-ads.txt`.

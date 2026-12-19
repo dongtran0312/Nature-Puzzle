@@ -48,3 +48,7 @@ yarn-error.*
 google-services.json
 credentials.json
 .env
+
+# Khoá service account Google Play (eas submit) — tải lên EAS, không commit
+*service-account*.json
+pc-api-*.json

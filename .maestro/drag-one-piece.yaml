@@ -1,5 +1,5 @@
 # E2E (SPEC §12): kéo thả thật ít nhất 1 mảnh từ khay lên bảng.
-appId: com.example.naturepuzzle
+appId: com.anhbanmai.naturepuzzle
 name: Kéo một mảnh từ khay lên bảng
 ---
 - launchApp:

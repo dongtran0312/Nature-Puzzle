@@ -516,7 +516,7 @@ Hết mỗi giai đoạn: dừng lại, báo cáo (đã làm gì, test nào đã
 Các mục dưới đây đang dùng giá trị mặc định. Nếu chủ dự án không sửa, agent làm theo mặc định.
 
 - [ ] **Đối tượng người chơi:** mặc định là mọi lứa tuổi nhưng **không** đăng ký chương trình dành cho trẻ em (Families). Nếu nhắm tới trẻ em thì quy tắc quảng cáo và Play Games khác hẳn, phải sửa spec trước giai đoạn 6.
-- [ ] **Tên app và package:** đang là tạm (Nature Puzzle / `com.example.naturepuzzle`).
+- [x] **Tên app và package:** Nature Puzzle / `com.anhbanmai.naturepuzzle` (studio anhbanmai, chốt 2026-12-19).
 - [ ] **Phong cách ảnh:** tranh màu nước hay ảnh chân thực. Chọn một và giữ cho cả 50 màn.
 - [ ] **Host manifest daily:** Cloudflare R2 hay Firebase Hosting, và ai cập nhật ảnh mỗi 2 tháng.
 - [ ] **Cân bằng độ khó:** chỉnh lại sau khi chơi thử giai đoạn 4.

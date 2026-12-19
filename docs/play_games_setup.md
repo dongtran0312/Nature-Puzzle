@@ -8,7 +8,7 @@ không hiện nút Bảng xếp hạng / Thành tích.
 1. Play Console → app Nature Puzzle → **Grow users → Play Games Services → Setup and management → Configuration**.
 2. Chọn _No, my game doesn't use Google APIs_ → tạo project mới.
 3. **Credentials → Add credential → Android**:
-   - Package name: giống `ANDROID_PACKAGE` trong `app.config.ts` (đổi khỏi `com.example.…` trước).
+   - Package name: giống `ANDROID_PACKAGE` trong `app.config.ts` (`com.anhbanmai.naturepuzzle`).
    - SHA-1: lấy từ `npx eas-cli credentials -p android` (keystore EAS) **và** SHA-1 "App signing key"
      trong Play Console → Setup → App integrity (bản tải từ Play dùng khoá này).
 4. Ghi lại **Project ID** (chuỗi số, ví dụ `123456789012`) → `EXPO_PUBLIC_PGS_APP_ID`.

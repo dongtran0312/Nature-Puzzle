@@ -3,7 +3,7 @@
 # (dùng trong .github/workflows/emulator-smoke.yml).
 set -u
 APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
-PKG=com.example.naturepuzzle
+PKG=com.anhbanmai.naturepuzzle
 
 screen_text() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
