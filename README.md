@@ -43,12 +43,13 @@ maestro test .maestro/ # E2E trên emulator (cài APK flavor dev trước)
 
 ## Build
 
-| Mục đích     | Lệnh                                                           | Kết quả                              |
-| ------------ | -------------------------------------------------------------- | ------------------------------------ |
-| Dev client   | `npx eas-cli@latest build -p android --profile development`    | APK có dev menu                      |
-| Chơi thử     | `npx eas-cli@latest build -p android --profile preview`        | APK cài trực tiếp                    |
-| Nộp Play     | `npx eas-cli@latest build -p android --profile production`     | AAB (`prod` flavor)                  |
-| Thử bản Play | `npx eas-cli@latest build -p android --profile production-apk` | APK `prod`, cùng keystore, cài thẳng |
+| Mục đích                          | Lệnh                                                           | Kết quả                                                                   |
+| --------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Dev client                        | `npx eas-cli@latest build -p android --profile development`    | APK có dev menu                                                           |
+| Chơi thử                          | `npx eas-cli@latest build -p android --profile preview`        | APK cài trực tiếp                                                         |
+| Nộp Play                          | `npx eas-cli@latest build -p android --profile production`     | AAB (`prod` flavor)                                                       |
+| Thử bản Play                      | `npx eas-cli@latest build -p android --profile production-apk` | APK `prod`, cùng keystore, cài thẳng                                      |
+| AAB nộp Play (không tốn lượt EAS) | GitHub → Actions → **Production AAB (no EAS)** → Run workflow  | Cần secrets keystore, xem đầu file `.github/workflows/production-aab.yml` |
 
 Build trên GitHub (tab **Actions**, chạy tay):
 

@@ -129,3 +129,10 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Workflow `emulator-smoke.yml` vẫn truyền `-PreactNativeArchitectures=x86_64` nên không bị ảnh hưởng.
 - Bỏ x86 vẫn chưa đủ: daemon tiếp tục chết ở `minifyReleaseWithR8`, kể cả khi heap 4 GB, tức là cả máy hết RAM (R8 chạy cùng lúc nhiều tiến trình biên dịch C++). `app.config.ts` thêm plugin nhỏ (`withGradleProperties`): `org.gradle.workers.max=2`, `org.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=1024m`.
 - Vẫn chết (lúc thì ở R8, lúc thì ở biên dịch Skia, có lần treo tới 45 phút). Chủ dự án chọn dùng EAS miễn phí ⇒ **tắt R8** (`enableMinifyInReleaseBuilds: false`, `enableShrinkResourcesInReleaseBuilds: false`). Đổi lại: code Java không được rút gọn, app nặng thêm vài MB. Quy tắc giữ lớp ở D-019 vẫn để nguyên, có hiệu lực lại khi bật R8 (khi chuyển sang máy build lớn).
+
+## D-022 · Build AAB production trên GitHub Actions
+
+- AAB trên EAS miễn phí vẫn hết RAM dù APK cùng cấu hình qua được, rồi hết lượt build tháng 12/2026. Chủ dự án chọn build trên GitHub Actions (máy 16 GB RAM, miễn phí cho repo công khai).
+- Workflow `production-aab.yml` (chạy tay): `expo prebuild`, `gradlew bundleRelease`, ký bằng **chính keystore EAS** qua `-Pandroid.injected.signing.*` (không sửa `android/`). Keystore và mật khẩu chỉ nằm trong GitHub Secrets.
+- Biến production (ID AdMob/PGS) kéo từ expo.dev bằng `eas env:pull` nếu có secret `EXPO_TOKEN`, để chỉ có một nơi lưu ID.
+- versionCode do workflow đặt (mặc định `100 + số lần chạy`), không dùng bộ đếm remote của EAS. Nếu sau này lại build trên EAS, đặt bộ đếm EAS cao hơn bản đã lên Play (`eas build:version:set`).
