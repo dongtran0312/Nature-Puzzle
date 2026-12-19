@@ -13,5 +13,8 @@ echo "===== CRASH / ERROR LOG ====="
 adb logcat -d -v brief | grep -E "AndroidRuntime|FATAL|ReactNativeJS|ReactNative|Expo|PlayGames|Ads|libc|DEBUG|SoLoader|Reanimated|Worklets|Skia|System.err" | tail -300
 echo "===== FULL LOG TAIL ====="
 adb logcat -d -v brief | tail -150
+echo "===== SCREEN TEXT ====="
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 &&
+  adb shell cat /sdcard/ui.xml | grep -oE '(text|content-desc)="[^"]+"' | sort -u | head -60
 adb exec-out screencap -p > smoke.png || true
 exit 0

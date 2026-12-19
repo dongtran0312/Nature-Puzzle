@@ -108,3 +108,9 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 ## D-018 · Không có slider
 
 - SPEC §7.1 không có thư viện slider, nên âm lượng dùng nút −/+ theo bước 10%. Nút vẫn hỗ trợ `accessibilityActions` increment/decrement cho TalkBack.
+
+## D-019 · Quy tắc R8 cho Room/WorkManager
+
+- Expo SDK 58 bật `android.enableMinifyInReleaseBuilds=true`. Bản release đầu tiên văng ngay khi mở app: `Failed to create an instance of androidx.work.impl.WorkDatabase`. Tái hiện được trên emulator bằng workflow `emulator-smoke.yml`.
+- Nguyên nhân: R8 xoá constructor không tham số của `WorkDatabase_Impl` (Room tạo lớp này bằng reflection). WorkManager do SDK quảng cáo của Google kéo vào.
+- Cách sửa: thêm `extraProguardRules` trong `expo-build-properties` để giữ `<init>()` của mọi lớp con của `RoomDatabase`.

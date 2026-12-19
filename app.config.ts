@@ -52,6 +52,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           // Xem docs/DECISIONS.md (D-004)
           minSdkVersion: 24,
           targetSdkVersion: 36,
+          // R8 (bật mặc định ở bản release) xoá constructor của *_Impl mà Room tạo bằng reflection
+          // → WorkManager (kéo vào bởi SDK quảng cáo) sập khi mở app. Xem docs/DECISIONS.md D-019.
+          extraProguardRules: [
+            '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
+            '-keep class androidx.work.impl.WorkDatabase_Impl { *; }',
+          ].join('\n'),
         },
       },
     ],
