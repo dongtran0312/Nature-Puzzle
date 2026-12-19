@@ -121,3 +121,9 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Icon: mẫu "Bốn màu" (bốn mảnh ghép quanh bông hoa, nền `#7E57C2`). Không có nhân vật, để app không bị coi là nhắm tới trẻ em (SPEC §14 vẫn không đăng ký Families).
 - Icon Play 512×512 (32-bit PNG) nằm ở `assets/store/play-icon-512.png`. Không bo góc, không đổ bóng: Play tự thêm.
 - Đổi package nghĩa là app mới với Android: bản `com.example.*` cũ trên máy thử phải gỡ tay, và EAS tạo keystore mới cho package này.
+
+## D-021 · Chỉ build ABI ARM
+
+- Build `production` trên EAS (4 vCPU, 15,6 GB RAM) hai lần liền chết ở bước CMake (`Gradle build daemon disappeared unexpectedly`) khi biên dịch native cho cả 4 ABI.
+- `expo-build-properties` → `reactNativeArchitectures: ['armeabi-v7a', 'arm64-v8a']`. Điện thoại Android thật đều là ARM; bỏ x86/x86_64 (emulator, một số Chromebook) giảm nửa thời gian biên dịch native và dung lượng AAB.
+- Workflow `emulator-smoke.yml` vẫn truyền `-PreactNativeArchitectures=x86_64` nên không bị ảnh hưởng.
