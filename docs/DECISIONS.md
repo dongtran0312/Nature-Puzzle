@@ -125,5 +125,5 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 ## D-021 · Chỉ build ABI ARM
 
 - Build `production` trên EAS (4 vCPU, 15,6 GB RAM) hai lần liền chết ở bước CMake (`Gradle build daemon disappeared unexpectedly`) khi biên dịch native cho cả 4 ABI.
-- `expo-build-properties` → `reactNativeArchitectures: ['armeabi-v7a', 'arm64-v8a']`. Điện thoại Android thật đều là ARM; bỏ x86/x86_64 (emulator, một số Chromebook) giảm nửa thời gian biên dịch native và dung lượng AAB.
+- `expo-build-properties` → `buildArchs: ['armeabi-v7a', 'arm64-v8a']`. Điện thoại Android thật đều là ARM; bỏ x86/x86_64 (emulator, một số Chromebook) giảm nửa thời gian biên dịch native và dung lượng AAB.
 - Workflow `emulator-smoke.yml` vẫn truyền `-PreactNativeArchitectures=x86_64` nên không bị ảnh hưởng.
