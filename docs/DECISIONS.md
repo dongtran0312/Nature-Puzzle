@@ -136,3 +136,11 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Workflow `production-aab.yml` (chạy tay): `expo prebuild`, `gradlew bundleRelease`, ký bằng **chính keystore EAS** qua `-Pandroid.injected.signing.*` (không sửa `android/`). Keystore và mật khẩu chỉ nằm trong GitHub Secrets.
 - Biến production (ID AdMob/PGS) kéo từ expo.dev bằng `eas env:pull` nếu có secret `EXPO_TOKEN`, để chỉ có một nơi lưu ID.
 - versionCode do workflow đặt (mặc định `100 + số lần chạy`), không dùng bộ đếm remote của EAS. Nếu sau này lại build trên EAS, đặt bộ đếm EAS cao hơn bản đã lên Play (`eas build:version:set`).
+
+## D-023 · Tự cập nhật qua EAS Update cho điện thoại thử
+
+- Chủ dự án muốn cài một bản lên điện thoại và để app tự cập nhật mỗi khi đẩy code lên GitHub (21/12/2026). Thêm `expo-updates` (chủ dự án đồng ý thêm thư viện ngoài SPEC §7.1).
+- `runtimeVersion: { policy: 'appVersion' }`: bản cập nhật chỉ tới build cùng `version`. Đổi phần native (thư viện mới, quyền, icon, package, plugin) thì **tăng `version`** trong `app.config.ts` và build lại APK/AAB, nếu không bản cập nhật JS mới có thể làm app văng.
+- Kênh: build lấy kênh từ `EXPO_UPDATES_CHANNEL` (mặc định `production`); build trên EAS lấy từ `eas.json` (`production`, `preview`).
+- `phone-apk.yml` (chạy tay): APK prod flavor, kênh `test`, ký bằng keystore EAS, versionCode mặc định `50 + số lần chạy` (nhỏ hơn AAB để Play cập nhật đè được).
+- `eas-update-test.yml`: mỗi lần push lên `main` (trừ docs) chạy `eas update --branch test` với biến môi trường production. Kênh `production` (người dùng Play) không nhận bản này; khi muốn đẩy OTA cho Play thì đăng lên branch `production` có chủ đích.

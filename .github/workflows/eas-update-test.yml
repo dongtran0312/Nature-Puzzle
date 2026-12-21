@@ -1,0 +1,46 @@
+# Mỗi lần đẩy code lên main: đăng bản cập nhật OTA lên kênh "test" của EAS Update (miễn phí trong hạn mức gói Free).
+# Chỉ tới điện thoại cài APK từ workflow "Phone APK (kênh test)". Bản trên Play nghe kênh "production" nên không bị ảnh hưởng.
+# Cần secret EXPO_TOKEN. Bản cập nhật chỉ áp dụng cho build cùng version (runtimeVersion = appVersion). Xem D-023.
+name: EAS Update (kênh test)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: eas-update-test
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXPO_PUBLIC_FLAVOR: prod
+      EXPO_UPDATES_CHANNEL: test
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Kiểm tra EXPO_TOKEN
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Thiếu secret EXPO_TOKEN."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tạo kênh test (nếu chưa có)
+        run: npx -y eas-cli@latest channel:create test --non-interactive || echo "Kênh test đã có"
+      - name: Đăng bản cập nhật
+        env:
+          MSG: ${{ github.event.head_commit.message || 'Cập nhật thủ công' }}
+        run: |
+          npx -y eas-cli@latest update --branch test --platform android \
+            --environment production --message "${MSG%%$'\n'*}" --non-interactive

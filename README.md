@@ -95,3 +95,9 @@ Thiếu ID AdMob thì bản `prod` tự dùng quảng cáo test: chỉ dùng cho
 - [ ] Play Console: Data safety (quảng cáo, Play Games), xếp hạng nội dung, đánh dấu "Có quảng cáo", `app-ads.txt`.
 - [ ] Nội dung store listing: [`docs/store_listing.md`](docs/store_listing.md).
 - [ ] Tài khoản developer cá nhân mới: chạy closed testing với đủ số tester và số ngày theo quy định hiện hành.
+
+## Điện thoại thử tự cập nhật (D-023)
+
+1. Actions → **Phone APK (kênh test)** → Run workflow, tải APK ở Artifacts, cài lên điện thoại.
+2. Từ đó, mỗi lần đẩy code lên `main`, workflow **EAS Update (kênh test)** tự đăng bản cập nhật. Mở app, đóng hẳn rồi mở lại để thấy bản mới.
+3. Đổi phần native (thư viện, quyền, icon…) thì tăng `version` trong `app.config.ts` rồi build lại APK.

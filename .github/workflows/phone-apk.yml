@@ -1,0 +1,86 @@
+# Build APK đã ký (cùng keystore với bản Play) để cài lên điện thoại thử. Nghe kênh EAS Update "test":
+# sau khi cài, mỗi lần đẩy code lên main thì app tự cập nhật (workflow "EAS Update (kênh test)"). Chạy tay. Xem D-023.
+# Secrets cần có (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_BASE64   keystore tải từ EAS (`eas credentials`), mã hoá base64
+#   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+#   EXPO_TOKEN (tuỳ chọn)     để kéo biến môi trường production (ID AdMob/PGS thật) từ expo.dev
+# Xem D-022, D-023.
+name: Phone APK (kênh test)
+
+on:
+  workflow_dispatch:
+    inputs:
+      versionCode:
+        description: 'versionCode (để trống = 50 + số lần chạy). Nên nhỏ hơn bản trên Play để sau này Play cập nhật đè được.'
+        required: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_FLAVOR: prod
+      EXPO_UPDATES_CHANNEL: test
+    steps:
+      - name: Kiểm tra secrets keystore
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$KSP" ] || [ -z "$KA" ] || [ -z "$KP" ]; then
+            echo "::error::Thiếu secret keystore. Xem đầu file workflow."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+
+      - name: Kéo biến production từ EAS
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::warning::Không có EXPO_TOKEN: build dùng ID quảng cáo test, chỉ được nộp track internal."
+            exit 0
+          fi
+          npx -y eas-cli@latest env:pull --environment production --non-interactive
+
+      - run: npx expo prebuild -p android --no-install --clean
+
+      - name: Đặt versionCode
+        run: |
+          VC="${{ inputs.versionCode }}"
+          [ -n "$VC" ] || VC=$((50 + ${{ github.run_number }}))
+          sed -i -E "s/versionCode [0-9]+/versionCode $VC/" android/app/build.gradle
+          grep -n "versionCode" android/app/build.gradle
+
+      - name: Gradle assembleRelease (ký bằng keystore của EAS)
+        working-directory: android
+        env:
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release.jks" \
+            -Pandroid.injected.signing.store.password="$KSP" \
+            -Pandroid.injected.signing.key.alias="$KA" \
+            -Pandroid.injected.signing.key.password="$KP"
+          rm -f "$RUNNER_TEMP/release.jks"
+          ls -la app/build/outputs/apk/release/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nature-puzzle-phone-apk
+          path: android/app/build/outputs/apk/release/*.apk
