@@ -110,7 +110,11 @@
     "credits": "Credits",
     "creditsText": "Sound and music: generated in code (CC0). Photos: Pexels (Pexels license, free to use). Software: Expo, React Native, Skia and open-source libraries.",
     "version": "Version {{version}}",
-    "debugUnlock": "Unlock all levels (dev build)"
+    "debugUnlock": "Unlock all levels (dev build)",
+    "soundCheck": "Sound check (test build)",
+    "testMusic": "Play test music",
+    "testSfx": "Play test sound effect",
+    "testVibrate": "Test vibration"
   },
   "common": {
     "back": "Back",

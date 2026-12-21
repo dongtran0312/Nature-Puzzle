@@ -110,7 +110,11 @@
     "credits": "Ghi công",
     "creditsText": "Âm thanh và nhạc: tự tạo bằng chương trình (CC0). Ảnh: Pexels (giấy phép Pexels, dùng miễn phí). Phần mềm: Expo, React Native, Skia và các thư viện mã nguồn mở.",
     "version": "Phiên bản {{version}}",
-    "debugUnlock": "Mở hết màn (bản dev)"
+    "debugUnlock": "Mở hết màn (bản dev)",
+    "soundCheck": "Kiểm tra âm thanh (bản thử)",
+    "testMusic": "Phát thử nhạc nền",
+    "testSfx": "Phát thử hiệu ứng",
+    "testVibrate": "Thử rung"
   },
   "common": {
     "back": "Quay lại",

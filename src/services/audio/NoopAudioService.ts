@@ -10,4 +10,7 @@ export class NoopAudioService implements AudioService {
   setHapticsEnabled(): void {}
   onAppBackground(): void {}
   onAppForeground(): void {}
+  debugInfo(): string {
+    return 'noop';
+  }
 }

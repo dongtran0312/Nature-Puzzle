@@ -31,6 +31,8 @@ export interface AudioService {
   /** App vào nền → tắt nhạc; quay lại → tiếp tục. */
   onAppBackground(): void;
   onAppForeground(): void;
+  /** Mô tả tình trạng nhạc, để chẩn đoán trên máy thật. */
+  debugInfo(): string;
 }
 
 /** Áp dụng cài đặt âm thanh đã lưu lên một AudioService. */

@@ -6,6 +6,7 @@ import type { AudioService, HapticKind, MusicTrack, SfxName } from './AudioServi
 
 export const FADE_MS = 800;
 const FADE_STEPS = 16;
+const WATCHDOG_MS = 2000;
 
 /** Mẫu rung trên Android (ms): số = rung một lần; mảng = [chờ, rung, chờ, rung…]. */
 export const VIBRATION: Record<HapticKind, number | number[]> = {
@@ -35,10 +36,15 @@ export class ExpoAudioService implements AudioService {
   private fading = new Map<AudioPlayer, ReturnType<typeof setInterval>>();
   private sfx = new Map<SfxName, AudioPlayer>();
   private background = false;
+  private watchdog: ReturnType<typeof setInterval> | null = null;
+  private musicStartedAt = 0;
+  private restarts = 0;
+  private lastError: string | null = null;
 
   constructor(private readonly sources: Sources) {
     setAudioModeAsync({
-      playsInSilentMode: false,
+      // Android: false thì expo-audio chặn phát khi máy để rung/im lặng (D-028). Game phát theo âm lượng media.
+      playsInSilentMode: true,
       shouldPlayInBackground: false,
       interruptionMode: 'mixWithOthers',
     }).catch(() => undefined);
@@ -52,22 +58,88 @@ export class ExpoAudioService implements AudioService {
     if (old) this.fade(old, old.volume, 0, () => this.dispose(old));
     try {
       const p = createAudioPlayer(this.sources.music[track]);
+      this.music = p;
+      this.musicStartedAt = Date.now();
+      // Một số máy Android bỏ qua play() / volume / loop đặt trước khi file nạp xong (D-028):
+      // đặt lại tất cả khi nạp xong, và có bộ canh định kỳ phát lại nếu nhạc lẽ ra phải chạy.
+      const start = () => {
+        if (this.music !== p) return;
+        try {
+          p.loop = true;
+          if (!this.background && this.musicVolume > 0) {
+            if (!p.playing) p.play();
+            if (!this.fading.has(p)) this.fade(p, p.volume, this.musicVolume);
+          }
+        } catch (e) {
+          this.noteError(e);
+        }
+      };
       p.loop = true;
       p.volume = 0;
-      this.music = p;
-      if (!this.background && this.musicVolume > 0) p.play();
-      // Một số máy bỏ qua play() khi file chưa nạp xong: phát lại lúc nạp xong (D-027).
-      if (!p.isLoaded) {
+      if (p.isLoaded) start();
+      else {
         const sub = p.addListener('playbackStatusUpdate', (st) => {
           if (!st.isLoaded) return;
           sub.remove();
-          if (this.music === p && !p.playing && !this.background && this.musicVolume > 0) p.play();
+          start();
         });
+        if (!this.background && this.musicVolume > 0) p.play();
       }
-      this.fade(p, 0, this.musicVolume);
+      this.ensureWatchdog();
     } catch (e) {
-      console.warn('[audio] music', e);
+      this.noteError(e);
     }
+  }
+
+  /** Mỗi 2 giây: nhạc lẽ ra phải chạy mà đang dừng thì phát lại, âm lượng lệch thì chỉnh. */
+  private ensureWatchdog() {
+    if (this.watchdog) return;
+    this.watchdog = setInterval(() => {
+      const p = this.music;
+      if (!p || this.background || this.musicVolume <= 0 || this.fading.has(p)) return;
+      try {
+        if (!p.isLoaded) return;
+        if (!p.loop) p.loop = true;
+        if (Math.abs(p.volume - this.musicVolume) > 0.01) p.volume = this.musicVolume;
+        if (!p.playing) {
+          this.restarts++;
+          p.play();
+        }
+      } catch (e) {
+        this.noteError(e);
+      }
+    }, WATCHDOG_MS);
+  }
+
+  private noteError(e: unknown) {
+    this.lastError = e instanceof Error ? e.message : String(e);
+    console.warn('[audio]', e);
+  }
+
+  /** Tình trạng nhạc để hiện trong Cài đặt (chẩn đoán trên máy thật). */
+  debugInfo(): string {
+    const p = this.music;
+    const parts = [
+      `track=${this.track ?? '-'}`,
+      `vol=${this.musicVolume}`,
+      `bg=${this.background ? 1 : 0}`,
+    ];
+    if (p) {
+      try {
+        parts.push(
+          `loaded=${p.isLoaded ? 1 : 0}`,
+          `playing=${p.playing ? 1 : 0}`,
+          `pvol=${Math.round(p.volume * 100) / 100}`,
+          `t=${Math.round(p.currentTime ?? 0)}/${Math.round(p.duration ?? 0)}s`,
+        );
+      } catch (e) {
+        parts.push(`err=${String(e)}`);
+      }
+      parts.push(`age=${Math.round((Date.now() - this.musicStartedAt) / 1000)}s`);
+    } else parts.push('player=none');
+    parts.push(`restarts=${this.restarts}`);
+    if (this.lastError) parts.push(`lastError=${this.lastError}`);
+    return parts.join(' · ');
   }
 
   stopMusic(): void {

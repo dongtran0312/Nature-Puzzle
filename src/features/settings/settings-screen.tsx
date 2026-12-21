@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import * as Updates from 'expo-updates';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -149,8 +150,37 @@ export function SettingsScreen() {
             </Text>
           ) : null}
         </Section>
+
+        {IS_DEV_FLAVOR || Updates.channel === 'test' ? <SoundCheck /> : null}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+/** Chỉ ở bản thử: tình trạng nhạc và nút phát thử, để chẩn đoán trên máy thật (D-028). */
+function SoundCheck() {
+  const { t } = useTranslation();
+  const audio = getServices().audio;
+  const [info, setInfo] = useState(() => audio.debugInfo());
+  useEffect(() => {
+    const id = setInterval(() => setInfo(audio.debugInfo()), 1000);
+    return () => clearInterval(id);
+  }, [audio]);
+  return (
+    <Section title={t('settings.soundCheck')}>
+      <Text style={styles.muted} selectable testID="sound-info">
+        {info}
+      </Text>
+      <MenuButton
+        label={t('settings.testMusic')}
+        onPress={() => {
+          audio.stopMusic();
+          audio.playMusic('menu');
+        }}
+      />
+      <MenuButton label={t('settings.testSfx')} onPress={() => audio.playSfx('win')} />
+      <MenuButton label={t('settings.testVibrate')} onPress={() => audio.haptic('success')} />
+    </Section>
   );
 }
 

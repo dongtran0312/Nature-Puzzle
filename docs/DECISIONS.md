@@ -172,3 +172,9 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Thả mảnh sai chỗ ở bất kỳ đâu trên bảng, kể cả đè lên ô đã khoá, mảnh vẫn nằm lại (không về khay). Mảnh sai chỗ vẽ ở lớp trên, mảnh đã khoá ở lớp dưới; chạm vào chỗ có mảnh nổi thì nhặt mảnh nổi trên cùng. Đúng chỗ thì khoá như cũ. Bỏ quy tắc "không thả lên ô đã khoá" của SPEC §3.1.
 - Rung trên Android dùng `Vibration` (motor) thay cho haptic feedback hệ thống, vốn bị tắt hoặc rất nhẹ trên nhiều máy: khớp mảnh 40 ms, thắng và thua có mẫu rung riêng.
 - Nhạc nền: nếu `play()` bị bỏ qua vì file chưa nạp xong thì phát lại khi nạp xong.
+
+## D-028 · Nhạc không phát khi máy để rung / im lặng
+
+- Chủ dự án không nghe nhạc trên máy thật dù đã nhận bản cập nhật (21/12/2026). Nguyên nhân: `setAudioModeAsync({ playsInSilentMode: false })`. Trên Android, expo-audio 58 coi đó là "không phát khi chuông ở chế độ rung hoặc im lặng" (`AudioModule.kt`, `shouldPlayInSilentMode()`), nên nhạc và hiệu ứng bị chặn hết. Đổi thành `true`: game phát theo âm lượng media như các game khác.
+- Nhạc nền đặt lại loop, âm lượng và lệnh phát khi file nạp xong; bộ canh 2 giây phát lại nếu nhạc lẽ ra phải chạy mà đang dừng.
+- Bản thử (flavor dev hoặc kênh `test`) có mục "Kiểm tra âm thanh" trong Cài đặt: dòng tình trạng nhạc, nút phát thử nhạc, hiệu ứng và rung.
