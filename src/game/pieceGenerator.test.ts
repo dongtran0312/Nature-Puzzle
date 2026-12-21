@@ -1,5 +1,5 @@
 import { flattenPath, polygonArea, reversePath } from './geometry';
-import { generatePuzzle, TAB_SIZE_MAX } from './pieceGenerator';
+import { generatePuzzle, interiorEdgePaths, TAB_SIZE_MAX } from './pieceGenerator';
 
 const W = 1536;
 const H = 2048;
@@ -124,5 +124,14 @@ describe('generatePuzzle', () => {
       );
     }
     expect(p.margin).toBeCloseTo(TAB_SIZE_MAX * Math.min(p.cellW, p.cellH));
+  });
+});
+
+describe('interiorEdgePaths', () => {
+  it('đủ cạnh trong, mỗi cạnh có tai (đường cong)', () => {
+    const shape = generatePuzzle({ cols: 3, rows: 4, width: 300, height: 400, seed: 7 });
+    const edges = interiorEdgePaths(shape);
+    expect(edges).toHaveLength(3 * 3 + 4 * 2);
+    for (const e of edges) expect(e.segments.some((s) => s.kind === 'C')).toBe(true);
   });
 });

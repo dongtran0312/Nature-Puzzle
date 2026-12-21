@@ -25,7 +25,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import type { WinEffect as WinEffectKind } from '@/data/models';
 
 import { WinEffect } from './components/WinEffect';
-import type { PuzzleShape } from './pieceGenerator';
+import { interiorEdgePaths, type PuzzleShape } from './pieceGenerator';
 import {
   beginDrag,
   cancelDrag,
@@ -116,15 +116,15 @@ export function PuzzleCanvas({
   const sh = atlas.spriteH;
   const invRs = 1 / atlas.renderScale;
 
+  // Nét lưới theo đúng hình mảnh ghép (tai lồi / rãnh lõm), không phải ô vuông (D-027).
   const gridPath = useMemo(() => {
     const b = Skia.PathBuilder.Make();
-    for (let c = 1; c < shape.cols; c++) {
-      b.moveTo(c * shape.cellW, 0);
-      b.lineTo(c * shape.cellW, shape.height);
-    }
-    for (let r = 1; r < shape.rows; r++) {
-      b.moveTo(0, r * shape.cellH);
-      b.lineTo(shape.width, r * shape.cellH);
+    for (const e of interiorEdgePaths(shape)) {
+      b.moveTo(e.start.x, e.start.y);
+      for (const seg of e.segments) {
+        if (seg.kind === 'L') b.lineTo(seg.to.x, seg.to.y);
+        else b.cubicTo(seg.c1.x, seg.c1.y, seg.c2.x, seg.c2.y, seg.to.x, seg.to.y);
+      }
     }
     return b.detach();
   }, [shape]);
@@ -256,12 +256,12 @@ export function PuzzleCanvas({
               ) : null}
               <Path
                 path={gridPath}
-                color="rgba(0,0,0,0.16)"
+                color="rgba(0,0,0,0.28)"
                 style="stroke"
                 strokeWidth={hairline}
               />
-              <Atlas image={atlas.image} sprites={atlas.sprites} transforms={floatXf} />
               <Atlas image={atlas.image} sprites={atlas.sprites} transforms={lockedXf} />
+              <Atlas image={atlas.image} sprites={atlas.sprites} transforms={floatXf} />
               <Image
                 image={source}
                 x={0}

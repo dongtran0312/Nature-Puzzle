@@ -1,6 +1,7 @@
 import { ExpoAudioService, FADE_MS, fadeAt } from './ExpoAudioService';
 
 type FakePlayer = {
+  isLoaded: boolean;
   volume: number;
   loop: boolean;
   playing: boolean;
@@ -16,6 +17,7 @@ jest.mock('expo-audio', () => ({
   setAudioModeAsync: () => Promise.resolve(),
   createAudioPlayer: (src: number) => {
     const p: FakePlayer = {
+      isLoaded: true,
       volume: 1,
       loop: false,
       playing: false,

@@ -187,3 +187,40 @@ export function generatePuzzle({ cols, rows, width, height, seed }: PuzzleParams
 
   return { cols, rows, width, height, cellW, cellH, margin, hEdges, vEdges, pieces };
 }
+
+/**
+ * Các cạnh trong của bảng (không gồm viền), mỗi cạnh có tai lồi / rãnh lõm như mảnh ghép.
+ * Dùng để vẽ nét lưới trên bảng theo đúng hình mảnh thay cho ô vuông (D-027).
+ */
+export function interiorEdgePaths(shape: PuzzleShape): PathData[] {
+  const { cols, rows, cellW, cellH } = shape;
+  const minSide = Math.min(cellW, cellH);
+  const out: PathData[] = [];
+  for (let r = 1; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      out.push(
+        edgePath(
+          { x: c * cellW, y: r * cellH },
+          { x: 1, y: 0 },
+          cellW,
+          minSide,
+          shape.hEdges[r][c],
+        ),
+      );
+    }
+  }
+  for (let r = 0; r < rows; r++) {
+    for (let c = 1; c < cols; c++) {
+      out.push(
+        edgePath(
+          { x: c * cellW, y: r * cellH },
+          { x: 0, y: 1 },
+          cellH,
+          minSide,
+          shape.vEdges[r][c],
+        ),
+      );
+    }
+  }
+  return out;
+}

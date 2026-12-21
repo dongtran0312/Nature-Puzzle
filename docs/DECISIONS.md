@@ -165,3 +165,10 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 
 - Chủ dự án cần thấy app đã nhận bản cập nhật hay chưa (21/12/2026). `UpdateBanner` (dùng `useUpdates()` của expo-updates, chỉ JS nên đi được qua OTA) hiện ở đầu màn hình: đang kiểm tra, đang tải kèm phần trăm và thanh tiến trình, tải xong có nút Khởi động lại (`reloadAsync`), lỗi thì báo và cho đóng. Kiểm tra lần đầu 8 giây sau khi mở app (sau bước kiểm tra lúc khởi động), rồi mỗi lần quay lại app nếu đã cách ít nhất 1 phút. Báo "đang dùng bản mới nhất" một lần mỗi lần mở app.
 - Cài đặt ghi bản đang chạy: thời điểm đăng bản cập nhật và kênh, hoặc "bản gốc trong file cài".
+
+## D-027 · Nét mảnh ghép trên bảng, thả mảnh sai chỗ, rung rõ hơn
+
+- Nét lưới trên bảng vẽ theo đúng cạnh mảnh ghép (tai lồi, rãnh lõm, `interiorEdgePaths`) thay cho ô vuông nét thẳng (21/12/2026).
+- Thả mảnh sai chỗ ở bất kỳ đâu trên bảng, kể cả đè lên ô đã khoá, mảnh vẫn nằm lại (không về khay). Mảnh sai chỗ vẽ ở lớp trên, mảnh đã khoá ở lớp dưới; chạm vào chỗ có mảnh nổi thì nhặt mảnh nổi trên cùng. Đúng chỗ thì khoá như cũ. Bỏ quy tắc "không thả lên ô đã khoá" của SPEC §3.1.
+- Rung trên Android dùng `Vibration` (motor) thay cho haptic feedback hệ thống, vốn bị tắt hoặc rất nhẹ trên nhiều máy: khớp mảnh 40 ms, thắng và thua có mẫu rung riêng.
+- Nhạc nền: nếu `play()` bị bỏ qua vì file chưa nạp xong thì phát lại khi nạp xong.

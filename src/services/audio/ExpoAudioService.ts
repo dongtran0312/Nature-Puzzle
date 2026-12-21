@@ -1,10 +1,18 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
+import { Platform, Vibration } from 'react-native';
 
 import type { AudioService, HapticKind, MusicTrack, SfxName } from './AudioService';
 
 export const FADE_MS = 800;
 const FADE_STEPS = 16;
+
+/** Mẫu rung trên Android (ms): số = rung một lần; mảng = [chờ, rung, chờ, rung…]. */
+export const VIBRATION: Record<HapticKind, number | number[]> = {
+  light: 40,
+  success: [0, 70, 80, 140],
+  warning: [0, 150, 90, 150],
+};
 
 type Sources = { music: Record<MusicTrack, number>; sfx: Record<SfxName, number> };
 
@@ -48,6 +56,14 @@ export class ExpoAudioService implements AudioService {
       p.volume = 0;
       this.music = p;
       if (!this.background && this.musicVolume > 0) p.play();
+      // Một số máy bỏ qua play() khi file chưa nạp xong: phát lại lúc nạp xong (D-027).
+      if (!p.isLoaded) {
+        const sub = p.addListener('playbackStatusUpdate', (st) => {
+          if (!st.isLoaded) return;
+          sub.remove();
+          if (this.music === p && !p.playing && !this.background && this.musicVolume > 0) p.play();
+        });
+      }
       this.fade(p, 0, this.musicVolume);
     } catch (e) {
       console.warn('[audio] music', e);
@@ -79,6 +95,15 @@ export class ExpoAudioService implements AudioService {
 
   haptic(kind: HapticKind): void {
     if (!this.hapticsOn) return;
+    // Android: rung bằng motor (rõ hơn "haptic feedback" hệ thống, vốn tắt trên nhiều máy).
+    if (Platform.OS === 'android') {
+      try {
+        Vibration.vibrate(VIBRATION[kind]);
+        return;
+      } catch {
+        // lùi về expo-haptics
+      }
+    }
     const run =
       kind === 'light'
         ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)

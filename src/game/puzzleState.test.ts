@@ -93,13 +93,15 @@ describe('puzzleState', () => {
     expect(s.slot[id]).toBeGreaterThanOrEqual(0);
   });
 
-  it('không thả mảnh nổi lên ô đã khoá', () => {
+  it('mảnh sai chỗ vẫn nằm trên bảng, kể cả trên ô đã khoá, và nhặt lại được', () => {
     const s = setup();
     const a = s.trayOrder[0];
     const ta = target(s, a);
     expect(dragFromTrayTo(s, a, ta.X, ta.Y)).toBe(DROP_LOCK);
     const b = s.trayOrder.find((id) => s.state[id] === STATE_TRAY)!;
-    expect(dragFromTrayTo(s, b, ta.X + 1, ta.Y + 1)).toBe(DROP_TRAY);
+    expect(dragFromTrayTo(s, b, ta.X + 1, ta.Y + 1)).toBe(DROP_FLOAT);
+    expect(s.state[b]).toBe(STATE_FLOAT);
+    expect(hitTest(s, boardToScreenX(s, ta.X + 1), boardToScreenY(s, ta.Y + 1))).toBe(b);
   });
 
   it('màn có xoay: sai góc không khoá, tap xoay +90°', () => {

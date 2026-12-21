@@ -156,12 +156,6 @@ export function isInBoardView(s: PuzzleState, x: number, y: number): boolean {
   return x >= s.boardX && x <= s.boardX + s.viewW && y >= s.boardY && y <= s.boardY + s.viewH;
 }
 
-function cellIdAt(s: PuzzleState, X: number, Y: number): number {
-  'worklet';
-  if (X < 0 || Y < 0 || X >= s.W || Y >= s.H) return -1;
-  return Math.floor(Y / s.cellH) * s.cols + Math.floor(X / s.cellW);
-}
-
 /** Trả mảnh về khay (giữ thứ tự xáo ban đầu). */
 export function returnToTray(s: PuzzleState, id: number): void {
   'worklet';
@@ -316,9 +310,7 @@ export function hitTest(s: PuzzleState, x: number, y: number): number {
   if (!isInBoardView(s, x, y)) return -1;
   const X = screenToBoardX(s, x);
   const Y = screenToBoardY(s, y);
-  // Mảnh đã khoá vẽ đè lên mảnh nổi → chạm vào ô đã khoá không nhặt gì.
-  const under = cellIdAt(s, X, Y);
-  if (under >= 0 && s.state[under] === STATE_LOCKED) return -1;
+  // Mảnh nổi vẽ trên mảnh đã khoá → nhặt mảnh nổi trên cùng; mảnh đã khoá không nhặt được.
   const hw = s.cellW / 2 + s.margin * 0.5;
   const hh = s.cellH / 2 + s.margin * 0.5;
   for (let i = s.n - 1; i >= 0; i--) {
@@ -378,8 +370,6 @@ export function endDrag(s: PuzzleState): number {
   }
   const X = screenToBoardX(s, x);
   const Y = screenToBoardY(s, y);
-  const tx = s.bx[id];
-  const ty = s.by[id];
   const targetX = (id % s.cols) * s.cellW + s.cellW / 2;
   const targetY = Math.floor(id / s.cols) * s.cellH + s.cellH / 2;
   if (
@@ -398,14 +388,7 @@ export function endDrag(s: PuzzleState): number {
     s.locked++;
     return DROP_LOCK;
   }
-  // Không để mảnh nổi nằm lên ô đã khoá (SPEC §3.1) → về khay.
-  const under = cellIdAt(s, X, Y);
-  if (under >= 0 && s.state[under] === STATE_LOCKED) {
-    s.bx[id] = tx;
-    s.by[id] = ty;
-    returnToTray(s, id);
-    return DROP_TRAY;
-  }
+  // Sai chỗ vẫn nằm lại trên bảng (cả trên ô đã khoá), ở lớp trên mảnh đã khoá (D-027).
   const cx = Math.min(Math.max(X, 0), s.W);
   const cy = Math.min(Math.max(Y, 0), s.H);
   s.state[id] = STATE_FLOAT;
