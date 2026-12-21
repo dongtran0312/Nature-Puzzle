@@ -144,3 +144,12 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Kênh: build lấy kênh từ `EXPO_UPDATES_CHANNEL` (mặc định `production`); build trên EAS lấy từ `eas.json` (`production`, `preview`).
 - `phone-apk.yml` (chạy tay): APK prod flavor, kênh `test`, ký bằng keystore EAS, versionCode mặc định `50 + số lần chạy` (nhỏ hơn AAB để Play cập nhật đè được).
 - `eas-update-test.yml`: mỗi lần push lên `main` (trừ docs) chạy `eas update --branch test` với biến môi trường production. Kênh `production` (người dùng Play) không nhận bản này; khi muốn đẩy OTA cho Play thì đăng lên branch `production` có chủ đích.
+
+## D-024 · Ảnh Pexels, bản đồ hành trình và túi hành trang
+
+- Chủ dự án duyệt mockup ngày 21/12/2026: thay ảnh tạm (có in số màn) bằng 50 ảnh Pexels khác nhau cho 50 màn, 14 ảnh Pexels cho thử thách hằng ngày dự phòng, ảnh bìa chủ đề cắt từ ảnh màn. Ảnh Pexels dùng thương mại miễn phí, không bắt buộc ghi công; vẫn ghi trong phần Ghi công.
+- Ảnh tải qua workflow trên nhánh `assets/pexels-preview` (`tools/fetch-pexels.py`, danh sách id trong `preview/pexels/chosen.json`), cắt 3:4, 1536×2048 webp, nén dưới 600 KB (SPEC §12).
+- Màn danh sách của chủ đề thành **bản đồ hành trình**: 5 điểm dừng nối bằng đường chấm, thẻ lời dẫn cho điểm tiếp theo. Chỉ dùng View (không thêm thư viện native) để bản cập nhật OTA chạy được trên APK đã cài.
+- `assets/config/story.json`: tên chương mỗi chủ đề, vật phẩm và lời dẫn mỗi màn (vi/en). Vật phẩm = màn đã thắng, không lưu thêm gì vào tiến độ.
+- Màn **Túi hành trang** (`/bag`): 10 chương × 5 vật phẩm, vật phẩm hiện như con tem tròn cắt từ ảnh màn. Mở từ trang chính, bản đồ và hộp thoại thắng.
+- Banner quảng cáo dùng cỡ cố định 320×50 (`BannerAdSize.BANNER`), nhỏ nhất AdMob cho phép.

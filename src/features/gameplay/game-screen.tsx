@@ -21,6 +21,7 @@ import { useAppStore } from '@/data/appStore';
 import { getLevel, getTheme, LEVELS, LEVELS_PER_THEME, THEMES } from '@/data/levelRepository';
 import type { PuzzleConfig } from '@/data/models';
 import { markInterstitialShown, shouldShowInterstitial } from '@/data/progressLogic';
+import { itemName } from '@/data/story';
 import { unlocksNewTheme } from '@/data/unlock';
 import { PuzzleCanvas } from '@/game/PuzzleCanvas';
 import { formatClock } from '@/game/timer';
@@ -275,6 +276,11 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
               <Stat label={t('win.best')} value={formatClock(s.result.bestMs)} />
             ) : null}
           </View>
+          {level && itemName(level.id, lang) ? (
+            <Text style={styles.item} testID="win-item">
+              {t('win.item', { name: itemName(level.id, lang) })}
+            </Text>
+          ) : null}
           {s.result.newBest ? <Text style={styles.badge}>{t('win.newBest')}</Text> : null}
           {config.daily ? <Text style={styles.note}>{t('win.dailyDone')}</Text> : null}
           {s.result.submitted ? <Text style={styles.note}>{t('win.submitted')}</Text> : null}
@@ -293,6 +299,13 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
               variant="primary"
               onPress={goNext}
               testID="win-next"
+            />
+          ) : null}
+          {config.level ? (
+            <MenuButton
+              label={t('win.toBag')}
+              onPress={() => router.push('/bag')}
+              testID="win-bag"
             />
           ) : null}
           {config.level ? <MenuButton label={t('win.replay')} onPress={s.restart} /> : null}
@@ -406,6 +419,7 @@ const styles = StyleSheet.create({
   statLabel: { ...typography.caption, color: colors.textMuted },
   statValue: { ...typography.heading, color: colors.text, fontVariant: ['tabular-nums'] },
   badge: { ...typography.button, color: colors.primary, textAlign: 'center' },
+  item: { ...typography.button, color: '#B26A00', textAlign: 'center' },
   note: { ...typography.caption, color: colors.textMuted, textAlign: 'center' },
   viewClose: {
     position: 'absolute',

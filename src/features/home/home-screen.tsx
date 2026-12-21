@@ -165,6 +165,7 @@ export function HomeScreen() {
               </View>
             </View>
           ) : null}
+          <MenuButton label={t('home.bag')} testID="home-bag" onPress={() => router.push('/bag')} />
           <MenuButton label={t('home.settings')} onPress={() => router.push('/settings')} />
         </View>
 

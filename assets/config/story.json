@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "chapters": {
+    "forest": {
+      "vi": "Hành trình qua rừng",
+      "en": "Through the forest"
+    },
+    "river": {
+      "vi": "Xuôi dòng sông",
+      "en": "Down the river"
+    },
+    "mountain": {
+      "vi": "Lên vùng núi cao",
+      "en": "Up into the mountains"
+    },
+    "sea": {
+      "vi": "Ra với biển",
+      "en": "Out to the sea"
+    },
+    "waterfall": {
+      "vi": "Tìm về thác nước",
+      "en": "To the waterfalls"
+    },
+    "flowers": {
+      "vi": "Mùa hoa nở",
+      "en": "Flowers in bloom"
+    },
+    "desert": {
+      "vi": "Băng qua sa mạc",
+      "en": "Across the desert"
+    },
+    "snow": {
+      "vi": "Xứ sở băng tuyết",
+      "en": "Land of snow and ice"
+    },
+    "cave": {
+      "vi": "Vào lòng hang động",
+      "en": "Into the caves"
+    },
+    "aurora": {
+      "vi": "Dưới bầu trời đêm",
+      "en": "Under the night sky"
+    }
+  },
+  "levels": {
+    "1": {
+      "item": {
+        "vi": "Lá phong đỏ",
+        "en": "Red maple leaf"
+      },
+      "story": {
+        "vi": "Bạn đặt chân vào cánh rừng mùa thu. Lối mòn phủ lá đỏ dẫn sâu vào trong.",
+        "en": "You step into an autumn forest. A trail of red leaves leads deeper in."
+      }
+    },
+    "2": {
+      "item": {
+        "vi": "Dấu chân nai",
+        "en": "Deer track"
+      },
+      "story": {
+        "vi": "Một chú nai đứng lặng giữa rừng. Lần theo dấu chân của nó nhé.",
+        "en": "A deer stands still among the trees. Follow its tracks."
+      }
+    },
+    "3": {
+      "item": {
+        "vi": "Nấm rừng",
+        "en": "Forest mushroom"
+      },
+      "story": {
+        "vi": "Mặt đất mềm rêu, những cây nấm nhỏ nhô lên bên gốc cây cổ thụ.",
+        "en": "The ground is soft with moss, and small mushrooms peek out by an old tree."
+      }
+    },
+    "4": {
+      "item": {
+        "vi": "Sáo trúc",
+        "en": "Bamboo flute"
+      },
+      "story": {
+        "vi": "Sương giăng giữa rừng tre. Gió đưa tiếng xào xạc như một bản nhạc.",
+        "en": "Mist drifts through the bamboo. The wind rustles like a song."
+      }
+    },
+    "5": {
+      "item": {
+        "vi": "Lông vẹt",
+        "en": "Parrot feather"
+      },
+      "story": {
+        "vi": "Cuối đường là rừng nhiệt đới, nơi chú vẹt sặc sỡ chờ bạn.",
+        "en": "At the end of the path is the rainforest, where a bright parrot waits for you."
+      }
+    },
+    "6": {
+      "item": {
+        "vi": "Viên sỏi trắng",
+        "en": "White pebble"
+      },
+      "story": {
+        "vi": "Con suối nhỏ róc rách qua đá cuội. Nước trong đến thấy cả đáy.",
+        "en": "A little stream babbles over pebbles. The water is clear to the bottom."
+      }
+    },
+    "7": {
+      "item": {
+        "vi": "Tấm ván cầu",
+        "en": "Bridge plank"
+      },
+      "story": {
+        "vi": "Cây cầu gỗ cũ bắc qua sông, dẫn bạn sang bờ bên kia.",
+        "en": "An old wooden bridge crosses the river to the other bank."
+      }
+    },
+    "8": {
+      "item": {
+        "vi": "Bản đồ dòng sông",
+        "en": "River map"
+      },
+      "story": {
+        "vi": "Từ trên cao, dòng sông uốn lượn như dải lụa giữa đồng xanh.",
+        "en": "From high above, the river winds like a ribbon through green fields."
+      }
+    },
+    "9": {
+      "item": {
+        "vi": "Mái chèo",
+        "en": "Oar"
+      },
+      "story": {
+        "vi": "Hoàng hôn nhuộm vàng mặt nước, một con thuyền lặng lẽ trôi.",
+        "en": "Sunset turns the water gold as a boat drifts quietly by."
+      }
+    },
+    "10": {
+      "item": {
+        "vi": "Lá vàng mùa thu",
+        "en": "Golden leaf"
+      },
+      "story": {
+        "vi": "Bến sông mùa thu rực lá vàng. Phía trước là những ngọn núi.",
+        "en": "The riverbank glows with autumn leaves. Mountains rise ahead."
+      }
+    },
+    "11": {
+      "item": {
+        "vi": "Búp chè non",
+        "en": "Young tea bud"
+      },
+      "story": {
+        "vi": "Đồi chè xanh mướt trải dài từng lớp, thơm mùi lá non.",
+        "en": "Green tea hills stretch out layer after layer, fragrant with new leaves."
+      }
+    },
+    "12": {
+      "item": {
+        "vi": "Bông tuyết",
+        "en": "Snowflake"
+      },
+      "story": {
+        "vi": "Đỉnh núi tuyết soi bóng xuống mặt hồ phẳng lặng.",
+        "en": "A snowy peak is mirrored in a still lake."
+      }
+    },
+    "13": {
+      "item": {
+        "vi": "Bông lúa vàng",
+        "en": "Golden rice ear"
+      },
+      "story": {
+        "vi": "Ruộng bậc thang vào mùa lúa chín, vàng óng cả sườn núi.",
+        "en": "The terraces are ripe, and the whole slope shines gold."
+      }
+    },
+    "14": {
+      "item": {
+        "vi": "Cột mốc đèo",
+        "en": "Pass marker"
+      },
+      "story": {
+        "vi": "Con đèo uốn lượn đưa bạn vượt qua những khúc quanh.",
+        "en": "A winding pass takes you around bend after bend."
+      }
+    },
+    "15": {
+      "item": {
+        "vi": "Mảnh đá vôi",
+        "en": "Limestone chip"
+      },
+      "story": {
+        "vi": "Bình minh lên trên dãy núi đá vôi. Gió mang mùi biển tới.",
+        "en": "Dawn breaks over limestone peaks. The wind smells of the sea."
+      }
+    },
+    "16": {
+      "item": {
+        "vi": "Vỏ ốc biển",
+        "en": "Seashell"
+      },
+      "story": {
+        "vi": "Mặt trời nhô lên khỏi biển, sóng vỗ nhẹ vào bờ.",
+        "en": "The sun rises from the sea as waves lap the shore."
+      }
+    },
+    "17": {
+      "item": {
+        "vi": "Sao biển",
+        "en": "Starfish"
+      },
+      "story": {
+        "vi": "Nước triều rút để lại những hồ nhỏ giữa các tảng đá.",
+        "en": "The tide goes out, leaving small pools between the rocks."
+      }
+    },
+    "18": {
+      "item": {
+        "vi": "Nhánh san hô",
+        "en": "Coral branch"
+      },
+      "story": {
+        "vi": "Dưới làn nước là rạn san hô rực rỡ, cá bơi thành đàn.",
+        "en": "Under the water lies a bright reef where fish swim in schools."
+      }
+    },
+    "19": {
+      "item": {
+        "vi": "Lưới đánh cá",
+        "en": "Fishing net"
+      },
+      "story": {
+        "vi": "Làng chài tấp nập thuyền về, lưới phơi đầy bãi.",
+        "en": "Boats return to the busy fishing village, nets spread on the sand."
+      }
+    },
+    "20": {
+      "item": {
+        "vi": "La bàn",
+        "en": "Compass"
+      },
+      "story": {
+        "vi": "Vịnh đá vôi hiện ra giữa biển xanh. La bàn chỉ về phía thác.",
+        "en": "A bay of rock islands appears in the blue sea. The compass points to the falls."
+      }
+    },
+    "21": {
+      "item": {
+        "vi": "Giọt nước",
+        "en": "Water drop"
+      },
+      "story": {
+        "vi": "Giữa rừng có thác nhỏ chảy qua những tảng đá phủ rêu.",
+        "en": "In the forest, a small cascade runs over mossy rocks."
+      }
+    },
+    "22": {
+      "item": {
+        "vi": "Đá cuội tròn",
+        "en": "Round pebble"
+      },
+      "story": {
+        "vi": "Thác nhiều tầng đổ xuống như những bậc thang nước.",
+        "en": "Tiered falls pour down like steps of water."
+      }
+    },
+    "23": {
+      "item": {
+        "vi": "Mảnh cầu vồng",
+        "en": "Rainbow shard"
+      },
+      "story": {
+        "vi": "Hơi nước bay lên, một dải cầu vồng hiện ra trước thác.",
+        "en": "Spray rises, and a rainbow appears in front of the falls."
+      }
+    },
+    "24": {
+      "item": {
+        "vi": "Đèn pin",
+        "en": "Flashlight"
+      },
+      "story": {
+        "vi": "Sau màn nước là một hang đá tối, mát lạnh.",
+        "en": "Behind the curtain of water is a cool, dark cave."
+      }
+    },
+    "25": {
+      "item": {
+        "vi": "Ống nhòm",
+        "en": "Binoculars"
+      },
+      "story": {
+        "vi": "Đứng từ xa mới thấy hết sức mạnh của thác lớn.",
+        "en": "Only from afar can you see the full power of the great falls."
+      }
+    },
+    "26": {
+      "item": {
+        "vi": "Hạt hướng dương",
+        "en": "Sunflower seed"
+      },
+      "story": {
+        "vi": "Cánh đồng hướng dương quay mặt về phía mặt trời.",
+        "en": "A field of sunflowers turns toward the sun."
+      }
+    },
+    "27": {
+      "item": {
+        "vi": "Túi oải hương",
+        "en": "Lavender sachet"
+      },
+      "story": {
+        "vi": "Những hàng oải hương tím ngát chạy dài tới chân trời.",
+        "en": "Rows of purple lavender run all the way to the horizon."
+      }
+    },
+    "28": {
+      "item": {
+        "vi": "Củ tulip",
+        "en": "Tulip bulb"
+      },
+      "story": {
+        "vi": "Vườn tulip nhiều màu như một tấm thảm lớn.",
+        "en": "The tulip garden is like a huge colorful carpet."
+      }
+    },
+    "29": {
+      "item": {
+        "vi": "Cánh bướm",
+        "en": "Butterfly wing"
+      },
+      "story": {
+        "vi": "Bướm bay giữa đám hoa dại, nhẹ như một cơn gió.",
+        "en": "Butterflies flutter among wildflowers, light as a breeze."
+      }
+    },
+    "30": {
+      "item": {
+        "vi": "Bó tam giác mạch",
+        "en": "Buckwheat bouquet"
+      },
+      "story": {
+        "vi": "Đồi hoa hồng phớt nở rộ. Gió nóng thổi tới từ sa mạc.",
+        "en": "Pink flower hills are in full bloom. A warm wind blows from the desert."
+      }
+    },
+    "31": {
+      "item": {
+        "vi": "Chuông lạc đà",
+        "en": "Camel bell"
+      },
+      "story": {
+        "vi": "Đoàn lạc đà chậm rãi đi qua những đồi cát.",
+        "en": "A camel caravan walks slowly over the dunes."
+      }
+    },
+    "32": {
+      "item": {
+        "vi": "Quả chà là",
+        "en": "Date"
+      },
+      "story": {
+        "vi": "Ốc đảo xanh hiện ra với hàng cọ và nước mát.",
+        "en": "A green oasis appears with palm trees and cool water."
+      }
+    },
+    "33": {
+      "item": {
+        "vi": "Hoa xương rồng",
+        "en": "Cactus flower"
+      },
+      "story": {
+        "vi": "Giữa khô cằn, cây xương rồng vẫn nở hoa.",
+        "en": "Even in the dry land, the cactus still blooms."
+      }
+    },
+    "34": {
+      "item": {
+        "vi": "Đá đỏ",
+        "en": "Red stone"
+      },
+      "story": {
+        "vi": "Vách đá đỏ cao sừng sững dưới nắng gắt.",
+        "en": "Tall red cliffs stand under the blazing sun."
+      }
+    },
+    "35": {
+      "item": {
+        "vi": "Ngôi sao băng",
+        "en": "Shooting star"
+      },
+      "story": {
+        "vi": "Đêm sa mạc đầy sao. Phía bắc lạnh dần.",
+        "en": "The desert night is full of stars. To the north it grows colder."
+      }
+    },
+    "36": {
+      "item": {
+        "vi": "Quả thông",
+        "en": "Pine cone"
+      },
+      "story": {
+        "vi": "Rừng thông phủ tuyết trắng, im lặng tuyệt đối.",
+        "en": "The pine forest is covered in white snow, perfectly silent."
+      }
+    },
+    "37": {
+      "item": {
+        "vi": "Chiếc khăn len",
+        "en": "Wool scarf"
+      },
+      "story": {
+        "vi": "Ngôi nhà gỗ nhỏ ấm áp giữa trời tuyết.",
+        "en": "A small wooden cabin keeps warm in the snow."
+      }
+    },
+    "38": {
+      "item": {
+        "vi": "Lông chim cánh cụt",
+        "en": "Penguin feather"
+      },
+      "story": {
+        "vi": "Đàn chim cánh cụt lạch bạch trên mặt băng.",
+        "en": "A group of penguins waddles across the ice."
+      }
+    },
+    "39": {
+      "item": {
+        "vi": "Tinh thể băng",
+        "en": "Ice crystal"
+      },
+      "story": {
+        "vi": "Hang băng xanh trong suốt như pha lê.",
+        "en": "The blue ice cave is clear as glass."
+      }
+    },
+    "40": {
+      "item": {
+        "vi": "Đèn lồng làng núi",
+        "en": "Village lantern"
+      },
+      "story": {
+        "vi": "Làng núi mùa đông lên đèn. Người dân kể về những hang động.",
+        "en": "The winter village lights its lamps. People tell stories of caves."
+      }
+    },
+    "41": {
+      "item": {
+        "vi": "Nhũ đá nhỏ",
+        "en": "Small stalactite"
+      },
+      "story": {
+        "vi": "Nhũ đá rủ xuống phía trên một hồ nước ngầm.",
+        "en": "Stalactites hang above an underground lake."
+      }
+    },
+    "42": {
+      "item": {
+        "vi": "Tia nắng",
+        "en": "Sunbeam"
+      },
+      "story": {
+        "vi": "Ánh nắng rọi qua cửa hang thành những dải sáng.",
+        "en": "Sunlight streams through the cave mouth in bright beams."
+      }
+    },
+    "43": {
+      "item": {
+        "vi": "Hạt giống lạ",
+        "en": "Strange seed"
+      },
+      "story": {
+        "vi": "Sâu trong hang có cả một khu rừng nhỏ.",
+        "en": "Deep in the cave grows a small forest."
+      }
+    },
+    "44": {
+      "item": {
+        "vi": "Đom đóm",
+        "en": "Firefly"
+      },
+      "story": {
+        "vi": "Trần hang phát sáng như bầu trời đầy sao.",
+        "en": "The cave ceiling glows like a sky full of stars."
+      }
+    },
+    "45": {
+      "item": {
+        "vi": "Viên pha lê",
+        "en": "Crystal"
+      },
+      "story": {
+        "vi": "Thạch nhũ nhiều màu lấp lánh. Lối ra dẫn lên bầu trời đêm.",
+        "en": "Colorful formations sparkle. The way out leads to the night sky."
+      }
+    },
+    "46": {
+      "item": {
+        "vi": "Dải cực quang",
+        "en": "Aurora ribbon"
+      },
+      "story": {
+        "vi": "Cực quang xanh lục nhảy múa trên mặt hồ đóng băng.",
+        "en": "Green lights dance over a frozen lake."
+      }
+    },
+    "47": {
+      "item": {
+        "vi": "Bụi sao",
+        "en": "Stardust"
+      },
+      "story": {
+        "vi": "Dải Ngân Hà vắt ngang trên những đỉnh núi.",
+        "en": "The Milky Way stretches across the mountain peaks."
+      }
+    },
+    "48": {
+      "item": {
+        "vi": "Ánh trăng",
+        "en": "Moonlight"
+      },
+      "story": {
+        "vi": "Trăng tròn rải ánh bạc trên mặt biển đêm.",
+        "en": "A full moon spreads silver light over the night sea."
+      }
+    },
+    "49": {
+      "item": {
+        "vi": "Đèn lồng giấy",
+        "en": "Paper lantern"
+      },
+      "story": {
+        "vi": "Đèn lồng thả trôi trên hồ, lung linh như đom đóm.",
+        "en": "Lanterns float on the lake, twinkling like fireflies."
+      }
+    },
+    "50": {
+      "item": {
+        "vi": "Chiếc lều nhỏ",
+        "en": "Little tent"
+      },
+      "story": {
+        "vi": "Bạn dựng lều dưới cực quang. Hành trình đã trọn vẹn.",
+        "en": "You pitch your tent under the aurora. The journey is complete."
+      }
+    }
+  }
+}
