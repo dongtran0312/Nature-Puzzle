@@ -5,10 +5,13 @@ from PIL import Image
 root = pathlib.Path(sys.argv[1])
 cfg = json.loads((root / "candidates.json").read_text())
 out = root / "img"; out.mkdir(exist_ok=True)
+done = {p.name for p in out.glob("L*.webp")}
 report = []
 for lvl, ids in cfg["levels"].items():
     for pid in ids:
-        url = f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=2400"
+        if f"L{lvl}_{pid}.webp" in done:
+            continue
+        url = f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&h=2800"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "nature-puzzle-asset-fetch"})
             data = urllib.request.urlopen(req, timeout=60).read()
