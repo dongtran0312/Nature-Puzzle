@@ -162,6 +162,15 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
     <View style={[styles.root, { paddingTop: insets.top }]} testID="game-screen">
       <View style={styles.header}>
         <View style={styles.headerMain}>
+          <View style={styles.titleBox}>
+            <Text numberOfLines={2} style={styles.title} testID="level-title">
+              {config.title}
+            </Text>
+            <Text numberOfLines={1} style={styles.subtitle}>
+              {config.subtitle}
+              {config.daily?.offline ? ` · ${t('play.offline')}` : ''}
+            </Text>
+          </View>
           <View style={styles.topBar}>
             <IconButton
               label={t('play.pause')}
@@ -170,20 +179,15 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
               disabled={s.phase !== 'playing'}
               testID="btn-pause"
             />
-            <View style={styles.titleBox}>
-              <Text numberOfLines={1} style={styles.title}>
-                {config.title}
-              </Text>
-              <Text numberOfLines={1} style={styles.subtitle}>
-                {config.subtitle}
-                {config.daily?.offline ? ` · ${t('play.offline')}` : ''}
-              </Text>
-            </View>
             <Text
               style={[styles.clock, lowTime && styles.clockLow]}
               testID="clock"
               accessibilityLiveRegion="polite">
               {clock}
+            </Text>
+            <View style={styles.flex} />
+            <Text style={styles.placed} testID="placed">
+              {t('play.placed', { placed: s.placed, total: s.total })}
             </Text>
             <IconButton
               label={previewLabel}
@@ -209,7 +213,6 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
               active={s.edgeOnly}
               onPress={() => !s.edgeOnly && s.toggleEdgeOnly()}
             />
-            <View style={styles.flex} />
             {IS_DEV_FLAVOR ? (
               <Chip
                 label={t('play.autoSolve')}
@@ -218,9 +221,6 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
                 testID="btn-autosolve"
               />
             ) : null}
-            <Text style={styles.placed} testID="placed">
-              {t('play.placed', { placed: s.placed, total: s.total })}
-            </Text>
           </View>
         </View>
         {thumb ? (
@@ -421,9 +421,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: spacing.sm,
     gap: spacing.sm,
-    minHeight: MIN_TOUCH + spacing.sm,
+    minHeight: MIN_TOUCH + spacing.xs,
   },
-  titleBox: { flex: 1 },
+  titleBox: { paddingHorizontal: spacing.sm, paddingTop: spacing.xs },
   title: { ...typography.button, color: colors.text },
   subtitle: { ...typography.caption, color: colors.textMuted },
   clock: {
@@ -431,7 +431,6 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontVariant: ['tabular-nums'],
     minWidth: 64,
-    textAlign: 'right',
   },
   clockLow: { color: colors.danger },
   chips: {

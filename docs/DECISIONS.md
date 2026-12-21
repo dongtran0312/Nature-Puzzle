@@ -204,3 +204,8 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Chủ dự án thấy bảng bị thu lại, trống hai bên. Bỏ mức 88% (D-031): bảng chiếm trọn chỗ trống, lề chỉ 4 px.
 - Khay mảnh chờ còn 13% chiều cao màn (trước ~19%) để bảng ảnh 3:4 đủ cao mà vẫn kín bề ngang.
 - Ảnh mẫu chuyển lên phần đầu màn, nằm bên phải hai hàng nút và bộ lọc, nên không còn đẩy bảng xuống. Cao cố định 150 px (tối đa 17% chiều cao màn), đúng tỉ lệ ảnh, không còn nhỏ đi ở màn nhiều mảnh.
+
+## D-034 — Tên màn có dòng riêng ở đầu màn chơi (21/12/2026)
+
+- Ảnh chụp từ máy chủ dự án cho thấy tên màn và tên chương bị cắt vì ảnh mẫu chiếm chỗ.
+- Đầu màn chơi xếp thành 3 dòng bên trái ảnh mẫu: tên màn (tối đa 2 dòng) và chương; nút tạm dừng, đồng hồ, số mảnh đã ghép, nút xem mẫu; bộ lọc mảnh.
