@@ -1,0 +1,29 @@
+# Tải ảnh ứng viên từ Pexels để xem trước (chỉ chạy trên nhánh assets/pexels-preview, không đụng main).
+name: Pexels preview
+
+on:
+  push:
+    branches: ['assets/pexels-preview']
+    paths: ['preview/pexels/candidates.json', 'tools/fetch-pexels.py', '.github/workflows/pexels-preview.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/fetch-pexels.py preview/pexels
+      - name: Commit ảnh về nhánh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add preview/pexels
+          git commit -m "Ảnh Pexels ứng viên (tự động)" || echo "Không có gì mới"
+          git push origin HEAD:assets/pexels-preview
