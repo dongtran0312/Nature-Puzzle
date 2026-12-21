@@ -31,16 +31,18 @@ import { getServices } from '@/services';
 import { useGameSession } from './use-game-session';
 
 const TRAY_RATIO = 0.22;
-const THUMB_MAX = 112;
-const THUMB_MIN = 44;
+// To hơn 30% so với bản D-030 theo yêu cầu chủ dự án (D-031).
+const THUMB_SCALE = 1.3;
+const THUMB_MAX = Math.round(112 * THUMB_SCALE);
+const THUMB_MIN = Math.round(44 * THUMB_SCALE);
 
-/** Cỡ ảnh mẫu: cao bằng một mảnh (kẹp 44–112 px), rộng theo tỉ lệ ảnh. */
+/** Cỡ ảnh mẫu: cao bằng 1,3 mảnh (kẹp 57–146 px), rộng theo tỉ lệ ảnh. */
 export function thumbSize(
   shape: { width: number; height: number; cellH: number },
   screenWidth: number,
 ): { w: number; h: number } {
   const s0 = (screenWidth - 24) / shape.width;
-  const h = Math.min(THUMB_MAX, Math.max(THUMB_MIN, shape.cellH * s0));
+  const h = Math.min(THUMB_MAX, Math.max(THUMB_MIN, shape.cellH * s0 * THUMB_SCALE));
   return { w: Math.round((h * shape.width) / shape.height), h: Math.round(h) };
 }
 

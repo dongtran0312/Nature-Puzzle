@@ -12,6 +12,9 @@ import type { PieceSave } from '@/data/models';
 import type { PuzzleShape } from './pieceGenerator';
 import { canSnap } from './snap';
 
+/** Tỉ lệ chỗ trống mà bảng chiếm (D-031). */
+export const BOARD_FILL = 0.88;
+
 export const STATE_TRAY = 0;
 export const STATE_FLOAT = 1;
 export const STATE_LOCKED = 2;
@@ -277,7 +280,8 @@ export function applyLayout(
   const boardAreaH = Math.max(0, height - trayHeight - pad);
   const availW = width - pad * 2;
   const availH = boardAreaH - pad;
-  const s0 = Math.max(0.01, Math.min(availW / s.W, availH / s.H));
+  // Bảng chiếm 88% chỗ trống, chừa thêm khoảng thở quanh ảnh (D-031).
+  const s0 = Math.max(0.01, Math.min(availW / s.W, availH / s.H) * BOARD_FILL);
   s.s0 = s0;
   s.viewW = s.W * s0;
   s.viewH = s.H * s0;
