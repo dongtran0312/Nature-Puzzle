@@ -63,7 +63,9 @@
     "bonusTime": "Watch ad for +30 seconds",
     "exit": "Exit",
     "placed": "{{placed}}/{{total}}",
-    "offline": "Offline"
+    "offline": "Offline",
+    "sample": "Sample picture",
+    "adNotReady": "The ad is not ready yet. Please try again in a few seconds."
   },
   "win": {
     "title": "Completed!",

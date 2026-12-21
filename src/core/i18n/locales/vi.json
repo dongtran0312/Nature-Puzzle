@@ -63,7 +63,9 @@
     "bonusTime": "Xem quảng cáo +30 giây",
     "exit": "Thoát",
     "placed": "{{placed}}/{{total}}",
-    "offline": "Ngoại tuyến"
+    "offline": "Ngoại tuyến",
+    "sample": "Ảnh mẫu",
+    "adNotReady": "Quảng cáo chưa tải xong. Bạn thử lại sau ít giây nhé."
   },
   "win": {
     "title": "Hoàn thành!",

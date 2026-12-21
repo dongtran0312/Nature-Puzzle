@@ -10,7 +10,7 @@ import { ScreenHeader } from '@/components/screen-header';
 import { DEBUG_UNLOCK_ALL } from '@/core/env';
 import { colors, MIN_TOUCH, radius, spacing, typography } from '@/core/theme';
 import { useAppStore } from '@/data/appStore';
-import { getTheme, levelImage, levelsOfTheme, THEMES } from '@/data/levelRepository';
+import { getTheme, levelImage, levelsOfTheme, themeCover, THEMES } from '@/data/levelRepository';
 import type { LevelConfig, ThemeConfig } from '@/data/models';
 import { chapterTitle, collectedCount, levelStory, TOTAL_ITEMS } from '@/data/story';
 import { isLevelUnlocked } from '@/data/unlock';
@@ -26,6 +26,16 @@ const STOPS = [
   { x: 0.36, y: 0.11 },
 ];
 const NODE = 76;
+
+/** Pha màu nhấn với trắng: k = 0 giữ nguyên, k = 1 là trắng. */
+function tint(hex: string, k: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const mix = (c: number) => Math.round(c + (255 - c) * k);
+  const r = mix((n >> 16) & 255);
+  const g = mix((n >> 8) & 255);
+  const b = mix(n & 255);
+  return `rgb(${r}, ${g}, ${b})`;
+}
 const DOT_GAP = 16;
 
 /** Bản đồ hành trình của một chủ đề: 5 điểm dừng nối bằng con đường, kèm lời dẫn (D-024). */
@@ -66,7 +76,9 @@ export function LevelsScreen({ theme }: { theme: ThemeConfig }) {
       : t('win.allDone');
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
+    <SafeAreaView
+      style={[styles.safe, { backgroundColor: tint(theme.accentColor, 0.9) }]}
+      edges={['top', 'bottom', 'left', 'right']}>
       <View style={styles.headRow}>
         <View style={styles.headTitle}>
           <ScreenHeader title={theme.name[lang]} />
@@ -91,7 +103,22 @@ export function LevelsScreen({ theme }: { theme: ThemeConfig }) {
       </View>
       <Text style={styles.chapter}>{chapterTitle(theme.id, lang)}</Text>
 
-      <View style={[styles.map, { backgroundColor: `${theme.accentColor}1A` }]} onLayout={onLayout}>
+      <View
+        style={[styles.map, { backgroundColor: tint(theme.accentColor, 0.75) }]}
+        onLayout={onLayout}>
+        <Image
+          source={themeCover(theme)}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          blurRadius={6}
+          accessible={false}
+        />
+        <View
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: tint(theme.accentColor, 0.85), opacity: 0.55 },
+          ]}
+        />
         {size.w > 0
           ? dots.map((d, i) => (
               <View
@@ -195,7 +222,15 @@ const styles = StyleSheet.create({
   bagText: { ...typography.caption, color: colors.onPrimary, fontWeight: '700' },
   chapter: { ...typography.caption, color: colors.textMuted, paddingHorizontal: spacing.md },
   map: { flex: 1, margin: spacing.md, borderRadius: radius.lg, overflow: 'hidden' },
-  dot: { position: 'absolute', width: 8, height: 8, borderRadius: 4, opacity: 0.45 },
+  dot: {
+    position: 'absolute',
+    width: 9,
+    height: 9,
+    borderRadius: 5,
+    opacity: 0.85,
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+  },
   stop: { position: 'absolute', width: 140, alignItems: 'center', gap: 4 },
   node: {
     width: NODE,

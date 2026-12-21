@@ -153,3 +153,10 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - `assets/config/story.json`: tên chương mỗi chủ đề, vật phẩm và lời dẫn mỗi màn (vi/en). Vật phẩm = màn đã thắng, không lưu thêm gì vào tiến độ.
 - Màn **Túi hành trang** (`/bag`): 10 chương × 5 vật phẩm, vật phẩm hiện như con tem tròn cắt từ ảnh màn. Mở từ trang chính, bản đồ và hộp thoại thắng.
 - Banner quảng cáo dùng cỡ cố định 320×50 (`BannerAdSize.BANNER`), nhỏ nhất AdMob cho phép.
+
+## D-025 · Ảnh mẫu góc phải, gợi ý 2 lần, nhạc có giai điệu, nền chương
+
+- Chủ dự án thấy ảnh mờ dưới bảng làm game quá dễ (21/12/2026): bỏ ảnh mờ ở mọi màn (`ghostOpacity` 0) và hiện ảnh mẫu nhỏ ở góc phải hàng trên bảng, cỡ bằng một mảnh (44 đến 112 px).
+- Nút xem ảnh mẫu: 2 lượt miễn phí ở mọi màn (`previewLimit` 2, thử thách ngày vẫn 2). Hết lượt thì xem quảng cáo thưởng để được thêm 1 lượt; quảng cáo chưa tải xong thì báo để thử lại.
+- Nhạc nền cũ chỉ là âm nền ambient 32 giây nên gần như không nghe ra nhạc. Thay bằng `tools/gen-music.py`: mỗi chủ đề một bài có vòng hợp âm, rải hợp âm, giai điệu ngũ cung, bass và lớp âm thanh thiên nhiên mỏng, 40 đến 64 giây, stereo 32 kHz, lặp liền mạch, vẫn CC0.
+- Bản đồ hành trình lấy ảnh bìa của chủ đề làm nền (làm mờ) phủ màu nhấn của chủ đề, nền màn hình pha từ màu nhấn, để mỗi chương có màu riêng.

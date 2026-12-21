@@ -50,8 +50,8 @@ describe('cấu hình (SPEC §12)', () => {
       const t = Math.floor(i / 5) + 1;
       const k = (i % 5) + 1;
       expect(l.rotation).toBe(t >= 7 || (t >= 4 && k >= 4));
-      expect(l.previewLimit).toBe([-1, -1, -1, 3, 3, 2, 2, 1, 1, 1][t - 1]);
-      expect(l.ghostOpacity).toBe([0.35, 0.25, 0.15, 0, 0, 0, 0, 0, 0, 0][t - 1]);
+      expect(l.previewLimit).toBe(2);
+      expect(l.ghostOpacity).toBe(0);
       expect(l.timeLimitSec === 0).toBe(t <= 2);
     });
   });
@@ -63,7 +63,7 @@ describe('cấu hình (SPEC §12)', () => {
       id: 16,
       seed: 16016,
       timeLimitSec: 270,
-      previewLimit: 3,
+      previewLimit: 2,
       ghostOpacity: 0,
     });
     expect(levels.levels[49].timeLimitSec).toBe(810);

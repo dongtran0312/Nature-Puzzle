@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,14 +31,16 @@ import { getServices } from '@/services';
 import { useGameSession } from './use-game-session';
 
 const TRAY_RATIO = 0.22;
+const THUMB_MAX = 112;
+const THUMB_MIN = 44;
 
 export function GameScreen({ config }: { config: PuzzleConfig }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const s = useGameSession(config);
-  const [askPreviewAd, setAskPreviewAd] = useState(false);
+  const [askPreviewAd, setAskPreviewAd] = useState<false | 'ask' | 'notReady'>(false);
   const [viewing, setViewing] = useState(false);
 
   const exitTo = useCallback(
@@ -85,7 +88,7 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
   };
   const onPreviewPress = () => {
     if (s.previewsLeft <= 0 && s.phase === 'playing') {
-      if (getServices().ads.isRewardedReady('extraPreview')) setAskPreviewAd(true);
+      setAskPreviewAd(getServices().ads.isRewardedReady('extraPreview') ? 'ask' : 'notReady');
     }
   };
 
@@ -127,6 +130,18 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
   };
 
   const trayHeight = Math.round(height * TRAY_RATIO);
+  // Ảnh mẫu nhỏ ở góc phải, cỡ bằng một mảnh trên bảng (D-025). Bảng ảnh dọc thường kín
+  // chiều ngang nên ước theo bề rộng màn hình, không theo khung bảng (tránh vòng đo lại).
+  const shape = s.prepared?.shape;
+  const thumb = (() => {
+    if (!shape) return null;
+    const s0 = (width - 24) / shape.width;
+    const w = shape.cellW * s0;
+    const h = shape.cellH * s0;
+    let k = Math.min(1, THUMB_MAX / Math.max(w, h));
+    if (Math.min(w, h) * k < THUMB_MIN) k = THUMB_MIN / Math.min(w, h);
+    return { w: Math.round(w * k), h: Math.round(h * k) };
+  })();
   const clock =
     s.phase === 'loading' || s.phase === 'resume' ? '' : formatClock(s.clockMs, s.timed);
   const lowTime = s.timed && s.clockMs <= 10_000 && s.phase === 'playing';
@@ -200,6 +215,18 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
         <Text style={styles.placed} testID="placed">
           {t('play.placed', { placed: s.placed, total: s.total })}
         </Text>
+        {thumb ? (
+          <Image
+            source={config.image}
+            style={[
+              styles.thumb,
+              { width: thumb.w, height: thumb.h, borderColor: config.accentColor },
+            ]}
+            contentFit="cover"
+            accessibilityLabel={t('play.sample')}
+            testID="sample-thumb"
+          />
+        ) : null}
       </View>
 
       <View style={[styles.board, { paddingBottom: insets.bottom }]}>
@@ -254,7 +281,13 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
         </Dialog>
       ) : null}
 
-      {askPreviewAd ? (
+      {askPreviewAd === 'notReady' ? (
+        <Dialog title={t('play.previewEmpty')} message={t('play.adNotReady')}>
+          <MenuButton label={t('common.ok')} onPress={() => setAskPreviewAd(false)} />
+        </Dialog>
+      ) : null}
+
+      {askPreviewAd === 'ask' ? (
         <Dialog title={t('play.previewEmpty')} message={t('play.previewAd')}>
           <MenuButton
             label={t('play.watchAd')}
@@ -419,6 +452,7 @@ const styles = StyleSheet.create({
   statLabel: { ...typography.caption, color: colors.textMuted },
   statValue: { ...typography.heading, color: colors.text, fontVariant: ['tabular-nums'] },
   badge: { ...typography.button, color: colors.primary, textAlign: 'center' },
+  thumb: { borderRadius: radius.sm, borderWidth: 2, marginLeft: spacing.sm },
   item: { ...typography.button, color: '#B26A00', textAlign: 'center' },
   note: { ...typography.caption, color: colors.textMuted, textAlign: 'center' },
   viewClose: {

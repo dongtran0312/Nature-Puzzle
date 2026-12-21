@@ -67,7 +67,8 @@
     "gen:levels": "node --no-warnings tools/gen-levels.ts",
     "gen:placeholders": "python3 tools/gen-placeholders.py",
     "check:assets": "node --no-warnings tools/check-assets.ts",
-    "gen:audio": "python3 tools/gen-audio.py"
+    "gen:audio": "python3 tools/gen-audio.py",
+    "gen:music": "python3 tools/gen-music.py"
   },
   "private": true
 }
