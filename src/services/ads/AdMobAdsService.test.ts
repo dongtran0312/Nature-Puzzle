@@ -4,7 +4,7 @@ jest.mock('react-native-google-mobile-ads', () => ({
   __esModule: true,
   default: () => ({ initialize: jest.fn() }),
   TestIds: {
-    ADAPTIVE_BANNER: 'test-banner',
+    BANNER: 'test-banner',
     INTERSTITIAL: 'test-inter',
     REWARDED: 'test-rewarded',
   },

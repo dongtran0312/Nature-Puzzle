@@ -19,7 +19,7 @@ export type AdUnitIds = { banner: string; interstitial: string; rewarded: string
 export function resolveAdUnitIds(isDev: boolean, env: Partial<AdUnitIds>): AdUnitIds {
   const pick = (real: string | undefined, test: string) => (!isDev && real ? real : test);
   return {
-    banner: pick(env.banner, TestIds.ADAPTIVE_BANNER),
+    banner: pick(env.banner, TestIds.BANNER),
     interstitial: pick(env.interstitial, TestIds.INTERSTITIAL),
     rewarded: pick(env.rewarded, TestIds.REWARDED),
   };
@@ -54,7 +54,8 @@ export class AdMobAdsService implements AdsService {
     if (!this.isBannerEnabled()) return null;
     return createElement(BannerAd, {
       unitId: this.ids.banner,
-      size: BannerAdSize.ANCHORED_ADAPTIVE_BANNER,
+      // Cỡ cố định 320×50, nhỏ nhất AdMob cho phép, thay cho banner tự giãn hết bề ngang (chủ dự án, 21/12/2026).
+      size: BannerAdSize.BANNER,
       onAdFailedToLoad: () => undefined,
     });
   };
