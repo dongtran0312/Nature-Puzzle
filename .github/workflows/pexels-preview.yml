@@ -4,7 +4,7 @@ name: Pexels preview
 on:
   push:
     branches: ['assets/pexels-preview']
-    paths: ['preview/pexels/candidates.json', 'tools/fetch-pexels.py', '.github/workflows/pexels-preview.yml']
+    paths: ['preview/pexels/candidates.json', 'preview/pexels/chosen.json', 'tools/fetch-pexels.py']
 
 permissions:
   contents: write
@@ -19,11 +19,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow
-      - run: python tools/fetch-pexels.py preview/pexels
+      - name: Ảnh nhỏ ứng viên
+        if: hashFiles('preview/pexels/chosen.json') == ''
+        run: python tools/fetch-pexels.py thumbs preview/pexels
+      - name: Ảnh đã chọn, cỡ thật
+        if: hashFiles('preview/pexels/chosen.json') != ''
+        run: python tools/fetch-pexels.py final preview/pexels
       - name: Commit ảnh về nhánh
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add preview/pexels
+          git add preview/pexels assets/images
           git commit -m "Ảnh Pexels ứng viên (tự động)" || echo "Không có gì mới"
           git push origin HEAD:assets/pexels-preview
