@@ -133,5 +133,16 @@
     "intro": "Mỗi bức tranh ghép xong cho bạn một vật phẩm. Đã gom {{count}} trên {{total}}.",
     "chapter": "Chương {{index}} · {{name}}",
     "missing": "Vật phẩm chưa có"
+  },
+  "updates": {
+    "checking": "Đang kiểm tra bản cập nhật…",
+    "downloading": "Đang tải bản cập nhật… {{percent}}%",
+    "ready": "Đã tải xong bản mới. Khởi động lại để dùng.",
+    "restart": "Khởi động lại",
+    "failed": "Chưa tải được bản cập nhật. App sẽ thử lại lần sau.",
+    "upToDate": "Bạn đang dùng bản mới nhất",
+    "running": "Bản cập nhật {{when}} (kênh {{channel}})",
+    "embedded": "Bản gốc trong file cài, chưa nhận bản cập nhật",
+    "devBuild": "Bản phát triển, không tự cập nhật"
   }
 }

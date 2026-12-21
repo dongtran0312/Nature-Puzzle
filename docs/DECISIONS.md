@@ -160,3 +160,8 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Nút xem ảnh mẫu: 2 lượt miễn phí ở mọi màn (`previewLimit` 2, thử thách ngày vẫn 2). Hết lượt thì xem quảng cáo thưởng để được thêm 1 lượt; quảng cáo chưa tải xong thì báo để thử lại.
 - Nhạc nền cũ chỉ là âm nền ambient 32 giây nên gần như không nghe ra nhạc. Thay bằng `tools/gen-music.py`: mỗi chủ đề một bài có vòng hợp âm, rải hợp âm, giai điệu ngũ cung, bass và lớp âm thanh thiên nhiên mỏng, 40 đến 64 giây, stereo 32 kHz, lặp liền mạch, vẫn CC0.
 - Bản đồ hành trình lấy ảnh bìa của chủ đề làm nền (làm mờ) phủ màu nhấn của chủ đề, nền màn hình pha từ màu nhấn, để mỗi chương có màu riêng.
+
+## D-026 · Thanh báo tiến trình cập nhật OTA
+
+- Chủ dự án cần thấy app đã nhận bản cập nhật hay chưa (21/12/2026). `UpdateBanner` (dùng `useUpdates()` của expo-updates, chỉ JS nên đi được qua OTA) hiện ở đầu màn hình: đang kiểm tra, đang tải kèm phần trăm và thanh tiến trình, tải xong có nút Khởi động lại (`reloadAsync`), lỗi thì báo và cho đóng. Kiểm tra lần đầu 8 giây sau khi mở app (sau bước kiểm tra lúc khởi động), rồi mỗi lần quay lại app nếu đã cách ít nhất 1 phút. Báo "đang dùng bản mới nhất" một lần mỗi lần mở app.
+- Cài đặt ghi bản đang chạy: thời điểm đăng bản cập nhật và kênh, hoặc "bản gốc trong file cài".

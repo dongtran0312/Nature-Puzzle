@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MenuButton } from '@/components/menu-button';
 import { ScreenHeader } from '@/components/screen-header';
+import { useRunningUpdateLabel } from '@/components/update-banner';
 import { DEBUG_UNLOCK_ALL, IS_DEV_FLAVOR, PRIVACY_POLICY_URL } from '@/core/env';
 import { changeLanguage, deviceLanguage } from '@/core/i18n';
 import type { Language } from '@/core/i18n/language';
@@ -57,6 +58,7 @@ export function SettingsScreen() {
   };
 
   const version = Constants.expoConfig?.version ?? '1.0.0';
+  const updateLabel = useRunningUpdateLabel();
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
@@ -138,6 +140,9 @@ export function SettingsScreen() {
         <Section title={t('settings.credits')}>
           <Text style={styles.muted}>{t('settings.creditsText')}</Text>
           <Text style={styles.muted}>{t('settings.version', { version })}</Text>
+          <Text style={styles.muted} testID="update-label">
+            {updateLabel}
+          </Text>
           {IS_DEV_FLAVOR ? (
             <Text style={styles.muted}>
               {t('settings.debugUnlock')}: {DEBUG_UNLOCK_ALL ? 'ON' : 'OFF'}

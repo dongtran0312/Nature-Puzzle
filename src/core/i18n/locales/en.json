@@ -133,5 +133,16 @@
     "intro": "Every finished picture gives you an item. Collected {{count}} of {{total}}.",
     "chapter": "Chapter {{index}} · {{name}}",
     "missing": "Item not found yet"
+  },
+  "updates": {
+    "checking": "Checking for updates…",
+    "downloading": "Downloading update… {{percent}}%",
+    "ready": "New version downloaded. Restart to use it.",
+    "restart": "Restart",
+    "failed": "Could not download the update. The app will try again later.",
+    "upToDate": "You have the latest version",
+    "running": "Update from {{when}} (channel {{channel}})",
+    "embedded": "Original version from the install file, no update yet",
+    "devBuild": "Development build, no automatic updates"
   }
 }

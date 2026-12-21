@@ -7,6 +7,7 @@ import { I18nextProvider } from 'react-i18next';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { UpdateBanner } from '@/components/update-banner';
 import { changeLanguage, initI18n } from '@/core/i18n';
 import { colors } from '@/core/theme';
 import { useAppStore } from '@/data/appStore';
@@ -69,6 +70,7 @@ export default function RootLayout() {
               }}
             />
           ) : null}
+          {ready ? <UpdateBanner /> : null}
         </I18nextProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
