@@ -13,6 +13,10 @@ const ADMOB_SAMPLE_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
 
 const flavor = process.env.EXPO_PUBLIC_FLAVOR === 'prod' ? 'prod' : 'dev';
 
+// Kênh EAS Update mà bản build native nghe. Build trên EAS lấy kênh từ eas.json (ghi đè giá trị này);
+// build trên GitHub đặt qua biến EXPO_UPDATES_CHANNEL (bản cho điện thoại thử = "test"). Xem D-023.
+const UPDATES_CHANNEL = process.env.EXPO_UPDATES_CHANNEL || 'production';
+
 // Build release trên EAS hết RAM (R8 + biên dịch C++ song song) → Gradle daemon bị tắt. Xem D-021.
 const GRADLE_PROPS: Record<string, string> = {
   'org.gradle.jvmargs': '-Xmx3072m -XX:MaxMetaspaceSize=1024m',
@@ -37,6 +41,14 @@ export default ({ config }: ConfigContext): ExpoConfig =>
     // Project nằm trong team trên expo.dev, không phải tài khoản cá nhân.
     owner: 'dongtran031293s-team',
     version: '0.1.0',
+    // Bản cập nhật OTA chỉ tới build cùng version. Đổi phần native (thư viện, quyền, icon…) thì tăng version. D-023.
+    runtimeVersion: { policy: 'appVersion' },
+    updates: {
+      url: `https://u.expo.dev/${EAS_PROJECT_ID}`,
+      requestHeaders: { 'expo-channel-name': UPDATES_CHANNEL },
+      checkAutomatically: 'ON_LOAD',
+      fallbackToCacheTimeout: 0,
+    },
     orientation: 'portrait',
     icon: './assets/images/icon.png',
     scheme: 'naturepuzzle',

@@ -13,12 +13,14 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_FLAVOR": "dev" }
+      "env": { "EXPO_PUBLIC_FLAVOR": "dev" },
+      "channel": "preview"
     },
     "production": {
       "autoIncrement": true,
       "android": { "buildType": "app-bundle" },
-      "env": { "EXPO_PUBLIC_FLAVOR": "prod" }
+      "env": { "EXPO_PUBLIC_FLAVOR": "prod" },
+      "channel": "production"
     },
     "production-apk": {
       "extends": "production",
