@@ -144,7 +144,7 @@
     "ready": "New version downloaded. Restart to use it.",
     "restart": "Restart",
     "failed": "Could not download the update. The app will try again later.",
-    "upToDate": "You have the latest version",
+    "upToDate": "You have the latest version · {{when}}",
     "running": "Update from {{when}} (channel {{channel}})",
     "embedded": "Original version from the install file, no update yet",
     "devBuild": "Development build, no automatic updates"

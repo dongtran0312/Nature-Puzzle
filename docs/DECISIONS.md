@@ -193,3 +193,8 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 ## D-031 · Ảnh mẫu to hơn 30%, bảng ghép nhỏ lại
 
 - Chủ dự án yêu cầu (21/12/2026): ảnh mẫu góc phải to hơn 30% (cao 1,3 mảnh, kẹp 57–146 px, vẫn đúng tỉ lệ ảnh) và phần ghép ảnh bên dưới nhỏ lại bớt: bảng giờ chiếm 88% chỗ trống (`BOARD_FILL`), mảnh trên bảng nhỏ đi khoảng 12%. Khay mảnh chờ giữ nguyên.
+
+## D-032 · Khay mảnh chờ nhỏ lại, dễ xác nhận bản cập nhật
+
+- Khay mảnh chờ thu nhỏ 12% (`TRAY_RATIO` 0,22 × 0,88), mảnh trong khay nhỏ theo. Giữ nguyên bảng ghép 88% (D-031) và ảnh mẫu to hơn 30% (D-031), vì chủ dự án báo chưa thấy thay đổi nhiều khả năng do máy chưa nạp bản cập nhật.
+- Thanh báo "đang dùng bản mới nhất" ghi kèm thời điểm đăng của bản đang chạy để đối chiếu; quay lại app sau 15 giây (thay vì 1 phút) là kiểm tra lại.

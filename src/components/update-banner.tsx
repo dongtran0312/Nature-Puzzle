@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radius, spacing, typography } from '@/core/theme';
 
 /** Chỉ kiểm tra lại khi quay về app nếu lần trước đã cách ít nhất chừng này. */
-const RECHECK_MS = 60_000;
+const RECHECK_MS = 15_000;
 /** Báo "đang dùng bản mới nhất" (một lần mỗi lần mở app) hiện trong chừng này rồi ẩn. */
 const UP_TO_DATE_MS = 3_000;
 const FIRST_CHECK_DELAY_MS = 8_000;
@@ -32,7 +32,7 @@ export function UpdateBanner() {
 }
 
 function UpdateBannerInner() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const u = Updates.useUpdates();
   const lastCheck = useRef(0);
@@ -94,7 +94,7 @@ function UpdateBannerInner() {
   } else if (u.isChecking) {
     text = t('updates.checking');
   } else if (showUpToDate) {
-    text = t('updates.upToDate');
+    text = t('updates.upToDate', { when: runningWhen(i18n.language) });
   }
 
   if (!text) return null;
@@ -128,18 +128,26 @@ function UpdateBannerInner() {
   );
 }
 
-/** Dòng mô tả bản đang chạy, dùng trong Cài đặt. */
-export function useRunningUpdateLabel(): string {
-  const { t, i18n } = useTranslation();
-  if (!Updates.isEnabled) return t('updates.devBuild');
-  if (Updates.isEmbeddedLaunch || !Updates.createdAt) return t('updates.embedded');
-  const when = Updates.createdAt.toLocaleString(i18n.language === 'en' ? 'en-GB' : 'vi-VN', {
+/** Thời điểm đăng của bản cập nhật đang chạy (vd. "21/12 21:13"), hoặc chuỗi rỗng nếu là bản gốc. */
+function runningWhen(lang: string): string {
+  if (Updates.isEmbeddedLaunch || !Updates.createdAt) return '';
+  return Updates.createdAt.toLocaleString(lang === 'en' ? 'en-GB' : 'vi-VN', {
     day: '2-digit',
     month: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
   });
-  return t('updates.running', { when, channel: Updates.channel ?? '-' });
+}
+
+/** Dòng mô tả bản đang chạy, dùng trong Cài đặt. */
+export function useRunningUpdateLabel(): string {
+  const { t, i18n } = useTranslation();
+  if (!Updates.isEnabled) return t('updates.devBuild');
+  if (Updates.isEmbeddedLaunch || !Updates.createdAt) return t('updates.embedded');
+  return t('updates.running', {
+    when: runningWhen(i18n.language),
+    channel: Updates.channel ?? '-',
+  });
 }
 
 const styles = StyleSheet.create({

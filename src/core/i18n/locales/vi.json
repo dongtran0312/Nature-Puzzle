@@ -144,7 +144,7 @@
     "ready": "Đã tải xong bản mới. Khởi động lại để dùng.",
     "restart": "Khởi động lại",
     "failed": "Chưa tải được bản cập nhật. App sẽ thử lại lần sau.",
-    "upToDate": "Bạn đang dùng bản mới nhất",
+    "upToDate": "Bạn đang dùng bản mới nhất · {{when}}",
     "running": "Bản cập nhật {{when}} (kênh {{channel}})",
     "embedded": "Bản gốc trong file cài, chưa nhận bản cập nhật",
     "devBuild": "Bản phát triển, không tự cập nhật"

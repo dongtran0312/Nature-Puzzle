@@ -30,7 +30,8 @@ import { getServices } from '@/services';
 
 import { useGameSession } from './use-game-session';
 
-const TRAY_RATIO = 0.22;
+// Khay mảnh chờ: 22% chiều cao màn, thu nhỏ thêm 12% theo yêu cầu chủ dự án (D-032).
+const TRAY_RATIO = 0.22 * 0.88;
 // To hơn 30% so với bản D-030 theo yêu cầu chủ dự án (D-031).
 const THUMB_SCALE = 1.3;
 const THUMB_MAX = Math.round(112 * THUMB_SCALE);
