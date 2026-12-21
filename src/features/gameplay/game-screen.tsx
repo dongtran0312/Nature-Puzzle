@@ -34,6 +34,16 @@ const TRAY_RATIO = 0.22;
 const THUMB_MAX = 112;
 const THUMB_MIN = 44;
 
+/** Cỡ ảnh mẫu: cao bằng một mảnh (kẹp 44–112 px), rộng theo tỉ lệ ảnh. */
+export function thumbSize(
+  shape: { width: number; height: number; cellH: number },
+  screenWidth: number,
+): { w: number; h: number } {
+  const s0 = (screenWidth - 24) / shape.width;
+  const h = Math.min(THUMB_MAX, Math.max(THUMB_MIN, shape.cellH * s0));
+  return { w: Math.round((h * shape.width) / shape.height), h: Math.round(h) };
+}
+
 export function GameScreen({ config }: { config: PuzzleConfig }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -130,18 +140,11 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
   };
 
   const trayHeight = Math.round(height * TRAY_RATIO);
-  // Ảnh mẫu nhỏ ở góc phải, cỡ bằng một mảnh trên bảng (D-025). Bảng ảnh dọc thường kín
-  // chiều ngang nên ước theo bề rộng màn hình, không theo khung bảng (tránh vòng đo lại).
+  // Ảnh mẫu nhỏ ở góc phải (D-025, D-030): cao bằng một mảnh trên bảng, rộng theo đúng tỉ lệ
+  // ảnh thật để thấy trọn bức ảnh, không cắt xén. Bảng ảnh dọc thường kín chiều ngang nên ước
+  // theo bề rộng màn hình, không theo khung bảng (tránh vòng đo lại).
   const shape = s.prepared?.shape;
-  const thumb = (() => {
-    if (!shape) return null;
-    const s0 = (width - 24) / shape.width;
-    const w = shape.cellW * s0;
-    const h = shape.cellH * s0;
-    let k = Math.min(1, THUMB_MAX / Math.max(w, h));
-    if (Math.min(w, h) * k < THUMB_MIN) k = THUMB_MIN / Math.min(w, h);
-    return { w: Math.round(w * k), h: Math.round(h * k) };
-  })();
+  const thumb = shape ? thumbSize(shape, width) : null;
   const clock =
     s.phase === 'loading' || s.phase === 'resume' ? '' : formatClock(s.clockMs, s.timed);
   const lowTime = s.timed && s.clockMs <= 10_000 && s.phase === 'playing';
@@ -222,7 +225,7 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
               styles.thumb,
               { width: thumb.w, height: thumb.h, borderColor: config.accentColor },
             ]}
-            contentFit="cover"
+            contentFit="fill"
             accessibilityLabel={t('play.sample')}
             testID="sample-thumb"
           />

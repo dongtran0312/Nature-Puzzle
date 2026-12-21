@@ -196,7 +196,15 @@ export function PuzzleCanvas({
     void tick.value; // đăng ký phụ thuộc: vẽ lại khi tick đổi
     const s = S.value;
     return s
-      ? Skia.RRectXY(Skia.XYWHRect(s.boardX - 4, s.boardY - 4, s.viewW + 8, s.viewH + 8), 10, 10)
+      ? Skia.RRectXY(Skia.XYWHRect(s.boardX, s.boardY, s.viewW, s.viewH), 0, 0)
+      : Skia.RRectXY(Skia.XYWHRect(0, 0, 0, 0), 0, 0);
+  });
+  // Viền khung ôm sát mép ảnh từ bên ngoài (nét 2 px: nới 1 px mỗi phía), không chừa lề (D-030).
+  const boardOutline = useDerivedValue(() => {
+    void tick.value; // đăng ký phụ thuộc: vẽ lại khi tick đổi
+    const s = S.value;
+    return s
+      ? Skia.RRectXY(Skia.XYWHRect(s.boardX - 1, s.boardY - 1, s.viewW + 2, s.viewH + 2), 2, 2)
       : Skia.RRectXY(Skia.XYWHRect(0, 0, 0, 0), 0, 0);
   });
   const boardClip = useDerivedValue(() => {
@@ -240,7 +248,7 @@ export function PuzzleCanvas({
       <View style={styles.fill} onLayout={onLayout} collapsable={false}>
         <Canvas style={styles.fill}>
           <RoundedRect rect={boardFrame} color="rgba(255,255,255,0.85)" />
-          <RoundedRect rect={boardFrame} color={accentColor} style="stroke" strokeWidth={2} />
+          <RoundedRect rect={boardOutline} color={accentColor} style="stroke" strokeWidth={2} />
           <Group clip={boardClip}>
             <Group transform={boardTransform}>
               {ghostOpacity > 0 ? (

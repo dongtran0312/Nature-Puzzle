@@ -184,3 +184,8 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - `tools/gen-music.py` viết lại: mỗi chủ đề có giọng, thang âm, nhịp, nhạc cụ giai điệu, kiểu đệm, bộ gõ và âm thanh thiên nhiên riêng. Bài 16 ô nhịp (3/4 thì 32) theo A → A' → B → A'', vọng và vang cộng vòng nên lặp liền mạch. Độ to chuẩn hoá RMS khoảng -15 dBFS (Thác nước -18), nhạc cụ qua bộ lọc thông thấp để bớt chói; âm thanh thiên nhiên cộng sau bộ lọc.
 - Chủ dự án nghe thử trên trang riêng, góp ý 3 vòng (21/12/2026): làm lại Sông suối, Biển cả, Thác nước, Hang động (hạ quãng, bớt chói); giọt nước trong Hang động làm theo vật lý bọt khí (Phillips và cộng sự 2018; mô hình van den Doel: f0 = 3/r, cao độ tăng dần, tắt trong vài chục mili giây) kèm vang hang đá; Sông suối chọn bản 3 (sáo trúc + đàn tranh, ngũ cung, tiếng suối nhỏ).
 - `python3 tools/gen-music.py --preview DIR` xuất thêm mp3 để nghe thử; `--variants DIR` xuất các bản thử trong `VARIANTS`. `seed_name` giữ đúng giai điệu của bản thử đã chọn.
+
+## D-030 · Ảnh mẫu đúng tỉ lệ, khung bảng vừa khít ảnh
+
+- Chủ dự án thấy ảnh mẫu góc phải bị cắt theo tỉ lệ một mảnh, không đúng ảnh thật (21/12/2026): ảnh mẫu giờ cao bằng một mảnh (44–112 px) và rộng theo đúng tỉ lệ ảnh (`thumbSize`), hiện trọn ảnh, không cắt.
+- Khung bảng trước đây nới 4 px mỗi phía, bo góc 10 px, nền trắng lộ ra quanh ảnh làm viền các mảnh nổi lên: nền trắng giờ trùng đúng vùng ảnh, nét viền 2 px ôm sát mép ảnh từ bên ngoài.

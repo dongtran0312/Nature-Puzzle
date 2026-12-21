@@ -97,3 +97,18 @@ describe('GameScreen', () => {
     expect(mockReplace).toHaveBeenCalledWith('/play/3');
   });
 });
+
+describe('thumbSize', () => {
+  it('giữ đúng tỉ lệ ảnh và cao bằng một mảnh (có kẹp)', () => {
+    const { thumbSize } = jest.requireActual('./game-screen') as typeof import('./game-screen');
+    // Ảnh 3:4, 5×6 mảnh, màn rộng 390 → một mảnh cao ≈ 91 px.
+    const t = thumbSize({ width: 1536, height: 2048, cellH: 2048 / 6 }, 390);
+    expect(t.w / t.h).toBeCloseTo(0.75, 1);
+    expect(t.h).toBe(Math.round((2048 / 6) * (366 / 1536)));
+    // 3×3 mảnh: mảnh cao hơn 112 px → kẹp 112, rộng 84.
+    expect(thumbSize({ width: 1536, height: 2048, cellH: 2048 / 3 }, 390)).toEqual({
+      w: 84,
+      h: 112,
+    });
+  });
+});
