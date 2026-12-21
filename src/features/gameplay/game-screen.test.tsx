@@ -99,16 +99,11 @@ describe('GameScreen', () => {
 });
 
 describe('thumbSize', () => {
-  it('giữ đúng tỉ lệ ảnh và cao bằng một mảnh (có kẹp)', () => {
+  it('giữ đúng tỉ lệ ảnh, cao 150 px và không vượt 17% chiều cao màn', () => {
     const { thumbSize } = jest.requireActual('./game-screen') as typeof import('./game-screen');
-    // Ảnh 3:4, 5×6 mảnh, màn rộng 390 → một mảnh cao ≈ 81 px, ảnh mẫu cao gấp 1,3.
-    const t = thumbSize({ width: 1536, height: 2048, cellH: 2048 / 6 }, 390);
-    expect(t.w / t.h).toBeCloseTo(0.75, 1);
-    expect(t.h).toBe(Math.round((2048 / 6) * (366 / 1536) * 1.3));
-    // 3×3 mảnh: vượt trần → kẹp 146, rộng 110.
-    expect(thumbSize({ width: 1536, height: 2048, cellH: 2048 / 3 }, 390)).toEqual({
-      w: 110,
-      h: 146,
-    });
+    expect(thumbSize({ width: 1536, height: 2048 }, 896)).toEqual({ w: 113, h: 150 });
+    const small = thumbSize({ width: 1536, height: 2048 }, 640);
+    expect(small.h).toBe(109);
+    expect(small.w / small.h).toBeCloseTo(0.75, 1);
   });
 });

@@ -30,28 +30,26 @@ import { getServices } from '@/services';
 
 import { useGameSession } from './use-game-session';
 
-// Khay mảnh chờ: 22% chiều cao màn, thu nhỏ thêm 12% theo yêu cầu chủ dự án (D-032).
-const TRAY_RATIO = 0.22 * 0.88;
-// To hơn 30% so với bản D-030 theo yêu cầu chủ dự án (D-031).
-const THUMB_SCALE = 1.3;
-const THUMB_MAX = Math.round(112 * THUMB_SCALE);
-const THUMB_MIN = Math.round(44 * THUMB_SCALE);
+// Khay mảnh chờ nhỏ: 13% chiều cao màn, nhường chỗ cho bảng kín bề ngang (D-033).
+const TRAY_RATIO = 0.13;
+// Ảnh mẫu cao cố định ~150 px (≈17% chiều cao màn trên máy thấp), không phụ thuộc số mảnh (D-033).
+const THUMB_H = 150;
+const THUMB_H_RATIO = 0.17;
 
-/** Cỡ ảnh mẫu: cao bằng 1,3 mảnh (kẹp 57–146 px), rộng theo tỉ lệ ảnh. */
+/** Cỡ ảnh mẫu: cao 150 px (tối đa 17% chiều cao màn), rộng theo đúng tỉ lệ ảnh. */
 export function thumbSize(
-  shape: { width: number; height: number; cellH: number },
-  screenWidth: number,
+  shape: { width: number; height: number },
+  screenHeight: number,
 ): { w: number; h: number } {
-  const s0 = (screenWidth - 24) / shape.width;
-  const h = Math.min(THUMB_MAX, Math.max(THUMB_MIN, shape.cellH * s0 * THUMB_SCALE));
-  return { w: Math.round((h * shape.width) / shape.height), h: Math.round(h) };
+  const h = Math.round(Math.min(THUMB_H, screenHeight * THUMB_H_RATIO));
+  return { w: Math.round((h * shape.width) / shape.height), h };
 }
 
 export function GameScreen({ config }: { config: PuzzleConfig }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const { height } = useWindowDimensions();
   const s = useGameSession(config);
   const [askPreviewAd, setAskPreviewAd] = useState<false | 'ask' | 'notReady'>(false);
   const [viewing, setViewing] = useState(false);
@@ -147,7 +145,7 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
   // ảnh thật để thấy trọn bức ảnh, không cắt xén. Bảng ảnh dọc thường kín chiều ngang nên ước
   // theo bề rộng màn hình, không theo khung bảng (tránh vòng đo lại).
   const shape = s.prepared?.shape;
-  const thumb = shape ? thumbSize(shape, width) : null;
+  const thumb = shape ? thumbSize(shape, height) : null;
   const clock =
     s.phase === 'loading' || s.phase === 'resume' ? '' : formatClock(s.clockMs, s.timed);
   const lowTime = s.timed && s.clockMs <= 10_000 && s.phase === 'playing';
@@ -162,65 +160,69 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]} testID="game-screen">
-      <View style={styles.topBar}>
-        <IconButton
-          label={t('play.pause')}
-          glyph="❚❚"
-          onPress={s.pause}
-          disabled={s.phase !== 'playing'}
-          testID="btn-pause"
-        />
-        <View style={styles.titleBox}>
-          <Text numberOfLines={1} style={styles.title}>
-            {config.title}
-          </Text>
-          <Text numberOfLines={1} style={styles.subtitle}>
-            {config.subtitle}
-            {config.daily?.offline ? ` · ${t('play.offline')}` : ''}
-          </Text>
-        </View>
-        <Text
-          style={[styles.clock, lowTime && styles.clockLow]}
-          testID="clock"
-          accessibilityLiveRegion="polite">
-          {clock}
-        </Text>
-        <IconButton
-          label={previewLabel}
-          glyph="👁"
-          badge={previewBadge}
-          dim={s.previewsLeft <= 0}
-          disabled={s.phase !== 'playing'}
-          onPressIn={onPreviewIn}
-          onPressOut={s.previewOut}
-          onPress={onPreviewPress}
-          testID="btn-preview"
-        />
-      </View>
+      <View style={styles.header}>
+        <View style={styles.headerMain}>
+          <View style={styles.topBar}>
+            <IconButton
+              label={t('play.pause')}
+              glyph="❚❚"
+              onPress={s.pause}
+              disabled={s.phase !== 'playing'}
+              testID="btn-pause"
+            />
+            <View style={styles.titleBox}>
+              <Text numberOfLines={1} style={styles.title}>
+                {config.title}
+              </Text>
+              <Text numberOfLines={1} style={styles.subtitle}>
+                {config.subtitle}
+                {config.daily?.offline ? ` · ${t('play.offline')}` : ''}
+              </Text>
+            </View>
+            <Text
+              style={[styles.clock, lowTime && styles.clockLow]}
+              testID="clock"
+              accessibilityLiveRegion="polite">
+              {clock}
+            </Text>
+            <IconButton
+              label={previewLabel}
+              glyph="👁"
+              badge={previewBadge}
+              dim={s.previewsLeft <= 0}
+              disabled={s.phase !== 'playing'}
+              onPressIn={onPreviewIn}
+              onPressOut={s.previewOut}
+              onPress={onPreviewPress}
+              testID="btn-preview"
+            />
+          </View>
 
-      <View style={styles.chips}>
-        <Chip
-          label={t('play.filterAll')}
-          active={!s.edgeOnly}
-          onPress={() => s.edgeOnly && s.toggleEdgeOnly()}
-        />
-        <Chip
-          label={t('play.filterEdge')}
-          active={s.edgeOnly}
-          onPress={() => !s.edgeOnly && s.toggleEdgeOnly()}
-        />
-        <View style={styles.flex} />
-        {IS_DEV_FLAVOR ? (
-          <Chip
-            label={t('play.autoSolve')}
-            active={false}
-            onPress={s.autoSolve}
-            testID="btn-autosolve"
-          />
-        ) : null}
-        <Text style={styles.placed} testID="placed">
-          {t('play.placed', { placed: s.placed, total: s.total })}
-        </Text>
+          <View style={styles.chips}>
+            <Chip
+              label={t('play.filterAll')}
+              active={!s.edgeOnly}
+              onPress={() => s.edgeOnly && s.toggleEdgeOnly()}
+            />
+            <Chip
+              label={t('play.filterEdge')}
+              active={s.edgeOnly}
+              onPress={() => !s.edgeOnly && s.toggleEdgeOnly()}
+            />
+            <View style={styles.flex} />
+            {IS_DEV_FLAVOR ? (
+              <Chip
+                label={t('play.autoSolve')}
+                active={false}
+                onPress={s.autoSolve}
+                testID="btn-autosolve"
+              />
+            ) : null}
+            <Text style={styles.placed} testID="placed">
+              {t('play.placed', { placed: s.placed, total: s.total })}
+            </Text>
+          </View>
+        </View>
         {thumb ? (
           <Image
             source={config.image}
@@ -412,6 +414,8 @@ export function levelExists(id: number): boolean {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   flex: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingRight: spacing.sm },
+  headerMain: { flex: 1 },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -458,7 +462,7 @@ const styles = StyleSheet.create({
   statLabel: { ...typography.caption, color: colors.textMuted },
   statValue: { ...typography.heading, color: colors.text, fontVariant: ['tabular-nums'] },
   badge: { ...typography.button, color: colors.primary, textAlign: 'center' },
-  thumb: { borderRadius: radius.sm, borderWidth: 2, marginLeft: spacing.sm },
+  thumb: { borderRadius: radius.sm, borderWidth: 2, marginLeft: spacing.xs },
   item: { ...typography.button, color: '#B26A00', textAlign: 'center' },
   note: { ...typography.caption, color: colors.textMuted, textAlign: 'center' },
   viewClose: {

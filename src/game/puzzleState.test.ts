@@ -162,3 +162,14 @@ describe('puzzleState', () => {
     expect(big.panX).toBeGreaterThanOrEqual(big.viewW - big.viewW * 2.5);
   });
 });
+
+describe('applyLayout (D-033)', () => {
+  it('bảng kín bề ngang màn khi đủ chiều cao, chỉ chừa lề 4 px', () => {
+    const shape = generatePuzzle({ cols: 3, rows: 3, width: 1536, height: 2048, seed: 7 });
+    const s = createPuzzleState(shape, { rotation: false, ...initialLayout(9, 7, false) });
+    applyLayout(s, 412, 690, 116);
+    expect(s.viewW).toBeCloseTo(404, 0);
+    expect(s.boardX).toBeCloseTo(4, 0);
+    expect(s.boardY + s.viewH).toBeLessThanOrEqual(690 - 116);
+  });
+});

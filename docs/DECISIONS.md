@@ -198,3 +198,8 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 
 - Khay mảnh chờ thu nhỏ 12% (`TRAY_RATIO` 0,22 × 0,88), mảnh trong khay nhỏ theo. Giữ nguyên bảng ghép 88% (D-031) và ảnh mẫu to hơn 30% (D-031), vì chủ dự án báo chưa thấy thay đổi nhiều khả năng do máy chưa nạp bản cập nhật.
 - Thanh báo "đang dùng bản mới nhất" ghi kèm thời điểm đăng của bản đang chạy để đối chiếu; quay lại app sau 15 giây (thay vì 1 phút) là kiểm tra lại.
+
+## D-033 — Bảng ghép kín bề ngang, khay nhỏ, ảnh mẫu lên đầu màn (21/12/2026)
+- Chủ dự án thấy bảng bị thu lại, trống hai bên. Bỏ mức 88% (D-031): bảng chiếm trọn chỗ trống, lề chỉ 4 px.
+- Khay mảnh chờ còn 13% chiều cao màn (trước ~19%) để bảng ảnh 3:4 đủ cao mà vẫn kín bề ngang.
+- Ảnh mẫu chuyển lên phần đầu màn, nằm bên phải hai hàng nút và bộ lọc, nên không còn đẩy bảng xuống. Cao cố định 150 px (tối đa 17% chiều cao màn), đúng tỉ lệ ảnh, không còn nhỏ đi ở màn nhiều mảnh.

@@ -12,8 +12,10 @@ import type { PieceSave } from '@/data/models';
 import type { PuzzleShape } from './pieceGenerator';
 import { canSnap } from './snap';
 
-/** Tỉ lệ chỗ trống mà bảng chiếm (D-031). */
-export const BOARD_FILL = 0.88;
+/** Bảng chiếm trọn chỗ trống, kín bề ngang màn hình (D-033 bỏ mức 88% của D-031). */
+export const BOARD_FILL = 1;
+/** Lề ngang/dọc quanh bảng, để bảng sát mép màn hình (D-033). */
+export const BOARD_PAD = 4;
 
 export const STATE_TRAY = 0;
 export const STATE_FLOAT = 1;
@@ -276,11 +278,10 @@ export function applyLayout(
   trayHeight: number,
 ): void {
   'worklet';
-  const pad = 12;
+  const pad = BOARD_PAD;
   const boardAreaH = Math.max(0, height - trayHeight - pad);
   const availW = width - pad * 2;
   const availH = boardAreaH - pad;
-  // Bảng chiếm 88% chỗ trống, chừa thêm khoảng thở quanh ảnh (D-031).
   const s0 = Math.max(0.01, Math.min(availW / s.W, availH / s.H) * BOARD_FILL);
   s.s0 = s0;
   s.viewW = s.W * s0;
