@@ -83,7 +83,8 @@
     "submitted": "Đã gửi lên bảng xếp hạng",
     "close": "Đóng",
     "item": "Bạn nhặt được: {{name}}",
-    "toBag": "Xem túi"
+    "toBag": "Xem túi",
+    "hang": "Treo tranh lên tường"
   },
   "daily": {
     "title": "Thử thách hôm nay",
@@ -189,6 +190,11 @@
     "letterReady": "Đọc thư của ông",
     "letterLocked": "Thư của ông trong phòng này",
     "letterHint": "Treo đủ 5 tranh để phòng sáng đèn và mở thư",
-    "lit": "Phòng đã sáng đèn"
+    "lit": "Phòng đã sáng đèn",
+    "dragHint": "Tranh vừa ghép xong. Kéo tranh lên khung sáng trên tường, hoặc chạm vào khung sáng để treo.",
+    "dropMiss": "Thả tranh vào khung sáng trên tường nhé.",
+    "hangForMe": "Treo giúp tôi",
+    "playNext": "Ghép tranh tiếp: {{title}}",
+    "toHouse": "Về ngôi nhà"
   }
 }

@@ -19,18 +19,11 @@ import { MenuButton } from '@/components/menu-button';
 import { IS_DEV_FLAVOR } from '@/core/env';
 import { colors, MIN_TOUCH, radius, spacing, typography } from '@/core/theme';
 import { useAppStore } from '@/data/appStore';
-import {
-  getLevel,
-  getTheme,
-  LEVELS,
-  LEVELS_PER_THEME,
-  levelsOfTheme,
-  THEMES,
-} from '@/data/levelRepository';
+import { getLevel, getTheme, LEVELS, LEVELS_PER_THEME, THEMES } from '@/data/levelRepository';
 import type { PuzzleConfig } from '@/data/models';
 import { markInterstitialShown, shouldShowInterstitial } from '@/data/progressLogic';
-import { itemName, levelStory, unreadLetter } from '@/data/story';
-import { LetterDialog } from '@/features/story/story-overlays';
+import { hungLevels } from '@/data/house';
+import { itemName, levelStory } from '@/data/story';
 import { unlocksNewTheme } from '@/data/unlock';
 import { PuzzleCanvas } from '@/game/PuzzleCanvas';
 import { formatClock } from '@/game/timer';
@@ -82,7 +75,7 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
     }, 0);
     return () => clearTimeout(id);
   }, [storyCard, phaseNow, pauseNow]);
-  const lettersRead = useAppStore((st) => st.settings.lettersRead);
+  const hungList = useAppStore((st) => st.settings.hung);
   const levelProgress = useAppStore((st) => st.progress.levels);
 
   const exitTo = useCallback(
@@ -150,15 +143,11 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
     : undefined;
   const lang = i18n.language === 'en' ? 'en' : 'vi';
   // Lá thư của ông khi lượt thắng này ghép đủ chương (D-035); hiện trước hộp thắng.
-  const letterKey =
-    level && s.phase === 'won'
-      ? unreadLetter(
-          level.themeId,
-          levelsOfTheme(level.themeId).map((l) => l.id),
-          levelProgress,
-          lettersRead,
-        )
-      : null;
+  // Tranh vừa thắng chưa treo lên tường trong ngôi nhà của ông (D-037).
+  const canHang =
+    !!level &&
+    !!levelStory(level.id) &&
+    !hungLevels({ hung: hungList }, levelProgress).has(level.id);
 
   const maybeInterstitial = async () => {
     const store = useAppStore.getState();
@@ -368,20 +357,7 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
         </Dialog>
       ) : null}
 
-      {s.phase === 'won' && s.result && !viewing && letterKey ? (
-        <LetterDialog
-          letterKey={letterKey}
-          onClose={() => {
-            const store = useAppStore.getState();
-            const read = store.settings.lettersRead ?? [];
-            if (!read.includes(letterKey)) {
-              store.updateSettings({ lettersRead: [...read, letterKey] });
-            }
-          }}
-        />
-      ) : null}
-
-      {s.phase === 'won' && s.result && !viewing && !letterKey ? (
+      {s.phase === 'won' && s.result && !viewing ? (
         <Dialog title={t('win.title')} testID="dlg-win">
           <View style={styles.stats}>
             <Stat label={t('win.time')} value={formatClock(s.result.timeMs)} />
@@ -409,12 +385,24 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
           ) : null}
           {level && !nextLevel ? <Text style={styles.badge}>{t('win.allDone')}</Text> : null}
 
+          {canHang && level ? (
+            <MenuButton
+              label={t('win.hang')}
+              variant="primary"
+              onPress={() => router.replace(`/themes/${level.themeId}`)}
+              testID="win-hang"
+            />
+          ) : null}
           {nextTheme ? (
-            <MenuButton label={t('win.toThemes')} variant="primary" onPress={goNewTheme} />
+            <MenuButton
+              label={t('win.toThemes')}
+              variant={canHang ? 'secondary' : 'primary'}
+              onPress={goNewTheme}
+            />
           ) : level && nextLevel ? (
             <MenuButton
               label={t('win.next')}
-              variant="primary"
+              variant={canHang ? 'secondary' : 'primary'}
               onPress={goNext}
               testID="win-next"
             />

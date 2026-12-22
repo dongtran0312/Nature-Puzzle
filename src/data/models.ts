@@ -135,6 +135,8 @@ export type Settings = {
   storyIntroSeen?: boolean;
   /** Các lá thư của ông đã đọc: id chương hoặc 'epilogue' (D-035). */
   lettersRead?: string[];
+  /** Các màn đã treo tranh lên tường trong ngôi nhà của ông (D-037). Chưa có thì coi mọi màn đã thắng là đã treo. */
+  hung?: number[];
 };
 
 export type DailyEntry = {

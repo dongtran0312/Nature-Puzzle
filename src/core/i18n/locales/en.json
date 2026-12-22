@@ -83,7 +83,8 @@
     "submitted": "Sent to the leaderboard",
     "close": "Close",
     "item": "You found: {{name}}",
-    "toBag": "View bag"
+    "toBag": "View bag",
+    "hang": "Hang it on the wall"
   },
   "daily": {
     "title": "Today's challenge",
@@ -189,6 +190,11 @@
     "letterReady": "Read Grandpa's letter",
     "letterLocked": "Grandpa's letter is in this room",
     "letterHint": "Hang all 5 pictures to light the room and open it",
-    "lit": "The room is lit"
+    "lit": "The room is lit",
+    "dragHint": "Your new picture is ready. Drag it onto the glowing frame on the wall, or tap the frame to hang it.",
+    "dropMiss": "Drop the picture on the glowing frame.",
+    "hangForMe": "Hang it for me",
+    "playNext": "Next picture: {{title}}",
+    "toHouse": "Back to the house"
   }
 }

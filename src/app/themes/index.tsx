@@ -1,5 +1,5 @@
-import { ThemesScreen } from '@/features/themes/themes-screen';
+import { HouseScreen } from '@/features/house/house-screen';
 
 export default function ThemesRoute() {
-  return <ThemesScreen />;
+  return <HouseScreen />;
 }

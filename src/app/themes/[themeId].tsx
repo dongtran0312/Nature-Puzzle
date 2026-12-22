@@ -4,7 +4,7 @@ import { DEBUG_UNLOCK_ALL } from '@/core/env';
 import { useAppStore } from '@/data/appStore';
 import { getTheme, LEVELS_PER_THEME } from '@/data/levelRepository';
 import { isThemeUnlocked } from '@/data/unlock';
-import { LevelsScreen } from '@/features/levels/levels-screen';
+import { HouseScreen } from '@/features/house/house-screen';
 
 export default function ThemeLevelsRoute() {
   const { themeId } = useLocalSearchParams<{ themeId: string }>();
@@ -13,5 +13,5 @@ export default function ThemeLevelsRoute() {
   if (!theme || !isThemeUnlocked(theme.order, LEVELS_PER_THEME, levels, DEBUG_UNLOCK_ALL)) {
     return <Redirect href="/themes" />;
   }
-  return <LevelsScreen theme={theme} />;
+  return <HouseScreen focus={theme.id} />;
 }

@@ -226,3 +226,12 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Mỗi phòng: tường có 5 khung tranh (3 trên, 2 dưới) là 5 màn; khung đã ghép hiện ảnh, khung kế tiếp có nền sáng và chữ "Chạm để ghép", khung khoá có ổ khoá. Kệ bày kỷ vật đã nhận. Treo đủ 5 tranh thì phòng sáng đèn và nút "Đọc thư của ông" mở.
 - Lời truyện đổi từ "ảnh trong sổ" sang "tranh treo trong nhà": mở đầu, trang cuối, thẻ "Tranh N" trước màn, dòng "Bức tranh thứ N đã treo lại lên tường" khi thắng.
 - Tên phòng và các hàng của ngôi nhà nằm trong `assets/config/story.json` (`rooms`, `house`).
+
+## D-037 — Ngôi nhà vẽ mặt cắt, kéo tranh treo lên tường (22/12/2026)
+
+- Chủ dự án thấy ngôi nhà dạng danh sách và bản ảnh chụp thật chưa trực quan; duyệt mockup ngôi nhà vẽ mặt cắt (tham khảo Puzzle Villa: ghép hình xong trang trí từng phòng).
+- Tranh nền `assets/images/ui/house.webp` (1200×1560, khoảng 50 KB) sinh từ `tools/gen-house-art.js` → `tools/house-art.svg`, đổi sang PNG bằng resvg-js rồi nén webp. Chỉ có phần tĩnh: trời đêm có cực quang, mái, 10 phòng có đồ đạc.
+- App vẽ đè lên tranh nền bằng View (không thêm thư viện native, cập nhật OTA được): khung tranh và ảnh màn đã treo, lớp tối và ổ khoá cho phòng chưa mở, viền vàng nhấp nháy cho phòng đang chơi, ánh đèn cho phòng đủ tranh, nhãn tên phòng. Toạ độ ở `src/features/house/houseLayout.ts`.
+- Chạm một phòng: ngôi nhà phóng to vào phòng đó (Animated transform). Bảng dưới có tranh vừa ghép chưa treo: kéo lên khung sáng trên tường, chạm khung sáng, hoặc bấm "Treo giúp tôi". Không có tranh chờ thì có nút "Ghép tranh tiếp" hoặc "Đọc thư của ông".
+- Tranh đã treo lưu ở `settings.hung`. Chưa có danh sách (bản cũ) thì coi mọi màn đã thắng là đã treo. Phòng sáng đèn và mở thư khi đủ 5 tranh đã treo; thư không còn hiện ở hộp thắng.
+- Hộp thắng có nút "Treo tranh lên tường" khi tranh chưa treo, đưa thẳng vào phòng của chương. `/themes` và `/themes/[themeId]` đều mở ngôi nhà (bản sau phóng to sẵn vào phòng).

@@ -84,6 +84,8 @@ describe('GameScreen', () => {
     expect(screen.getByText('Kỷ lục mới!')).toBeTruthy();
     expect(screen.getByText(/Đã mở chủ đề/)).toBeTruthy();
     expect(screen.getByText('Chủ đề mới')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('win-hang'));
+    expect(mockReplace).toHaveBeenCalledWith('/themes/forest');
   });
 
   it('thắng màn thường: nút Màn tiếp chuyển sang màn sau', async () => {
