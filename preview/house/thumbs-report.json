@@ -1,0 +1,310 @@
+[
+ {
+  "room": "house",
+  "id": 106399,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "house",
+  "id": 4450329,
+  "ok": true,
+  "w": 1280,
+  "h": 1917
+ },
+ {
+  "room": "house",
+  "id": 186077,
+  "ok": true,
+  "w": 1280,
+  "h": 873
+ },
+ {
+  "room": "house",
+  "id": 35651336,
+  "ok": true,
+  "w": 1280,
+  "h": 1823
+ },
+ {
+  "room": "house",
+  "id": 39687661,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "house",
+  "id": 7578862,
+  "ok": true,
+  "w": 1280,
+  "h": 721
+ },
+ {
+  "room": "living",
+  "id": 4468806,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "living",
+  "id": 1631918,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "living",
+  "id": 6373534,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "living",
+  "id": 36363110,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "living",
+  "id": 35373121,
+  "ok": true,
+  "w": 1280,
+  "h": 1707
+ },
+ {
+  "room": "hallway",
+  "id": 6588580,
+  "ok": true,
+  "w": 1280,
+  "h": 926
+ },
+ {
+  "room": "hallway",
+  "id": 6587823,
+  "ok": true,
+  "w": 1280,
+  "h": 854
+ },
+ {
+  "room": "hallway",
+  "id": 7166633,
+  "ok": true,
+  "w": 1280,
+  "h": 854
+ },
+ {
+  "room": "hallway",
+  "id": 7546771,
+  "ok": true,
+  "w": 1280,
+  "h": 854
+ },
+ {
+  "room": "hallway",
+  "id": 19899087,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "study",
+  "id": 40495418,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "study",
+  "id": 9195179,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "study",
+  "id": 27409011,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "dining",
+  "id": 1537750,
+  "ok": true,
+  "w": 1280,
+  "h": 848
+ },
+ {
+  "room": "dining",
+  "id": 3584877,
+  "ok": true,
+  "w": 1280,
+  "h": 1707
+ },
+ {
+  "room": "dining",
+  "id": 4469130,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "dining",
+  "id": 7018254,
+  "ok": true,
+  "w": 1280,
+  "h": 854
+ },
+ {
+  "room": "stairs",
+  "id": 15758635,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "stairs",
+  "id": 17893370,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "stairs",
+  "id": 36777516,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "stairs",
+  "id": 14652792,
+  "ok": true,
+  "w": 1280,
+  "h": 1707
+ },
+ {
+  "room": "greenhouse",
+  "id": 30695791,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "greenhouse",
+  "id": 39517852,
+  "ok": true,
+  "w": 1280,
+  "h": 1907
+ },
+ {
+  "room": "greenhouse",
+  "id": 29676479,
+  "ok": true,
+  "w": 1280,
+  "h": 854
+ },
+ {
+  "room": "greenhouse",
+  "id": 2234006,
+  "ok": true,
+  "w": 1280,
+  "h": 888
+ },
+ {
+  "room": "bedroom",
+  "id": 6121090,
+  "ok": true,
+  "w": 1280,
+  "h": 1188
+ },
+ {
+  "room": "bedroom",
+  "id": 7535006,
+  "ok": true,
+  "w": 1280,
+  "h": 845
+ },
+ {
+  "room": "bedroom",
+  "id": 33640980,
+  "ok": true,
+  "w": 1280,
+  "h": 1920
+ },
+ {
+  "room": "bedroom",
+  "id": 40696667,
+  "ok": true,
+  "w": 1280,
+  "h": 2276
+ },
+ {
+  "room": "attic",
+  "id": 10925539,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "attic",
+  "id": 29356271,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "attic",
+  "id": 11479315,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "basement",
+  "id": 14423101,
+  "ok": true,
+  "w": 1280,
+  "h": 1707
+ },
+ {
+  "room": "basement",
+  "id": 34774773,
+  "ok": true,
+  "w": 1280,
+  "h": 2273
+ },
+ {
+  "room": "basement",
+  "id": 5690802,
+  "ok": true,
+  "w": 1280,
+  "h": 855
+ },
+ {
+  "room": "rooftop",
+  "id": 34195083,
+  "ok": true,
+  "w": 1280,
+  "h": 719
+ },
+ {
+  "room": "rooftop",
+  "id": 827198,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ },
+ {
+  "room": "rooftop",
+  "id": 8495483,
+  "ok": true,
+  "w": 1280,
+  "h": 853
+ }
+]
