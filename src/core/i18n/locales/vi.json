@@ -138,7 +138,7 @@
     "chapter": "Chương {{index}} · {{name}}",
     "missing": "Vật phẩm chưa có",
     "letters": "Thư của ông",
-    "lettersHint": "Ghép đủ ảnh của một chương để mở lá thư của chương đó.",
+    "lettersHint": "Treo đủ 5 tranh trong một phòng để mở thư của phòng đó.",
     "prologue": "Đọc lại phần mở đầu",
     "letterLocked": "Chưa mở",
     "epilogue": "Trang cuối"
@@ -155,15 +155,40 @@
     "devBuild": "Bản phát triển, không tự cập nhật"
   },
   "story": {
-    "journal": "Cuốn sổ của ông",
+    "journal": "Ngôi nhà của ông",
     "next": "Tiếp",
     "skip": "Bỏ qua",
-    "open": "Mở cuốn sổ",
-    "page": "Trang {{n}} · {{title}}",
+    "open": "Bước vào nhà",
+    "page": "Tranh {{n}} · {{title}}",
     "start": "Bắt đầu ghép",
-    "healed": "Tấm ảnh thứ {{n}} đã lành lại",
+    "healed": "Bức tranh thứ {{n}} đã treo lại lên tường",
     "letterTitle": "Thư của ông",
     "epilogueTitle": "Trang cuối",
     "close": "Đọc xong"
+  },
+  "house": {
+    "title": "Ngôi nhà của ông",
+    "subtitle": "Treo lại tranh của ông vào từng phòng",
+    "count": "{{count}}/{{total}} tranh",
+    "rooftop": "Sân thượng",
+    "floor2": "Tầng 2",
+    "floor1": "Tầng 1",
+    "garden": "Vườn",
+    "lit": "Đã sáng đèn · có thư của ông",
+    "current": "Đang treo tranh {{n}}",
+    "locked": "Chưa mở",
+    "lockedHint": "Treo đủ tranh ở {{name}} để mở",
+    "unlocked": "Vừa mở!"
+  },
+  "room": {
+    "subtitle": "Chương {{index}} · {{theme}} · {{done}}/{{total}} tranh",
+    "tap": "Chạm để ghép",
+    "frame": "Tranh {{n}}",
+    "shelf": "Kỷ vật trên kệ",
+    "shelfEmpty": "Kỷ vật sẽ bày ở đây khi bạn treo tranh",
+    "letterReady": "Đọc thư của ông",
+    "letterLocked": "Thư của ông trong phòng này",
+    "letterHint": "Treo đủ 5 tranh để phòng sáng đèn và mở thư",
+    "lit": "Phòng đã sáng đèn"
   }
 }

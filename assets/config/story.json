@@ -546,16 +546,16 @@
   },
   "prologue": [
     {
-      "vi": "Ông bạn từng đi khắp núi rừng với chiếc máy ảnh cũ. Ông để lại cho bạn một cuốn sổ hành trình.",
-      "en": "Your grandfather once roamed forests and mountains with an old camera. He left you his travel journal."
+      "vi": "Ông bạn từng đi khắp núi rừng và mang về năm mươi bức tranh thiên nhiên. Ông để lại cho bạn ngôi nhà treo những bức tranh ấy.",
+      "en": "Your grandfather roamed forests and mountains and brought home fifty pictures of nature. He left you the house where they hang."
     },
     {
-      "vi": "Một đêm mưa lớn, nước tràn vào gác. Năm mươi tấm ảnh trong sổ rách thành từng mảnh.",
-      "en": "One stormy night, water flooded the attic. The fifty photos in the journal were torn to pieces."
+      "vi": "Một đêm mưa lớn, nước tràn vào nhà. Tranh rơi khỏi tường và vỡ thành từng mảnh.",
+      "en": "One stormy night, water flooded the house. The pictures fell from the walls and broke into pieces."
     },
     {
-      "vi": "Trang đầu còn một dòng chữ của ông: “Ghép lại từng tấm, cháu sẽ thấy con đường ông đã đi.” Bạn mở trang đầu tiên.",
-      "en": "On the first page, one line in his hand remains: “Put each photo back together, and you will see the road I travelled.” You turn to the first page."
+      "vi": "Trên bàn làm việc còn mảnh giấy của ông: “Treo lại từng bức, cháu sẽ thấy con đường ông đã đi.” Bạn bước vào phòng khách.",
+      "en": "On his desk lies a note: “Hang each picture back, and you will see the road I travelled.” You step into the living room."
     }
   ],
   "letters": {
@@ -597,7 +597,71 @@
     }
   },
   "epilogue": {
-    "vi": "Tấm ảnh cuối cùng là chiếc lều nhỏ dưới cực quang. Sau ảnh có dòng chữ của ông: “Ông chưa bao giờ muốn cháu chỉ giữ những tấm ảnh. Ông muốn cháu có hành trình của riêng mình.” Bạn gấp cuốn sổ lại. Ngoài cửa sổ, trời bắt đầu sáng.",
-    "en": "The last photo shows a small tent under the aurora. On the back, he wrote: “I never wanted you to only keep the photos. I wanted you to have a journey of your own.” You close the journal. Outside the window, dawn is breaking."
-  }
+    "vi": "Bức tranh cuối cùng là chiếc lều nhỏ dưới cực quang. Sau tranh có dòng chữ của ông: “Ông chưa bao giờ muốn cháu chỉ giữ những bức tranh. Ông muốn cháu có hành trình của riêng mình.” Từ sân thượng, bạn nhìn xuống ngôi nhà đã sáng đèn khắp các phòng. Trời bắt đầu sáng.",
+    "en": "The last picture shows a small tent under the aurora. On the back he wrote: “I never wanted you to only keep the pictures. I wanted you to have a journey of your own.” From the rooftop you look down at the house, every room now lit. Dawn is breaking."
+  },
+  "rooms": {
+    "forest": {
+      "vi": "Phòng khách",
+      "en": "Living room"
+    },
+    "river": {
+      "vi": "Hành lang",
+      "en": "Hallway"
+    },
+    "mountain": {
+      "vi": "Phòng làm việc của ông",
+      "en": "Grandpa's study"
+    },
+    "sea": {
+      "vi": "Phòng ăn",
+      "en": "Dining room"
+    },
+    "waterfall": {
+      "vi": "Cầu thang",
+      "en": "Staircase"
+    },
+    "flowers": {
+      "vi": "Nhà kính",
+      "en": "Greenhouse"
+    },
+    "desert": {
+      "vi": "Phòng ngủ",
+      "en": "Bedroom"
+    },
+    "snow": {
+      "vi": "Gác mái",
+      "en": "Attic"
+    },
+    "cave": {
+      "vi": "Tầng hầm",
+      "en": "Basement"
+    },
+    "aurora": {
+      "vi": "Đài ngắm sao",
+      "en": "Stargazing deck"
+    }
+  },
+  "house": [
+    {
+      "floor": "rooftop",
+      "rooms": ["aurora", "snow"]
+    },
+    {
+      "floor": "floor2",
+      "rooms": ["mountain", "desert"]
+    },
+    {
+      "floor": "floor1",
+      "rooms": ["forest", "river"]
+    },
+    {
+      "floor": "floor1",
+      "rooms": ["sea", "waterfall"]
+    },
+    {
+      "floor": "garden",
+      "rooms": ["flowers", "cave"]
+    }
+  ]
 }

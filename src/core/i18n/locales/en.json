@@ -138,7 +138,7 @@
     "chapter": "Chapter {{index}} · {{name}}",
     "missing": "Item not found yet",
     "letters": "Grandpa's letters",
-    "lettersHint": "Finish every photo in a chapter to open its letter.",
+    "lettersHint": "Hang all 5 pictures in a room to open its letter.",
     "prologue": "Read the opening again",
     "letterLocked": "Not yet",
     "epilogue": "The last page"
@@ -155,15 +155,40 @@
     "devBuild": "Development build, no automatic updates"
   },
   "story": {
-    "journal": "Grandpa's journal",
+    "journal": "Grandpa's house",
     "next": "Next",
     "skip": "Skip",
-    "open": "Open the journal",
-    "page": "Page {{n}} · {{title}}",
+    "open": "Step inside",
+    "page": "Picture {{n}} · {{title}}",
     "start": "Start",
-    "healed": "Photo {{n}} is whole again",
+    "healed": "Picture {{n}} is back on the wall",
     "letterTitle": "A letter from Grandpa",
     "epilogueTitle": "The last page",
     "close": "Done"
+  },
+  "house": {
+    "title": "Grandpa's house",
+    "subtitle": "Hang Grandpa's pictures back in every room",
+    "count": "{{count}}/{{total}} pictures",
+    "rooftop": "Rooftop",
+    "floor2": "Upstairs",
+    "floor1": "Ground floor",
+    "garden": "Garden",
+    "lit": "Lit up · Grandpa's letter inside",
+    "current": "Hanging picture {{n}}",
+    "locked": "Locked",
+    "lockedHint": "Finish {{name}} to open",
+    "unlocked": "Just opened!"
+  },
+  "room": {
+    "subtitle": "Chapter {{index}} · {{theme}} · {{done}}/{{total}} pictures",
+    "tap": "Tap to play",
+    "frame": "Picture {{n}}",
+    "shelf": "Keepsakes on the shelf",
+    "shelfEmpty": "Keepsakes appear here as you hang pictures",
+    "letterReady": "Read Grandpa's letter",
+    "letterLocked": "Grandpa's letter is in this room",
+    "letterHint": "Hang all 5 pictures to light the room and open it",
+    "lit": "The room is lit"
   }
 }

@@ -2,86 +2,64 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AdBanner } from '@/components/ad-banner';
 import { ScreenHeader } from '@/components/screen-header';
 import { DEBUG_UNLOCK_ALL } from '@/core/env';
-import { colors, MIN_TOUCH, radius, spacing, typography } from '@/core/theme';
+import { MIN_TOUCH, radius, spacing, typography } from '@/core/theme';
 import { useAppStore } from '@/data/appStore';
-import { getTheme, levelImage, levelsOfTheme, themeCover, THEMES } from '@/data/levelRepository';
+import { levelImage, levelsOfTheme } from '@/data/levelRepository';
 import type { LevelConfig, ThemeConfig } from '@/data/models';
-import { chapterTitle, collectedCount, levelStory, TOTAL_ITEMS } from '@/data/story';
+import { collectedCount, itemName, letterKeyOf, roomName, TOTAL_ITEMS } from '@/data/story';
 import { isLevelUnlocked } from '@/data/unlock';
+import { LetterDialog } from '@/features/story/story-overlays';
 import { formatClock } from '@/game/timer';
 import { getServices } from '@/services';
 
-/** Vị trí 5 điểm dừng trên bản đồ, tính theo tỉ lệ khung (từ dưới lên). */
-const STOPS = [
-  { x: 0.22, y: 0.86 },
-  { x: 0.74, y: 0.68 },
-  { x: 0.28, y: 0.49 },
-  { x: 0.74, y: 0.3 },
-  { x: 0.36, y: 0.11 },
-];
-const NODE = 76;
+const WALL = '#C9A97A';
+const WALL_LIT = '#E6CF9E';
+const WOOD = '#5A3A26';
+const WOOD_DARK = '#4A2F1F';
+const SHELF = '#7A4B32';
+const PAPER = '#FBF6EA';
+const INK = '#2B2218';
+const INK_MUTED = '#5C4A36';
+const LAMP = '#F2C14E';
 
-/** Pha màu nhấn với trắng: k = 0 giữ nguyên, k = 1 là trắng. */
-function tint(hex: string, k: number): string {
-  const n = parseInt(hex.slice(1), 16);
-  const mix = (c: number) => Math.round(c + (255 - c) * k);
-  const r = mix((n >> 16) & 255);
-  const g = mix((n >> 8) & 255);
-  const b = mix(n & 255);
-  return `rgb(${r}, ${g}, ${b})`;
-}
-const DOT_GAP = 16;
-
-/** Bản đồ hành trình của một chủ đề: 5 điểm dừng nối bằng con đường, kèm lời dẫn (D-024). */
+/** Một phòng trong ngôi nhà của ông: 5 khung tranh là 5 màn của chương (D-036). */
 export function LevelsScreen({ theme }: { theme: ThemeConfig }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const { width } = useWindowDimensions();
   const lang = i18n.language === 'en' ? 'en' : 'vi';
   const levels = levelsOfTheme(theme.id);
   const progress = useAppStore((s) => s.progress.levels);
-  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [letter, setLetter] = useState<string | null>(null);
 
   useEffect(() => {
     getServices().audio.playMusic(theme.id);
   }, [theme.id]);
 
-  const onLayout = (e: LayoutChangeEvent) =>
-    setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
-
-  const points = STOPS.map((p) => ({ x: p.x * size.w, y: p.y * size.h }));
-  const dots: { x: number; y: number }[] = [];
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[i];
-    const b = points[i + 1];
-    const n = Math.max(1, Math.floor(Math.hypot(b.x - a.x, b.y - a.y) / DOT_GAP));
-    for (let k = 1; k < n; k++)
-      dots.push({ x: a.x + ((b.x - a.x) * k) / n, y: a.y + ((b.y - a.y) * k) / n });
-  }
-
+  const doneLevels = levels.filter((l) => progress[String(l.id)]?.completed);
+  const lit = doneLevels.length === levels.length;
   const next = levels.find((l) => !progress[String(l.id)]?.completed);
-  const nextTheme = THEMES.find((th) => th.order === theme.order + 1);
-  const storyHead = next
-    ? t('journey.nextStop', { title: next.title[lang] })
-    : t('journey.chapterDone', { name: theme.name[lang] });
-  const storyText = next
-    ? (levelStory(next.id)?.story[lang] ?? '')
-    : nextTheme
-      ? t('journey.nextChapter', { name: getTheme(nextTheme.id)?.name[lang] ?? '' })
-      : t('win.allDone');
+  // Khung tranh theo tỉ lệ ảnh 3:4; hàng trên 3 khung, hàng dưới 2 khung cùng cỡ.
+  const frameW = Math.floor((width - spacing.md * 2 - spacing.md * 2 - spacing.md * 2) / 3);
+  const openLetter = () => {
+    const key = letterKeyOf(theme.id);
+    const store = useAppStore.getState();
+    const read = store.settings.lettersRead ?? [];
+    if (!read.includes(key)) store.updateSettings({ lettersRead: [...read, key] });
+    setLetter(key);
+  };
 
   return (
-    <SafeAreaView
-      style={[styles.safe, { backgroundColor: tint(theme.accentColor, 0.9) }]}
-      edges={['top', 'bottom', 'left', 'right']}>
+    <SafeAreaView style={styles.safe} edges={['top', 'bottom', 'left', 'right']}>
       <View style={styles.headRow}>
-        <View style={styles.headTitle}>
-          <ScreenHeader title={theme.name[lang]} />
+        <View style={styles.flex}>
+          <ScreenHeader title={roomName(theme.id, lang)} color={INK} />
         </View>
         <Pressable
           accessibilityRole="button"
@@ -91,78 +69,98 @@ export function LevelsScreen({ theme }: { theme: ThemeConfig }) {
           })}
           onPress={() => router.push('/bag')}
           testID="btn-bag"
-          style={({ pressed }) => [
-            styles.bagBtn,
-            { backgroundColor: theme.accentColor },
-            pressed && styles.pressed,
-          ]}>
+          style={({ pressed }) => [styles.bagBtn, pressed && styles.pressed]}>
           <Text style={styles.bagText}>
             {t('bag.short', { count: collectedCount(progress), total: TOTAL_ITEMS })}
           </Text>
         </Pressable>
       </View>
-      <Text style={styles.chapter}>{chapterTitle(theme.id, lang)}</Text>
+      <Text style={styles.subtitle}>
+        {t('room.subtitle', {
+          index: theme.order,
+          theme: theme.name[lang],
+          done: doneLevels.length,
+          total: levels.length,
+        })}
+      </Text>
 
-      <View
-        style={[styles.map, { backgroundColor: tint(theme.accentColor, 0.75) }]}
-        onLayout={onLayout}>
-        <Image
-          source={themeCover(theme)}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          blurRadius={6}
-          accessible={false}
-        />
-        <View
-          style={[
-            StyleSheet.absoluteFill,
-            { backgroundColor: tint(theme.accentColor, 0.85), opacity: 0.55 },
-          ]}
-        />
-        {size.w > 0
-          ? dots.map((d, i) => (
-              <View
-                key={i}
-                style={[
-                  styles.dot,
-                  { left: d.x - 4, top: d.y - 4, backgroundColor: theme.accentColor },
-                ]}
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={[styles.wall, { backgroundColor: lit ? WALL_LIT : WALL }]}>
+          {lit ? <Text style={styles.litTag}>{t('room.lit')}</Text> : null}
+          <View style={styles.row}>
+            {levels.slice(0, 3).map((level, i) => (
+              <Frame
+                key={level.id}
+                level={level}
+                n={i + 1}
+                w={frameW}
+                isNext={next?.id === level.id}
               />
-            ))
-          : null}
-        {levels.map((level, i) => (
-          <Stop
-            key={level.id}
-            level={level}
-            accent={theme.accentColor}
-            isNext={next?.id === level.id}
-            x={points[i].x}
-            y={points[i].y}
-          />
-        ))}
-      </View>
+            ))}
+          </View>
+          <View style={styles.row}>
+            {levels.slice(3).map((level, i) => (
+              <Frame
+                key={level.id}
+                level={level}
+                n={i + 4}
+                w={frameW}
+                isNext={next?.id === level.id}
+              />
+            ))}
+          </View>
+          <View style={styles.shelfBox}>
+            <View style={styles.shelf} />
+            <View style={styles.items}>
+              {doneLevels.length === 0 ? (
+                <Text style={styles.shelfEmpty}>{t('room.shelfEmpty')}</Text>
+              ) : (
+                doneLevels.map((l) => (
+                  <Text key={l.id} style={styles.chip}>
+                    {itemName(l.id, lang)}
+                  </Text>
+                ))
+              )}
+            </View>
+          </View>
+        </View>
 
-      <View style={styles.story}>
-        <Text style={[styles.storyHead, { color: theme.accentColor }]}>{storyHead}</Text>
-        <Text style={styles.storyText}>{storyText}</Text>
-      </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !lit }}
+          disabled={!lit}
+          onPress={openLetter}
+          testID="room-letter"
+          style={({ pressed }) => [
+            styles.letter,
+            lit && styles.letterOpen,
+            pressed && styles.pressed,
+          ]}>
+          <Text style={styles.letterIcon}>{lit ? '✉️' : '🔒'}</Text>
+          <View style={styles.flex}>
+            <Text style={styles.letterTitle}>
+              {lit ? t('room.letterReady') : t('room.letterLocked')}
+            </Text>
+            {!lit ? <Text style={styles.letterHint}>{t('room.letterHint')}</Text> : null}
+          </View>
+        </Pressable>
+      </ScrollView>
       <AdBanner />
+      {letter ? <LetterDialog letterKey={letter} onClose={() => setLetter(null)} /> : null}
     </SafeAreaView>
   );
 }
 
-function Stop({
+function Frame({
   level,
-  accent,
+  n,
+  w,
   isNext,
-  x,
-  y,
 }: {
   level: LevelConfig;
-  accent: string;
+  n: number;
+  w: number;
   isNext: boolean;
-  x: number;
-  y: number;
 }) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -171,6 +169,7 @@ function Stop({
   const unlocked = isLevelUnlocked(level.id, progress, DEBUG_UNLOCK_ALL);
   const lp = progress[String(level.id)];
   const done = !!lp?.completed;
+  const h = Math.round((w * 4) / 3);
   const pieces = level.cols * level.rows;
   const status = !unlocked
     ? t('levels.locked')
@@ -179,93 +178,111 @@ function Stop({
       : t('levels.notPlayed');
 
   return (
-    <View style={[styles.stop, { left: x - 70, top: y - NODE / 2 }]} pointerEvents="box-none">
+    <View style={[styles.frameBox, { width: w }]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${level.title[lang]}, ${t('levels.pieces', { count: pieces })}, ${status}`}
+        accessibilityLabel={`${unlocked ? level.title[lang] : t('room.frame', { n })}, ${t('levels.pieces', { count: pieces })}, ${status}`}
         accessibilityState={{ disabled: !unlocked }}
         disabled={!unlocked}
         onPress={() => router.push(`/play/${level.id}`)}
         testID={`level-${level.id}`}
         style={({ pressed }) => [
-          styles.node,
-          { borderColor: done ? accent : isNext ? '#E0A030' : colors.surface },
+          { width: w, height: h },
+          done ? styles.framed : [styles.empty, isNext && styles.emptyNext],
           pressed && styles.pressed,
         ]}>
-        {unlocked ? (
-          <Image source={levelImage(level)} style={styles.thumb} contentFit="cover" />
+        {done ? (
+          <Image source={levelImage(level)} style={styles.photo} contentFit="cover" />
         ) : (
-          <Text style={styles.lock}>🔒</Text>
+          <Text style={styles.emptyText}>
+            {unlocked ? t('room.tap') : `🔒 ${t('room.frame', { n })}`}
+          </Text>
         )}
       </Pressable>
-      <Text numberOfLines={2} style={styles.label}>
+      <Text numberOfLines={2} style={styles.frameLabel}>
         {unlocked ? level.title[lang] : '???'}
       </Text>
-      {done && lp?.bestTimeMs != null ? (
-        <Text style={[styles.best, { color: accent }]}>{`✓ ${status}`}</Text>
-      ) : null}
+      {done && lp?.bestTimeMs != null ? <Text style={styles.best}>{`✓ ${status}`}</Text> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: { flex: 1, backgroundColor: '#E9DCC0' },
+  flex: { flex: 1 },
   headRow: { flexDirection: 'row', alignItems: 'center', paddingRight: spacing.md },
-  headTitle: { flex: 1 },
   bagBtn: {
     minHeight: MIN_TOUCH,
     paddingHorizontal: spacing.md,
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: SHELF,
   },
-  bagText: { ...typography.caption, color: colors.onPrimary, fontWeight: '700' },
-  chapter: { ...typography.caption, color: colors.textMuted, paddingHorizontal: spacing.md },
-  map: { flex: 1, margin: spacing.md, borderRadius: radius.lg, overflow: 'hidden' },
-  dot: {
-    position: 'absolute',
-    width: 9,
-    height: 9,
-    borderRadius: 5,
-    opacity: 0.85,
-    borderWidth: 1.5,
-    borderColor: '#FFFFFF',
-  },
-  stop: { position: 'absolute', width: 140, alignItems: 'center', gap: 4 },
-  node: {
-    width: NODE,
-    height: NODE,
-    borderRadius: NODE / 2,
-    borderWidth: 4,
+  bagText: { ...typography.caption, color: PAPER, fontWeight: '700' },
+  subtitle: { ...typography.caption, color: INK_MUTED, paddingHorizontal: spacing.md },
+  scroll: { padding: spacing.md, gap: spacing.md },
+  wall: { borderRadius: radius.md, padding: spacing.md, gap: spacing.md },
+  litTag: {
+    alignSelf: 'center',
+    backgroundColor: LAMP,
+    color: INK,
+    fontSize: 12,
+    fontWeight: '800',
+    paddingHorizontal: spacing.md,
+    paddingVertical: 3,
+    borderRadius: radius.pill,
     overflow: 'hidden',
+  },
+  row: { flexDirection: 'row', justifyContent: 'center', gap: spacing.md },
+  frameBox: { alignItems: 'center', gap: 4 },
+  framed: {
+    backgroundColor: WOOD,
+    padding: 5,
+    borderRadius: 4,
+    borderBottomWidth: 3,
+    borderBottomColor: WOOD_DARK,
+  },
+  photo: { width: '100%', height: '100%', borderRadius: 2 },
+  empty: {
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: SHELF,
+    borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.surfaceMuted,
-    elevation: 3,
+    padding: 4,
   },
-  pressed: { opacity: 0.85 },
-  thumb: { width: '100%', height: '100%' },
-  lock: { fontSize: 24 },
-  label: {
-    ...typography.caption,
+  emptyNext: { backgroundColor: PAPER, borderColor: LAMP },
+  emptyText: { fontSize: 12, fontWeight: '600', color: INK_MUTED, textAlign: 'center' },
+  frameLabel: { fontSize: 11, color: INK, textAlign: 'center' },
+  best: { fontSize: 11, fontWeight: '700', color: '#2E5E3A' },
+  shelfBox: { gap: 6 },
+  shelf: { height: 10, backgroundColor: SHELF, borderRadius: 3 },
+  items: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  chip: {
+    backgroundColor: PAPER,
+    color: INK,
     fontSize: 12,
-    color: colors.text,
-    textAlign: 'center',
-    backgroundColor: 'rgba(255,255,255,0.92)',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
     overflow: 'hidden',
   },
-  best: { fontSize: 11, fontWeight: '700' },
-  story: {
-    marginHorizontal: spacing.md,
-    marginBottom: spacing.sm,
-    padding: spacing.md,
+  shelfEmpty: { fontSize: 12, color: INK_MUTED },
+  letter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    backgroundColor: PAPER,
     borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    gap: 4,
+    padding: spacing.md,
+    minHeight: MIN_TOUCH,
+    opacity: 0.85,
   },
-  storyHead: { ...typography.caption, fontWeight: '700' },
-  storyText: { ...typography.body, fontSize: 14, color: colors.text, lineHeight: 20 },
+  letterOpen: { opacity: 1, borderWidth: 2, borderColor: LAMP },
+  letterIcon: { fontSize: 24 },
+  letterTitle: { ...typography.button, fontSize: 14, color: INK },
+  letterHint: { fontSize: 12, color: INK_MUTED },
+  pressed: { opacity: 0.85 },
 });

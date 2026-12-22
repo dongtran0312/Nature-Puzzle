@@ -14,7 +14,12 @@ export type StoryFile = {
   prologue: LocalizedText[];
   letters: Partial<Record<ThemeId, LocalizedText>>;
   epilogue: LocalizedText;
+  /** Ngôi nhà của ông: mỗi chủ đề là một phòng, xếp theo tầng (D-036). */
+  rooms: Record<ThemeId, LocalizedText>;
+  house: { floor: HouseFloor; rooms: ThemeId[] }[];
 };
+
+export type HouseFloor = 'rooftop' | 'floor2' | 'floor1' | 'garden';
 
 /** Khoá của lá thư cuối chương; chương cuối dùng phần kết. */
 export const EPILOGUE_KEY = 'epilogue';
@@ -65,4 +70,13 @@ export function unreadLetter(
   if (levelIds.length === 0 || !levelIds.every((id) => levels[String(id)]?.completed)) return null;
   const key = letterKeyOf(themeId);
   return read?.includes(key) ? null : key;
+}
+
+export function roomName(themeId: ThemeId, lang: Language): string {
+  return storyFile.rooms[themeId]?.[lang] ?? '';
+}
+
+/** Các hàng của bản đồ ngôi nhà, từ sân thượng xuống vườn. */
+export function houseRows(): readonly { floor: HouseFloor; rooms: ThemeId[] }[] {
+  return storyFile.house;
 }

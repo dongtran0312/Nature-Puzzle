@@ -7,7 +7,7 @@ import { colors, spacing, typography } from '@/core/theme';
 import { IconButton } from './icon-button';
 
 /** Thanh tiêu đề có nút quay lại (lùi một bước, SPEC §6). */
-export function ScreenHeader({ title }: { title: string }) {
+export function ScreenHeader({ title, color }: { title: string; color?: string }) {
   const { t } = useTranslation();
   const router = useRouter();
   return (
@@ -18,7 +18,10 @@ export function ScreenHeader({ title }: { title: string }) {
         onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
         testID="btn-back"
       />
-      <Text accessibilityRole="header" numberOfLines={1} style={styles.title}>
+      <Text
+        accessibilityRole="header"
+        numberOfLines={1}
+        style={[styles.title, color ? { color } : null]}>
         {title}
       </Text>
     </View>

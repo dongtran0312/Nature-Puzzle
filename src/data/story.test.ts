@@ -7,9 +7,11 @@ import {
   EPILOGUE_KEY,
   itemName,
   letterKeyOf,
+  houseRows,
   letterText,
   levelStory,
   prologuePages,
+  roomName,
   TOTAL_ITEMS,
   unreadLetter,
 } from './story';
@@ -58,5 +60,14 @@ describe('story', () => {
     expect(unreadLetter('forest', ids, all, undefined)).toBe('forest');
     expect(unreadLetter('forest', ids, all, ['forest'])).toBeNull();
     expect(unreadLetter('aurora', ids, all, ['forest'])).toBe(EPILOGUE_KEY);
+  });
+
+  it('ngôi nhà: mỗi chủ đề đúng một phòng, có tên hai thứ tiếng (D-036)', () => {
+    const ids = houseRows().flatMap((r) => r.rooms);
+    expect([...ids].sort()).toEqual(themesJson.themes.map((th) => th.id).sort());
+    for (const id of ids) {
+      expect(roomName(id, 'vi')).not.toBe('');
+      expect(roomName(id, 'en')).not.toBe('');
+    }
   });
 });

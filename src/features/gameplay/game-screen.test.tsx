@@ -99,7 +99,7 @@ describe('GameScreen', () => {
 });
 
 describe('Cốt truyện (D-035)', () => {
-  it('màn chưa thắng: tạm dừng ngay và hiện thẻ Trang N, bấm Bắt đầu ghép thì chơi tiếp', async () => {
+  it('màn chưa thắng: tạm dừng ngay và hiện thẻ Tranh N, bấm Bắt đầu ghép thì chơi tiếp', async () => {
     const resume = jest.fn();
     // Tạm dừng thật sẽ đổi phase sang 'paused'; lần render sau (khi thẻ mở) đọc phiên mới.
     const pause: jest.Mock = jest.fn(() => {
@@ -109,7 +109,7 @@ describe('Cốt truyện (D-035)', () => {
     await renderWithProviders(<GameScreen config={config} />);
     await waitFor(() => expect(screen.getByTestId('dlg-story')).toBeTruthy());
     expect(pause).toHaveBeenCalled();
-    expect(screen.getByText(/^Trang 5 · /)).toBeTruthy();
+    expect(screen.getByText(/^Tranh 5 · /)).toBeTruthy();
     expect(screen.queryByTestId('dlg-pause')).toBeNull();
     await fireEvent.press(screen.getByTestId('story-start'));
     expect(resume).toHaveBeenCalled();

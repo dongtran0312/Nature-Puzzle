@@ -218,3 +218,11 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Màn chưa thắng lần nào: tạm dừng ngay khi vào lượt và hiện thẻ "Trang N · tên màn" với lời dẫn; bấm Bắt đầu ghép mới chạy đồng hồ. Lượt đang dở không hiện thẻ.
 - Thắng màn: thêm dòng "Tấm ảnh thứ N đã lành lại". Khi lượt thắng làm đủ chương mà thư chưa đọc, lá thư hiện trước hộp thắng; chương cuối hiện trang cuối. Thư đã đọc lưu ở `lettersRead`.
 - Túi hành trang có mục "Thư của ông": đọc lại phần mở đầu và các lá thư đã mở.
+
+## D-036 — Ngôi nhà của ông thay bản đồ hành trình (22/12/2026)
+
+- Chủ dự án duyệt mockup "Ngôi nhà của ông": tranh của ông treo trong nhà, mỗi chủ đề là một khu.
+- Màn chọn chủ đề thành bản đồ ngôi nhà, xếp theo tầng: sân thượng (Cực quang: đài ngắm sao, Băng tuyết: gác mái), tầng 2 (Núi cao: phòng làm việc của ông, Sa mạc: phòng ngủ), tầng 1 (Rừng xanh: phòng khách, Sông suối: hành lang, Biển cả: phòng ăn, Thác nước: cầu thang), vườn (Mùa hoa: nhà kính, Hang động: tầng hầm). Thứ tự mở khoá giữ nguyên như cũ.
+- Mỗi phòng: tường có 5 khung tranh (3 trên, 2 dưới) là 5 màn; khung đã ghép hiện ảnh, khung kế tiếp có nền sáng và chữ "Chạm để ghép", khung khoá có ổ khoá. Kệ bày kỷ vật đã nhận. Treo đủ 5 tranh thì phòng sáng đèn và nút "Đọc thư của ông" mở.
+- Lời truyện đổi từ "ảnh trong sổ" sang "tranh treo trong nhà": mở đầu, trang cuối, thẻ "Tranh N" trước màn, dòng "Bức tranh thứ N đã treo lại lên tường" khi thắng.
+- Tên phòng và các hàng của ngôi nhà nằm trong `assets/config/story.json` (`rooms`, `house`).

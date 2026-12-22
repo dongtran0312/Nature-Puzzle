@@ -36,7 +36,8 @@ describe('ThemesScreen', () => {
     const second = screen.getByTestId('theme-river');
     expect(first.props.accessibilityState.disabled).toBe(false);
     expect(second.props.accessibilityState.disabled).toBe(true);
-    expect(screen.getAllByText(/Hoàn thành .+ để mở/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Treo đủ tranh ở .+ để mở/).length).toBeGreaterThan(0);
+    expect(screen.getByText('Ngôi nhà của ông')).toBeTruthy();
     await fireEvent.press(first);
     expect(mockPush).toHaveBeenCalledWith('/themes/forest');
   });
@@ -45,7 +46,8 @@ describe('ThemesScreen', () => {
     useAppStore.setState({ progress: won([1, 2, 3, 4, 5]), justUnlockedTheme: null });
     await renderWithProviders(<ThemesScreen />);
     expect(screen.getByTestId('theme-river').props.accessibilityState.disabled).toBe(false);
-    expect(screen.getByText('5/5 màn')).toBeTruthy();
+    expect(screen.getByText('Đã sáng đèn · có thư của ông')).toBeTruthy();
+    expect(screen.getByText('5/50 tranh')).toBeTruthy();
   });
 });
 
@@ -56,5 +58,15 @@ describe('LevelsScreen', () => {
     expect(screen.getByText('✓ Tốt nhất 1:05')).toBeTruthy();
     expect(screen.getByTestId('level-2').props.accessibilityState.disabled).toBe(false);
     expect(screen.getByTestId('level-3').props.accessibilityState.disabled).toBe(true);
+    expect(screen.getByText('Phòng khách')).toBeTruthy();
+    expect(screen.getByTestId('room-letter').props.accessibilityState.disabled).toBe(true);
+  });
+
+  it('treo đủ 5 tranh: phòng sáng đèn và mở được thư của ông (D-036)', async () => {
+    useAppStore.setState({ progress: won([1, 2, 3, 4, 5]) });
+    await renderWithProviders(<LevelsScreen theme={getTheme('forest')!} />);
+    expect(screen.getByText('Phòng đã sáng đèn')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('room-letter'));
+    expect(screen.getByTestId('dlg-letter')).toBeTruthy();
   });
 });
