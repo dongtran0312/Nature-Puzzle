@@ -245,3 +245,11 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Thao tác: toàn cảnh chỉ kéo để xoay, không phóng to theo điểm chạm; chạm phòng thì phòng sáng viền rồi máy quay mới bay vào giữa phòng; trong phòng chụm hai ngón phóng to quanh giữa phòng. Chạm khung sáng (tranh vừa ghép) để treo, tranh bay lên tường; chạm tranh đã treo hoặc khung màn kế để chơi; nút "Treo giúp tôi" vẫn còn.
 - Tranh treo cao trên tường, đồ đạc thấp, sàn tầng trên không che khi nhìn toàn cảnh. Màn toàn cảnh có nút "Vào <phòng đang chơi>" (cũng là đường cho kiểm thử Maestro và trình đọc màn hình).
 - Cảnh chỉ vẽ lại khi có thay đổi (máy quay, viền chọn, tranh bay, khung nhấp nháy) để đỡ tốn pin.
+
+## D-039 — Ngôi nhà nhìn thẳng mặt cắt (2.5D) (22/12/2026)
+
+- Chủ dự án thấy bản 3D xoay tự do và bản nhìn chéo khó nhìn (tranh nhỏ, tối; sàn và vách của phòng này đè lên phòng kia), duyệt "Mockup ngôi nhà 2.5D" bản nhìn thẳng.
+- Máy quay vuông góc (orthographic), nhìn thẳng từ trước, hơi chếch xuống (EL 0,1 rad), không xoay. Kéo để lướt trong giới hạn; chụm hai ngón chỉ phóng to trong phòng. Toàn cảnh thấy trọn thân nhà, kéo sang phải để xem nhà kính và đài ngắm sao.
+- Các phòng xếp thành ô, có nẹp gỗ tối phía trước sàn và vách. Nhà nông lại (chiều sâu × 0,7), vách ngăn chỉ còn phần sau, tranh và đồ đạc hạ thấp để sàn tầng trên không che tranh.
+- Tranh tự sáng (không chịu ánh sáng phòng) để giữ đúng màu ảnh, khung to hơn; phòng sáng hơn. Nhãn phòng nhỏ gọn, phòng khoá chỉ hiện ổ khoá.
+- Chỉ đổi `tools/house3d/scene.html` và tệp sinh ra, nên tới máy bằng cập nhật OTA (runtime 0.2.0), không cần APK mới.
