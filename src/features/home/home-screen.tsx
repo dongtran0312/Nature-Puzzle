@@ -9,6 +9,7 @@ import { MenuButton } from '@/components/menu-button';
 import { DEBUG_UNLOCK_ALL, FLAVOR, IS_DEV_FLAVOR } from '@/core/env';
 import { colors, spacing, typography } from '@/core/theme';
 import { useAppStore } from '@/data/appStore';
+import { StoryIntro } from '@/features/story/story-overlays';
 import { LEVELS } from '@/data/levelRepository';
 import { displayedStreak, msUntilNextUtcDay, utcDateString } from '@/data/progressLogic';
 import { DAILY_UNLOCK_LEVEL, isCompleted, nextLevelToPlay } from '@/data/unlock';
@@ -41,6 +42,8 @@ export function HomeScreen() {
   const router = useRouter();
   const progress = useAppStore((s) => s.progress);
   const savedRun = useAppStore((s) => s.savedRun);
+  const ready = useAppStore((s) => s.ready);
+  const introSeen = useAppStore((s) => !!s.settings.storyIntroSeen);
   const [today, msLeft] = useUtcCountdown();
   const { games } = getServices();
   const [signedIn, setSignedIn] = useState(false);
@@ -174,6 +177,11 @@ export function HomeScreen() {
         ) : null}
       </ScrollView>
       <AdBanner />
+      {ready && !introSeen ? (
+        <StoryIntro
+          onDone={() => useAppStore.getState().updateSettings({ storyIntroSeen: true })}
+        />
+      ) : null}
     </SafeAreaView>
   );
 }

@@ -131,6 +131,10 @@ export type Settings = {
   sfxVolume: number;
   haptics: boolean;
   language: Language | null;
+  /** Đã xem phần mở đầu cốt truyện (D-035). */
+  storyIntroSeen?: boolean;
+  /** Các lá thư của ông đã đọc: id chương hoặc 'epilogue' (D-035). */
+  lettersRead?: string[];
 };
 
 export type DailyEntry = {

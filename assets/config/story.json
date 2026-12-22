@@ -543,5 +543,61 @@
         "en": "You pitch your tent under the aurora. The journey is complete."
       }
     }
+  },
+  "prologue": [
+    {
+      "vi": "Ông bạn từng đi khắp núi rừng với chiếc máy ảnh cũ. Ông để lại cho bạn một cuốn sổ hành trình.",
+      "en": "Your grandfather once roamed forests and mountains with an old camera. He left you his travel journal."
+    },
+    {
+      "vi": "Một đêm mưa lớn, nước tràn vào gác. Năm mươi tấm ảnh trong sổ rách thành từng mảnh.",
+      "en": "One stormy night, water flooded the attic. The fifty photos in the journal were torn to pieces."
+    },
+    {
+      "vi": "Trang đầu còn một dòng chữ của ông: “Ghép lại từng tấm, cháu sẽ thấy con đường ông đã đi.” Bạn mở trang đầu tiên.",
+      "en": "On the first page, one line in his hand remains: “Put each photo back together, and you will see the road I travelled.” You turn to the first page."
+    }
+  ],
+  "letters": {
+    "forest": {
+      "vi": "Rừng dạy ông đi chậm lại. Cháu cứ lắng nghe tiếng lá, cuối rừng là một dòng sông.",
+      "en": "The forest taught me to slow down. Listen to the leaves; at the end of the woods there is a river."
+    },
+    "river": {
+      "vi": "Ông theo con sông này nhiều ngày liền. Nước chảy mãi mà chẳng vội, cháu cũng đừng vội nhé.",
+      "en": "I followed this river for many days. The water never stops, yet never hurries. Don't hurry either."
+    },
+    "mountain": {
+      "vi": "Lên núi mệt lắm, nhưng từ trên cao mọi lo lắng đều nhỏ lại. Bên kia dãy núi là biển.",
+      "en": "Climbing is hard, but from up high every worry grows small. Beyond the mountains lies the sea."
+    },
+    "sea": {
+      "vi": "Lần đầu thấy biển, ông đứng lặng cả buổi chiều. Có những thứ quá lớn để thu hết vào một tấm ảnh.",
+      "en": "The first time I saw the sea, I stood still all afternoon. Some things are too big for one photo."
+    },
+    "waterfall": {
+      "vi": "Thác nước ồn ào mà lòng ông lại yên. Qua khỏi thác là mùa hoa đang chờ.",
+      "en": "The waterfall roared, yet my heart was calm. Past the falls, the flower season is waiting."
+    },
+    "flowers": {
+      "vi": "Ông ép một bông hoa vào sổ để tặng bà. Mùa hoa nào rồi cũng qua, nên cháu cứ ngắm cho thật kỹ.",
+      "en": "I pressed a flower in the journal for your grandmother. Every bloom fades, so look closely while it lasts."
+    },
+    "desert": {
+      "vi": "Sa mạc khô và nóng, nhưng đêm ở đây có nhiều sao nhất ông từng thấy.",
+      "en": "The desert is dry and hot, but its nights hold more stars than I have ever seen."
+    },
+    "snow": {
+      "vi": "Tuyết làm mọi thứ im lặng đến mức ông nghe được cả nhịp tim mình.",
+      "en": "The snow made the world so quiet that I could hear my own heartbeat."
+    },
+    "cave": {
+      "vi": "Trong hang tối, giọt nước nào rơi cũng vang lên. Ra khỏi hang, cháu ngước lên trời nhé.",
+      "en": "In the dark cave, every drop echoes. When you come out, look up at the sky."
+    }
+  },
+  "epilogue": {
+    "vi": "Tấm ảnh cuối cùng là chiếc lều nhỏ dưới cực quang. Sau ảnh có dòng chữ của ông: “Ông chưa bao giờ muốn cháu chỉ giữ những tấm ảnh. Ông muốn cháu có hành trình của riêng mình.” Bạn gấp cuốn sổ lại. Ngoài cửa sổ, trời bắt đầu sáng.",
+    "en": "The last photo shows a small tent under the aurora. On the back, he wrote: “I never wanted you to only keep the photos. I wanted you to have a journey of your own.” You close the journal. Outside the window, dawn is breaking."
   }
 }

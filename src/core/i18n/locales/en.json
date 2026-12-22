@@ -136,7 +136,12 @@
     "open": "Travel bag, {{count}} of {{total}} items collected",
     "intro": "Every finished picture gives you an item. Collected {{count}} of {{total}}.",
     "chapter": "Chapter {{index}} · {{name}}",
-    "missing": "Item not found yet"
+    "missing": "Item not found yet",
+    "letters": "Grandpa's letters",
+    "lettersHint": "Finish every photo in a chapter to open its letter.",
+    "prologue": "Read the opening again",
+    "letterLocked": "Not yet",
+    "epilogue": "The last page"
   },
   "updates": {
     "checking": "Checking for updates…",
@@ -148,5 +153,17 @@
     "running": "Update from {{when}} (channel {{channel}})",
     "embedded": "Original version from the install file, no update yet",
     "devBuild": "Development build, no automatic updates"
+  },
+  "story": {
+    "journal": "Grandpa's journal",
+    "next": "Next",
+    "skip": "Skip",
+    "open": "Open the journal",
+    "page": "Page {{n}} · {{title}}",
+    "start": "Start",
+    "healed": "Photo {{n}} is whole again",
+    "letterTitle": "A letter from Grandpa",
+    "epilogueTitle": "The last page",
+    "close": "Done"
   }
 }

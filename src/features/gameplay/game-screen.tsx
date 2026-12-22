@@ -19,10 +19,18 @@ import { MenuButton } from '@/components/menu-button';
 import { IS_DEV_FLAVOR } from '@/core/env';
 import { colors, MIN_TOUCH, radius, spacing, typography } from '@/core/theme';
 import { useAppStore } from '@/data/appStore';
-import { getLevel, getTheme, LEVELS, LEVELS_PER_THEME, THEMES } from '@/data/levelRepository';
+import {
+  getLevel,
+  getTheme,
+  LEVELS,
+  LEVELS_PER_THEME,
+  levelsOfTheme,
+  THEMES,
+} from '@/data/levelRepository';
 import type { PuzzleConfig } from '@/data/models';
 import { markInterstitialShown, shouldShowInterstitial } from '@/data/progressLogic';
-import { itemName } from '@/data/story';
+import { itemName, levelStory, unreadLetter } from '@/data/story';
+import { LetterDialog } from '@/features/story/story-overlays';
 import { unlocksNewTheme } from '@/data/unlock';
 import { PuzzleCanvas } from '@/game/PuzzleCanvas';
 import { formatClock } from '@/game/timer';
@@ -53,6 +61,29 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
   const s = useGameSession(config);
   const [askPreviewAd, setAskPreviewAd] = useState<false | 'ask' | 'notReady'>(false);
   const [viewing, setViewing] = useState(false);
+  // Thẻ "Trang N" trước màn chưa thắng lần nào (D-035): 'pending' chờ vào lượt, 'open' đang hiện.
+  const [storyCard, setStoryCard] = useState<'pending' | 'open' | 'done'>(() => {
+    const lv = config.level;
+    if (!lv || !levelStory(lv.id)) return 'done';
+    return useAppStore.getState().progress.levels[String(lv.id)]?.completed ? 'done' : 'pending';
+  });
+  const phaseNow = s.phase;
+  const pauseNow = s.pause;
+  useEffect(() => {
+    if (storyCard !== 'pending') return;
+    if (phaseNow !== 'resume' && phaseNow !== 'playing') return;
+    const id = setTimeout(() => {
+      if (phaseNow === 'resume') {
+        setStoryCard('done');
+      } else {
+        pauseNow();
+        setStoryCard('open');
+      }
+    }, 0);
+    return () => clearTimeout(id);
+  }, [storyCard, phaseNow, pauseNow]);
+  const lettersRead = useAppStore((st) => st.settings.lettersRead);
+  const levelProgress = useAppStore((st) => st.progress.levels);
 
   const exitTo = useCallback(
     (path: '/' | '/themes' | '/daily' | `/themes/${string}`) => {
@@ -118,6 +149,16 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
     ? THEMES.find((th) => th.order === level!.themeOrder + 1)
     : undefined;
   const lang = i18n.language === 'en' ? 'en' : 'vi';
+  // Lá thư của ông khi lượt thắng này ghép đủ chương (D-035); hiện trước hộp thắng.
+  const letterKey =
+    level && s.phase === 'won'
+      ? unreadLetter(
+          level.themeId,
+          levelsOfTheme(level.themeId).map((l) => l.id),
+          levelProgress,
+          lettersRead,
+        )
+      : null;
 
   const maybeInterstitial = async () => {
     const store = useAppStore.getState();
@@ -268,7 +309,25 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
         </Dialog>
       ) : null}
 
-      {s.phase === 'paused' ? (
+      {s.phase === 'paused' && storyCard === 'open' && level ? (
+        <Dialog
+          title={t('story.page', { n: level.id, title: config.title })}
+          message={levelStory(level.id)?.story[lang]}
+          opaque
+          testID="dlg-story">
+          <MenuButton
+            label={t('story.start')}
+            variant="primary"
+            onPress={() => {
+              setStoryCard('done');
+              s.resume();
+            }}
+            testID="story-start"
+          />
+        </Dialog>
+      ) : null}
+
+      {s.phase === 'paused' && storyCard !== 'open' ? (
         <Dialog title={t('play.paused')} opaque testID="dlg-pause">
           <MenuButton label={t('play.resume')} variant="primary" onPress={s.resume} />
           <MenuButton label={t('play.restart')} onPress={s.restart} />
@@ -309,7 +368,20 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
         </Dialog>
       ) : null}
 
-      {s.phase === 'won' && s.result && !viewing ? (
+      {s.phase === 'won' && s.result && !viewing && letterKey ? (
+        <LetterDialog
+          letterKey={letterKey}
+          onClose={() => {
+            const store = useAppStore.getState();
+            const read = store.settings.lettersRead ?? [];
+            if (!read.includes(letterKey)) {
+              store.updateSettings({ lettersRead: [...read, letterKey] });
+            }
+          }}
+        />
+      ) : null}
+
+      {s.phase === 'won' && s.result && !viewing && !letterKey ? (
         <Dialog title={t('win.title')} testID="dlg-win">
           <View style={styles.stats}>
             <Stat label={t('win.time')} value={formatClock(s.result.timeMs)} />
@@ -317,6 +389,11 @@ export function GameScreen({ config }: { config: PuzzleConfig }) {
               <Stat label={t('win.best')} value={formatClock(s.result.bestMs)} />
             ) : null}
           </View>
+          {level && levelStory(level.id) ? (
+            <Text style={styles.note} testID="win-healed">
+              {t('story.healed', { n: level.id })}
+            </Text>
+          ) : null}
           {level && itemName(level.id, lang) ? (
             <Text style={styles.item} testID="win-item">
               {t('win.item', { name: itemName(level.id, lang) })}

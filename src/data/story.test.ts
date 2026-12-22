@@ -1,7 +1,18 @@
 import levelsJson from '../../assets/config/levels.json';
 import themesJson from '../../assets/config/themes.json';
 
-import { chapterTitle, collectedCount, itemName, levelStory, TOTAL_ITEMS } from './story';
+import {
+  chapterTitle,
+  collectedCount,
+  EPILOGUE_KEY,
+  itemName,
+  letterKeyOf,
+  letterText,
+  levelStory,
+  prologuePages,
+  TOTAL_ITEMS,
+  unreadLetter,
+} from './story';
 import type { LevelProgress, ThemeId } from './models';
 
 const done: LevelProgress = { completed: true, bestTimeMs: 1, plays: 1, firstCompletedAt: null };
@@ -26,5 +37,26 @@ describe('story', () => {
     expect(collectedCount({})).toBe(0);
     expect(collectedCount({ '1': done, '2': { ...done, completed: false }, '7': done })).toBe(2);
     expect(itemName(1, 'vi')).toBe('Lá phong đỏ');
+  });
+
+  it('cốt truyện Cuốn sổ của ông: mở đầu 3 trang, 9 lá thư và trang cuối (D-035)', () => {
+    expect(prologuePages('vi')).toHaveLength(3);
+    expect(prologuePages('en').every((p) => p.length > 0)).toBe(true);
+    const themes = [...themesJson.themes].sort((a, b) => a.order - b.order);
+    themes.forEach((th, i) => {
+      const key = letterKeyOf(th.id as ThemeId);
+      expect(key).toBe(i === themes.length - 1 ? EPILOGUE_KEY : th.id);
+      expect(letterText(key, 'vi')).not.toBe('');
+      expect(letterText(key, 'en')).not.toBe('');
+    });
+  });
+
+  it('chỉ mở thư khi đủ mọi màn của chương và chưa đọc', () => {
+    const ids = [1, 2, 3, 4, 5];
+    const all = Object.fromEntries(ids.map((id) => [String(id), done]));
+    expect(unreadLetter('forest', ids, { '1': done }, [])).toBeNull();
+    expect(unreadLetter('forest', ids, all, undefined)).toBe('forest');
+    expect(unreadLetter('forest', ids, all, ['forest'])).toBeNull();
+    expect(unreadLetter('aurora', ids, all, ['forest'])).toBe(EPILOGUE_KEY);
   });
 });

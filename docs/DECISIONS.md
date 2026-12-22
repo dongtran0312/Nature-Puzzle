@@ -209,3 +209,12 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 
 - Ảnh chụp từ máy chủ dự án cho thấy tên màn và tên chương bị cắt vì ảnh mẫu chiếm chỗ.
 - Đầu màn chơi xếp thành 3 dòng bên trái ảnh mẫu: tên màn (tối đa 2 dòng) và chương; nút tạm dừng, đồng hồ, số mảnh đã ghép, nút xem mẫu; bộ lọc mảnh.
+
+## D-035 — Cốt truyện "Cuốn sổ của ông" (22/12/2026)
+
+- Chủ dự án duyệt bản cốt truyện trong Claude Doc "Cốt truyện Nature Puzzle: Cuốn sổ của ông", giữ cách xưng ông và cháu, không đặt tên nhân vật.
+- Lời truyện nằm trong `assets/config/story.json` (prologue, letters, epilogue), đủ tiếng Việt và tiếng Anh.
+- Mở đầu 3 trang hiện ở màn chính lần đầu (cờ `storyIntroSeen` trong Settings), có Bỏ qua.
+- Màn chưa thắng lần nào: tạm dừng ngay khi vào lượt và hiện thẻ "Trang N · tên màn" với lời dẫn; bấm Bắt đầu ghép mới chạy đồng hồ. Lượt đang dở không hiện thẻ.
+- Thắng màn: thêm dòng "Tấm ảnh thứ N đã lành lại". Khi lượt thắng làm đủ chương mà thư chưa đọc, lá thư hiện trước hộp thắng; chương cuối hiện trang cuối. Thư đã đọc lưu ở `lettersRead`.
+- Túi hành trang có mục "Thư của ông": đọc lại phần mở đầu và các lá thư đã mở.

@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { getLevel, levelToPuzzle } from '@/data/levelRepository';
 import { renderWithProviders } from '@/test-utils';
@@ -95,6 +95,24 @@ describe('GameScreen', () => {
     expect(screen.queryByText('Kỷ lục mới!')).toBeNull();
     await fireEvent.press(screen.getByText('Màn tiếp'));
     expect(mockReplace).toHaveBeenCalledWith('/play/3');
+  });
+});
+
+describe('Cốt truyện (D-035)', () => {
+  it('màn chưa thắng: tạm dừng ngay và hiện thẻ Trang N, bấm Bắt đầu ghép thì chơi tiếp', async () => {
+    const resume = jest.fn();
+    // Tạm dừng thật sẽ đổi phase sang 'paused'; lần render sau (khi thẻ mở) đọc phiên mới.
+    const pause: jest.Mock = jest.fn(() => {
+      mockSession = session({ phase: 'paused', pause, resume });
+    });
+    mockSession = session({ phase: 'playing', pause, resume });
+    await renderWithProviders(<GameScreen config={config} />);
+    await waitFor(() => expect(screen.getByTestId('dlg-story')).toBeTruthy());
+    expect(pause).toHaveBeenCalled();
+    expect(screen.getByText(/^Trang 5 · /)).toBeTruthy();
+    expect(screen.queryByTestId('dlg-pause')).toBeNull();
+    await fireEvent.press(screen.getByTestId('story-start'));
+    expect(resume).toHaveBeenCalled();
   });
 });
 

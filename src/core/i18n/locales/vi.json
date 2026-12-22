@@ -136,7 +136,12 @@
     "open": "Túi hành trang, đã có {{count}} trên {{total}} vật phẩm",
     "intro": "Mỗi bức tranh ghép xong cho bạn một vật phẩm. Đã gom {{count}} trên {{total}}.",
     "chapter": "Chương {{index}} · {{name}}",
-    "missing": "Vật phẩm chưa có"
+    "missing": "Vật phẩm chưa có",
+    "letters": "Thư của ông",
+    "lettersHint": "Ghép đủ ảnh của một chương để mở lá thư của chương đó.",
+    "prologue": "Đọc lại phần mở đầu",
+    "letterLocked": "Chưa mở",
+    "epilogue": "Trang cuối"
   },
   "updates": {
     "checking": "Đang kiểm tra bản cập nhật…",
@@ -148,5 +153,17 @@
     "running": "Bản cập nhật {{when}} (kênh {{channel}})",
     "embedded": "Bản gốc trong file cài, chưa nhận bản cập nhật",
     "devBuild": "Bản phát triển, không tự cập nhật"
+  },
+  "story": {
+    "journal": "Cuốn sổ của ông",
+    "next": "Tiếp",
+    "skip": "Bỏ qua",
+    "open": "Mở cuốn sổ",
+    "page": "Trang {{n}} · {{title}}",
+    "start": "Bắt đầu ghép",
+    "healed": "Tấm ảnh thứ {{n}} đã lành lại",
+    "letterTitle": "Thư của ông",
+    "epilogueTitle": "Trang cuối",
+    "close": "Đọc xong"
   }
 }
