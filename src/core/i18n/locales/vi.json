@@ -179,7 +179,11 @@
     "current": "Đang treo tranh {{n}}",
     "locked": "Chưa mở",
     "lockedHint": "Treo đủ tranh ở {{name}} để mở",
-    "unlocked": "Vừa mở!"
+    "unlocked": "Vừa mở!",
+    "tapRoom": "Chạm vào một phòng để vào trong · kéo để xoay",
+    "goCurrent": "Vào {{name}}",
+    "loading": "Đang dựng ngôi nhà…",
+    "error": "Máy này chưa hiện được ngôi nhà 3D. Bạn vẫn vào phòng bằng nút bên dưới."
   },
   "room": {
     "subtitle": "Chương {{index}} · {{theme}} · {{done}}/{{total}} tranh",
@@ -191,10 +195,10 @@
     "letterLocked": "Thư của ông trong phòng này",
     "letterHint": "Treo đủ 5 tranh để phòng sáng đèn và mở thư",
     "lit": "Phòng đã sáng đèn",
-    "dragHint": "Tranh vừa ghép xong. Kéo tranh lên khung sáng trên tường, hoặc chạm vào khung sáng để treo.",
-    "dropMiss": "Thả tranh vào khung sáng trên tường nhé.",
     "hangForMe": "Treo giúp tôi",
     "playNext": "Ghép tranh tiếp: {{title}}",
-    "toHouse": "Về ngôi nhà"
+    "toHouse": "Về ngôi nhà",
+    "tapHint": "Tranh vừa ghép xong. Chạm vào khung sáng trên tường hoặc bấm nút để treo.",
+    "frameLater": "Khung này dành cho tranh sau. Ghép tranh tiếp rồi quay lại treo nhé."
   }
 }

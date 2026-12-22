@@ -7,7 +7,7 @@ module.exports = defineConfig([
   expoConfig,
   prettierRecommended,
   {
-    ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*'],
+    ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*', 'src/features/house/house3d.generated.ts'],
   },
   {
     files: ['**/*.test.ts', '**/*.test.tsx', 'jest.setup.ts'],

@@ -5,3 +5,5 @@ ios
 dist
 docs/SPEC.md
 package-lock.json
+src/features/house/house3d.generated.ts
+tools/house3d/scene.html

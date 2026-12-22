@@ -40,7 +40,7 @@ export default ({ config }: ConfigContext): ExpoConfig =>
     slug: 'nature-puzzle',
     // Project nằm trong team trên expo.dev, không phải tài khoản cá nhân.
     owner: 'dongtran031293s-team',
-    version: '0.1.0',
+    version: '0.2.0',
     // Bản cập nhật OTA chỉ tới build cùng version. Đổi phần native (thư viện, quyền, icon…) thì tăng version. D-023.
     runtimeVersion: { policy: 'appVersion' },
     updates: {

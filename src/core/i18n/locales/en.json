@@ -179,7 +179,11 @@
     "current": "Hanging picture {{n}}",
     "locked": "Locked",
     "lockedHint": "Finish {{name}} to open",
-    "unlocked": "Just opened!"
+    "unlocked": "Just opened!",
+    "tapRoom": "Tap a room to go inside · drag to turn",
+    "goCurrent": "Go to {{name}}",
+    "loading": "Building the house…",
+    "error": "This phone can't show the 3D house yet. You can still open rooms with the button below."
   },
   "room": {
     "subtitle": "Chapter {{index}} · {{theme}} · {{done}}/{{total}} pictures",
@@ -191,10 +195,10 @@
     "letterLocked": "Grandpa's letter is in this room",
     "letterHint": "Hang all 5 pictures to light the room and open it",
     "lit": "The room is lit",
-    "dragHint": "Your new picture is ready. Drag it onto the glowing frame on the wall, or tap the frame to hang it.",
-    "dropMiss": "Drop the picture on the glowing frame.",
     "hangForMe": "Hang it for me",
     "playNext": "Next picture: {{title}}",
-    "toHouse": "Back to the house"
+    "toHouse": "Back to the house",
+    "tapHint": "Your new picture is ready. Tap the glowing frame on the wall, or the button, to hang it.",
+    "frameLater": "This frame is for a later picture. Finish the next puzzle, then come back to hang it."
   }
 }

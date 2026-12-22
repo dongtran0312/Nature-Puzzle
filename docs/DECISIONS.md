@@ -235,3 +235,13 @@ Ghi lại theo SPEC §0. Mỗi mục: quyết định · lý do · cách đổi 
 - Chạm một phòng: ngôi nhà phóng to vào phòng đó (Animated transform). Bảng dưới có tranh vừa ghép chưa treo: kéo lên khung sáng trên tường, chạm khung sáng, hoặc bấm "Treo giúp tôi". Không có tranh chờ thì có nút "Ghép tranh tiếp" hoặc "Đọc thư của ông".
 - Tranh đã treo lưu ở `settings.hung`. Chưa có danh sách (bản cũ) thì coi mọi màn đã thắng là đã treo. Phòng sáng đèn và mở thư khi đủ 5 tranh đã treo; thư không còn hiện ở hộp thắng.
 - Hộp thắng có nút "Treo tranh lên tường" khi tranh chưa treo, đưa thẳng vào phòng của chương. `/themes` và `/themes/[themeId]` đều mở ngôi nhà (bản sau phóng to sẵn vào phòng).
+
+## D-038 — Ngôi nhà 3D trong game (22/12/2026)
+
+- Chủ dự án duyệt mockup "Mockup ngôi nhà 3D" (nhà gỗ mái rêu giữa rừng thu, cắt mặt trước như nhà búp bê, đủ 10 phòng) và chọn đưa vào game. Thay tranh nền vẽ mặt cắt của D-037 (đã bỏ `house.webp`, `houseLayout.ts`, `tools/gen-house-art.js`).
+- Cảnh 3D là trang three.js r128 chạy offline trong `react-native-webview` (thư viện native mới, nên tăng `version` lên 0.2.0: bản cập nhật OTA chỉ tới APK mới, máy cài bản 0.1.0 phải cài lại APK). Chọn WebView thay expo-gl để giữ đúng cảnh đã duyệt (kết cấu vẽ bằng canvas, nhãn HTML).
+- Mã cảnh ở `tools/house3d/scene.html`; `npm run gen:house3d` ghép three.min.js (devDependency `three@0.128.0`) và ảnh thu nhỏ 192×256 của 50 màn (JPEG base64) thành `src/features/house/house3d.generated.ts` (khoảng 1,2 MB). Chạy lại khi đổi cảnh hoặc ảnh màn.
+- App gửi trạng thái vào cảnh (`window.__house.set`): tên phòng, khoá/mở, đèn, phòng đang chơi và từng khung (đã treo, chờ treo, màn kế, trống). Cảnh gửi lại `room` (phòng được chọn) và `frame` (khung được chạm).
+- Thao tác: toàn cảnh chỉ kéo để xoay, không phóng to theo điểm chạm; chạm phòng thì phòng sáng viền rồi máy quay mới bay vào giữa phòng; trong phòng chụm hai ngón phóng to quanh giữa phòng. Chạm khung sáng (tranh vừa ghép) để treo, tranh bay lên tường; chạm tranh đã treo hoặc khung màn kế để chơi; nút "Treo giúp tôi" vẫn còn.
+- Tranh treo cao trên tường, đồ đạc thấp, sàn tầng trên không che khi nhìn toàn cảnh. Màn toàn cảnh có nút "Vào <phòng đang chơi>" (cũng là đường cho kiểm thử Maestro và trình đọc màn hình).
+- Cảnh chỉ vẽ lại khi có thay đổi (máy quay, viền chọn, tranh bay, khung nhấp nháy) để đỡ tốn pin.

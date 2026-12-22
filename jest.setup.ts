@@ -27,3 +27,17 @@ jest.mock('react-native-reanimated', () => {
     withSequence: (...v: unknown[]) => v[v.length - 1],
   };
 });
+
+// WebView (ngôi nhà 3D, D-038): thay bằng View nhận onMessage để test bắn tin nhắn giả.
+jest.mock('react-native-webview', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const WebView = React.forwardRef(
+    (props: { testID?: string; onMessage?: (e: unknown) => void }, ref: unknown) => {
+      React.useImperativeHandle(ref, () => ({ injectJavaScript: jest.fn() }));
+      return React.createElement(View, { testID: props.testID, onMessage: props.onMessage });
+    },
+  );
+  return { __esModule: true, default: WebView, WebView };
+});
+jest.mock('@/features/house/house3d.generated', () => ({ HOUSE3D_HTML: '<html></html>' }));

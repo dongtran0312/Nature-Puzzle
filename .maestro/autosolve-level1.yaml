@@ -37,15 +37,17 @@ name: Tự giải màn 1 rồi mở màn 2
     timeout: 10000
 - tapOn:
     id: home-themes
-- tapOn:
-    id: theme-forest
+# Ngôi nhà 3D (D-038): nút "Vào Phòng khách" mở phòng đang chơi.
 - extendedWaitUntil:
     visible:
-      id: level-2
+      id: room-current
+    timeout: 10000
+- tapOn:
+    id: room-current
+- extendedWaitUntil:
+    visible:
+      id: room-play
     timeout: 10000
 - assertVisible:
-    id: level-2
+    id: room-play
     enabled: true
-- assertVisible:
-    id: level-3
-    enabled: false

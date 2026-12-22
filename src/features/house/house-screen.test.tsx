@@ -6,7 +6,7 @@ import { defaultSettings } from '@/data/progressRepository';
 import { renderWithProviders } from '@/test-utils';
 
 import { HouseScreen } from './house-screen';
-import { zoomFor } from './houseLayout';
+import { thumbKey } from './house3d-view';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
@@ -27,40 +27,50 @@ function won(ids: number[]) {
   return p;
 }
 
-async function layout() {
-  await fireEvent(screen.getByTestId('house-area'), 'layout', {
-    nativeEvent: { layout: { width: 360, height: 520 } },
+// Giả lập tin nhắn từ cảnh 3D (WebView được mock trong jest.setup).
+async function fromScene(msg: object) {
+  await fireEvent(screen.getByTestId('house-3d'), 'message', {
+    nativeEvent: { data: JSON.stringify(msg) },
   });
 }
 
-describe('HouseScreen (D-037)', () => {
+describe('HouseScreen 3D (D-038)', () => {
   beforeEach(() => mockPush.mockClear());
 
-  it('chỉ phòng đầu mở khi chưa chơi; phòng khoá báo cần treo đủ tranh ở phòng trước', async () => {
+  it('chạm phòng khoá báo cần treo đủ tranh ở phòng trước; chạm phòng mở thì vào phòng', async () => {
     useAppStore.setState({
       progress: won([]),
       settings: defaultSettings(),
       justUnlockedTheme: null,
     });
     await renderWithProviders(<HouseScreen />);
-    await layout();
     expect(screen.getByText('Ngôi nhà của ông')).toBeTruthy();
-    expect(screen.getByTestId('theme-forest').props.accessibilityState.disabled).toBe(false);
-    expect(screen.getByTestId('theme-river').props.accessibilityState.disabled).toBe(true);
-    await fireEvent.press(screen.getByTestId('theme-river'));
+    await fromScene({ type: 'ready' });
+    await fromScene({ type: 'room', id: 'river' });
     expect(screen.getByText('Treo đủ tranh ở Phòng khách để mở')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('theme-forest'));
+    expect(screen.queryByTestId('room-panel')).toBeNull();
+    await fromScene({ type: 'room', id: 'forest' });
     expect(screen.getByTestId('room-panel')).toBeTruthy();
     expect(screen.getByText('Ghép tranh tiếp: Lối mòn rừng phong đỏ')).toBeTruthy();
   });
 
-  it('vào thẳng một phòng: màn kế mở, màn sau khoá', async () => {
+  it('nút vào phòng đang chơi; chạm khung màn kế thì vào chơi, khung sau thì nhắc', async () => {
     useAppStore.setState({ progress: won([1]), settings: defaultSettings() });
-    await renderWithProviders(<HouseScreen focus="forest" />);
-    await layout();
-    expect(screen.getByTestId('level-2').props.accessibilityState.disabled).toBe(false);
-    expect(screen.getByTestId('level-3').props.accessibilityState.disabled).toBe(true);
+    await renderWithProviders(<HouseScreen />);
+    await fireEvent.press(screen.getByTestId('room-current'));
     expect(screen.getByText('Phòng khách')).toBeTruthy();
+    await fromScene({ type: 'frame', id: 'forest', i: 1 });
+    expect(mockPush).toHaveBeenCalledWith('/play/2');
+    await fromScene({ type: 'frame', id: 'forest', i: 2 });
+    expect(screen.getByText(/Khung này dành cho tranh sau/)).toBeTruthy();
+  });
+
+  it('chạm khung sáng treo tranh vừa ghép', async () => {
+    useAppStore.setState({ progress: won([1, 2]), settings: { ...defaultSettings(), hung: [1] } });
+    await renderWithProviders(<HouseScreen focus="forest" />);
+    expect(screen.getByTestId('pending-2')).toBeTruthy();
+    await fromScene({ type: 'frame', id: 'forest', i: 1 });
+    expect(useAppStore.getState().settings.hung).toEqual([1, 2]);
   });
 
   it('treo bức tranh thứ 5: lưu vào danh sách treo và hiện thư của ông', async () => {
@@ -69,25 +79,17 @@ describe('HouseScreen (D-037)', () => {
       settings: { ...defaultSettings(), hung: [1, 2, 3, 4] },
     });
     await renderWithProviders(<HouseScreen focus="forest" />);
-    await layout();
-    expect(screen.getByTestId('drag-5')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('btn-hang'));
     expect(useAppStore.getState().settings.hung).toEqual([1, 2, 3, 4, 5]);
     await act(async () => {
-      await new Promise((r) => setTimeout(r, 600));
+      await new Promise((r) => setTimeout(r, 1200));
     });
     await waitFor(() => expect(screen.getByTestId('dlg-letter')).toBeTruthy());
   });
 });
 
-describe('zoomFor', () => {
-  it('đưa tâm phòng về giữa khung nhìn', () => {
-    const z = zoomFor([0, 0, 400, 520], 1, 400, 520, 0);
-    expect(z.k).toBeCloseTo(1);
-    expect(z.tx).toBeCloseTo(0);
-    expect(z.ty).toBeCloseTo(0);
-    const r = zoomFor([0, 0, 100, 100], 1, 400, 520, 0);
-    expect(r.k).toBe(4);
-    expect(r.tx).toBeCloseTo((200 - 50) * 4);
+describe('thumbKey', () => {
+  it('lấy khoá ảnh thu nhỏ từ đường dẫn ảnh màn', () => {
+    expect(thumbKey('images/themes/forest/1.webp')).toBe('forest/1');
   });
 });
